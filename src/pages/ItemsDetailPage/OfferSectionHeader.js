@@ -13,7 +13,7 @@ const OfferSectionHeader = ({ advert, phone_no, email, calling_code, }) => {
           {advert?.currency?.symbol}
           {advert?.price}
         </p>
-        <p className="text-[#696E9D] text-sm mt-2">{advert?.tax || "TAX"}</p>
+        <p className="text-[#696E9D] text-sm mt-2">{advert?.tax?.value ? `Tax: ${advert.tax.value}%` : "Non Taxable"}</p>
         <p className="absolute top-0 -right-12">
           {advert?.trailers == "yes" ? (
             <GiSailboat color="#1CBF73" size={35} />

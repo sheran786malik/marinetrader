@@ -193,7 +193,7 @@ const Header = ({ menuState, setMenuState }) => {
                 to="/login"
                 className="text-[#0D1A8B] font-medium sm:block hidden"
               >
-                Log In
+                Log Innnn
               </Link>
               <Link
                 to="/register"

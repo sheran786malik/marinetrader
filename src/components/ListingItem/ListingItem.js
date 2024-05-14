@@ -40,6 +40,7 @@ import {
 } from "../../utils/ModalOpeningClosingFunctions";
 
 const ListingItem = ({ itemData }) => {
+  console.log('itemmmmmmm',itemData)
   const sliderSettings = {
     infinite: false,
     speed: 500,
@@ -70,7 +71,7 @@ const ListingItem = ({ itemData }) => {
     part_exchange_available,
     finance_available,
     advert_status,
-    tax_id
+    tax
   } = Object(itemData);
 
   console.log(itemData)
@@ -247,7 +248,7 @@ const ListingItem = ({ itemData }) => {
                 )}
 
                 <p className="text-[#8891B2] md:text-base sm:text-sm text-[12px]">
-                  {tax_id}
+                  {tax?.value ? `Tax: ${tax.value}%` : "Non Taxable"}
                 </p>
               </div>
             </div>
