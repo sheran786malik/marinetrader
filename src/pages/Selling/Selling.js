@@ -97,10 +97,10 @@ export default function Selling() {
           <p className="font-semibold text-[#11133D] mt-5">
             {hasListing ? "Select a category to start" : ""}
           </p>
-          <div className="category-menu overflow-x-auto ">
+          <div className="category-menu flex flex-wrap">
             <CategoryList
-              className="flex flex-nowrap justify-between lg:w-full min-h-[88px]  smallLg:gap-0 gap-4 bg-white
-              sm:px-4 pl-4 pr-7  mt-3 sm:mb-6 smallLg:w-auto w-[900px] border-2 rounded-lg border-[#D9DFF5]"
+              className="flex flex-wrap justify-start md:justify-between md:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white
+              sm:px-4 pl-4  mt-3 sm:mb-6 border-2 rounded-lg border-[#D9DFF5]"
               activeCategory="border-b-4 border-[#0D1A8B] py-4"
               unActiveCategory="py-4"
               onCategoryChange={(category) => {
@@ -131,7 +131,7 @@ export default function Selling() {
                   />
                 </div>
               ) : (
-                <p className="flex items-center h-[50vh] justify-center ">
+                <p className="flex items-center h-[50vh] justify-center text-sm md:text-lg text-center">
                   You are currently running 0 Ads, choose a category to start
                   selling!
                 </p>

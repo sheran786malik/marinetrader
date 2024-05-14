@@ -174,7 +174,9 @@ const Header = ({ menuState, setMenuState }) => {
                 <img src={notificationIcon} className="sm:w-10 w-8" />
               </Link>
               <Link to="/adminAlerts">
-                <img src={adminAlertsIcon} className="sm:w-10 w-8" />
+                <div className="p-2" style={{backgroundColor:'rgba(0,0,200,0.1)',borderRadius:7}} >
+                <img src={adminAlertsIcon} className="sm:w-6 w-4" />
+                </div>
               </Link>
               {isLogged ? (
                 <FaCog
