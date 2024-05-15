@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import BuyerLayout from "../../components/BuyerLayout/BuyerLayout";
 import {
   FaArrowLeft,
@@ -28,6 +28,7 @@ import LoadingWrapper from "../../utils/LoadingWrapper";
 import axios from "axios";
 import { SERVER_BASE_URL } from "../..";
 import { Tooltip } from "react-tooltip";
+import { AuthContext } from "../../Context/AuthContext";
 
 const ItemDetailPage = () => {
   const navigate = useNavigate();
@@ -36,6 +37,9 @@ const ItemDetailPage = () => {
   const [loading, setLoading] = useState(true);
   const [refresh, setRefresh] = useState(false);
   const [similarListings, setSimilarListings] = useState([]);
+
+  const { country } = useContext(AuthContext);
+  console.log('country',country);
 
   const pathArray = window.location.pathname.split("/");
   const id = pathArray[pathArray.length - 1];
@@ -48,7 +52,7 @@ const ItemDetailPage = () => {
   const { category, condition, price_type, make, model, year } = Object(advert);
 
   if (!advert) {
-    navigate("/list");
+    navigate(`/${country?.toLowerCase()}/list`);
   }
 
   const fetchSimilarListings = async () => {

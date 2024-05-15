@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { FaCog } from "react-icons/fa";
 import { adminAlertsIcon, bars, logo, notificationIcon, offerIcon } from "../../assets";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { isUserLoggedIn } from "../../utils/isLoggedIn.js";
 import { AuthContext } from "../../Context/AuthContext.js";
 import Skeleton from "react-loading-skeleton";
@@ -23,16 +23,26 @@ const Header = ({ menuState, setMenuState }) => {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const isLogged = isUserLoggedIn();
   const [homePageMenu, setHomePageMenu] = useState(false);
-  const [countryCode, setCountryCode] = useState(
-    country ? country.countryCode : "UK"
-  );
+  const [countryCode, setCountryCode] = useState(country ? country?.countryCode : "UK");
   const { user, dispatch } = useContext(AuthContext);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+
 
   useEffect(() => {
     if (country) {
       setCountryCode(country.countryCode);
+      setSearchParams({ country: country?.countryCode.toLowerCase() });
     }
   }, [country]);
+
+  // useEffect(() => {
+  //   if (country) {
+  //     if (window?.location?.pathname == '/' || window?.location?.pathname == `/${country?.countryCode?.toLowerCase()}`)
+  //       navigate(`/${country?.countryCode?.toLowerCase()}`)
+  //   }
+
+  // }, [country])
 
   const { user_name, seller_type, image_field, company_logo } = Object(user);
 
@@ -56,6 +66,7 @@ const Header = ({ menuState, setMenuState }) => {
   const IsHomePage = () => {
     const location = useLocation();
     return paths.includes(location.pathname);
+
   };
 
   const [notifications, setNotifications] = useState([]);
@@ -158,8 +169,7 @@ const Header = ({ menuState, setMenuState }) => {
                   <>
                     <img
                       className="sm:w-10 sm:h-10 w-8 h-8 object-contain block"
-                      src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${countryCode || "GB"
-                        }.svg`}
+                      src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${countryCode || "GB"}.svg`}
                     />
                   </>
                 }
