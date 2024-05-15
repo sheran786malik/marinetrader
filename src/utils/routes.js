@@ -23,7 +23,7 @@ import AdminAlerts from "../pages/AdminAlerts/AdminAlerts";
 
 export const routes = [
   {
-    path: "/",
+    path: "/:slug",
     element: <Home />,
     isAuthRequired: false,
   },

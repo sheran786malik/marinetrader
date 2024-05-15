@@ -99,15 +99,13 @@ const ListingTable = ({
   return (
     <>
       <div
-        className={`mx-auto ${sidePadding ? "py-8 px-8" : ""} ${
-          backgroundWhite ? "bg-white" : ""
-        }  mt-5 rounded-xl `}
+        className={`mx-auto ${sidePadding ? "py-8 px-8" : ""} ${backgroundWhite ? "bg-white" : ""
+          }  mt-5 rounded-xl `}
       >
         {/* Search Bar */}
         <div
-          className={`flex bg-white ${
-            hasPadding ? "sm:p-7 py-7 px-3" : ""
-          } rounded-lg shadow-[7px] justify-between items-center mb-4 `}
+          className={`flex bg-white ${hasPadding ? "sm:p-7 py-7 px-3" : ""
+            } rounded-lg shadow-[7px] justify-between items-center mb-4 `}
         >
           <label
             htmlFor="search"
@@ -155,8 +153,8 @@ const ListingTable = ({
                       isStatusSorting == "offer"
                         ? OffersData
                         : isStatusSorting == "selling"
-                        ? sellingData
-                        : sellingData
+                          ? sellingData
+                          : sellingData
                     }
                     setItems={setItemsData}
                     setSortType={setSortType}
@@ -176,9 +174,8 @@ const ListingTable = ({
               {tableHeader.map(({ text, id, textCenter }) => (
                 <th
                   key={id}
-                  className={`py-4 px-4 rounded-tl-xl font-medium text-sm ${
-                    textCenter ? "text-center" : "text-left"
-                  }`}
+                  className={`py-4 px-4 rounded-tl-xl font-medium text-sm ${textCenter ? "text-center" : "text-left"
+                    }`}
                 >
                   {text}
                 </th>
@@ -208,11 +205,10 @@ const ListingTable = ({
                     <td className="py-2 px-4">{listedDate}</td>
                     <td className="py-2 px-4">
                       <p
-                        className={`${
-                          status == "Active"
-                            ? "bg-[#D6FDEC] text-[#36B37E]"
-                            : "bg-[#DFE8FF] text-[#2E52B2]"
-                        }  rounded-2xl text-center py-3 font-medium`}
+                        className={`${status == "Active"
+                          ? "bg-[#D6FDEC] text-[#36B37E]"
+                          : "bg-[#DFE8FF] text-[#2E52B2]"
+                          }  rounded-2xl text-center py-3 font-medium`}
                       >
                         {status}
                       </p>
@@ -284,17 +280,16 @@ const ListingTable = ({
                             </p>
 
                             <p
-                              className={`text-sm mt-1 ${
-                                getPackageName(advert_package_id) == "Standard"
-                                  ? "text-[#36B37E]"
-                                  : getPackageName(advert_package_id) ==
-                                    "Premium"
+                              className={`text-sm mt-1 ${getPackageName(advert_package_id) == "Standard"
+                                ? "text-[#36B37E]"
+                                : getPackageName(advert_package_id) ==
+                                  "Premium"
                                   ? "text-[#E6AB13]"
                                   : getPackageName(advert_package_id) ==
                                     "Featured"
-                                  ? "text-[#00CFCF]"
-                                  : "text-[#1565D8]"
-                              } font-semibold `}
+                                    ? "text-[#00CFCF]"
+                                    : "text-[#1565D8]"
+                                } font-semibold `}
                             >
                               {getPackageName(advert_package_id)}
                             </p>
@@ -306,25 +301,27 @@ const ListingTable = ({
                       <td className="py-4 px-4">{view}</td>
                       <td className="py-4 px-4">
                         <p
-                          className={`${
-                            advert_status == "paid"
-                              ? "bg-[#D6FDEC] text-[#36B37E]"
-                              : advert_status == "draft"
+                          className={`${advert_status == "paid"
+                            ? "bg-[#D6FDEC] text-[#36B37E]"
+                            : advert_status == "draft"
                               ? "bg-[#F6F6F6] text-[#8891B2]"
                               : "bg-[#FDD6D6] text-[#FF4545]"
-                          }  rounded-2xl text-center py-3 font-medium`}
+                            }  rounded-2xl text-center py-3 font-medium`}
                         >
                           {advert_status == "draft"
                             ? "In Draft"
                             : advert_status == "paid"
-                            ? "Active"
-                            : ""}
+                              ? "Active"
+                              : advert_status == "delisted"
+                                ? 'Delisted'
+                                : ""
+                          }
                         </p>
                       </td>
                       <td className="py-4 px-4">
                         <div className="flex font-semibold items-center justify-center">
                           {spotlight_status == "draft" ||
-                          advert_status == "draft" ? (
+                            advert_status == "draft" ? (
                             <Link
                               to={`/payment/advert/${id}`}
                               className={`text-[#0D1A8B] border-2 border-[#0D1A8B] hover:bg-[#0D1A8B] hover:text-white px-3 py-3 min-w-24 text-sm rounded-md block text-center`}
@@ -421,16 +418,15 @@ const ListingTable = ({
                             </span>
                           </p>
                           <p
-                            className={`text-sm mt-1 ${
-                              getPackageName(advert_package_id) == "Standard"
-                                ? "text-[#36B37E]"
-                                : getPackageName(advert_package_id) == "Premium"
+                            className={`text-sm mt-1 ${getPackageName(advert_package_id) == "Standard"
+                              ? "text-[#36B37E]"
+                              : getPackageName(advert_package_id) == "Premium"
                                 ? "text-[#E6AB13]"
                                 : getPackageName(advert_package_id) ==
                                   "Featured"
-                                ? "text-[#00CFCF]"
-                                : "text-[#1565D8]"
-                            } font-semibold `}
+                                  ? "text-[#00CFCF]"
+                                  : "text-[#1565D8]"
+                              } font-semibold `}
                           >
                             {getPackageName(advert_package_id)}
                           </p>
@@ -453,16 +449,19 @@ const ListingTable = ({
                         <p className="text-[#8891B2] font-medium mt-2">
                           Status:
                           <span
-                            className={`${
-                              advert_status == "paid"
-                                ? "bg-[#D6FDEC] text-[#36B37E]"
-                                : advert_status == "draft"
+                            className={`${advert_status == "paid"
+                              ? "bg-[#D6FDEC] text-[#36B37E]"
+                              : advert_status == "draft"
                                 ? "bg-[#F6F6F6] text-[#8891B2]"
                                 : "bg-[#FDD6D6] text-[#FF4545]"
-                            }  rounded-2xl text-center ml-1 px-5 py-2 inline-block text-[#696E9D] font-semibold`}
+                              }  rounded-2xl text-center ml-1 px-5 py-2 inline-block text-[#696E9D] font-semibold`}
                           >
                             {" "}
-                            {advert_status == "draft" ? "In Draft" : "Active"}
+                            {advert_status == "draft" ? "In Draft"
+                              : advert_status == "delisted"
+                                ? 'Delisted'
+                                : "Active"
+                            }
                           </span>
                         </p>
                         <div className="flex mt-5 font-semibold items-center justify-center">
@@ -483,7 +482,7 @@ const ListingTable = ({
                             {advert_status == "draft" ? "Pay Now" : "Upgrade"}
                           </Link> */}
                           {spotlight_status == "draft" ||
-                          advert_status == "draft" ? (
+                            advert_status == "draft" ? (
                             <Link
                               to={`/payment/advert/${id}`}
                               className={`text-[#0D1A8B] border-2 border-[#0D1A8B] hover:bg-[#0D1A8B] hover:text-white px-3 py-3 w-full text-sm rounded-md block text-center`}
@@ -536,118 +535,118 @@ const ListingTable = ({
             </>
           ) : (
             <>
-            <tbody className="smallLg:table-row-group hidden">
-  {[...OffersData.filter(({ advert }) => advert?.images[0]?.image), ...OffersData.filter(({ advert }) => !advert?.images[0]?.image)].map(
-    ({ id, offer, name, advert, phone, email, currency, status }) => (
-      <tr
-        key={id}
-        className="bg-white border-b-[20px] shadow-[25px] border-[#f6f6f6] text-sm text-[#696E9D]"
-      >
-        <td className="py-4 px-4 whitespace-nowrap">
-          <div className="flex items-center gap-2">
-            {advert?.images[0]?.image ? (
-              <img
-                src={advert?.images[0]?.image}
-                alt="N/A"
-                className="w-16 h-16 object-cover rounded-lg mr-2"
-              />
-            ) : (
-              <div className="w-28 h-16 bg-gray-200 rounded-lg mr- flex items-center justify-center">
-                <span className="text-gray-500">Expired Offer</span>
-              </div>
-            )}
-            <div>
-              <p className="text-[#11133D] font-semibold text-base mb-1">
-                {categoriesList[advert?.category_id]}
-              </p>
-              {advert?.images[0]?.image && (
-                <p>
-                  {currency?.symbol}
-                  {advert?.price}
-                </p>
-              )}
-              {!advert?.images[0]?.image && (
-                <p>Only details are available</p>
-              )}
-            </div>
-          </div>
-        </td>
-        <td className="py-4 px-4">{name}</td>
-        <td className="py-4 px-4">{email}</td>
-        <td className="py-4 px-4">{phone}</td>
-        <td className="py-4 px-4">
-          <p className="font-semibold ">
-            {currency?.symbol}
-            {offer}
-          </p>
-        </td>
-        <td className="py-4 px-4">
-          <div className="flex gap-3 font-semibold items-center justify-center">
-            {status == "accepted" ? (
-              <button
-                disabled={status == "accepted" || status == "rejected" || disabledBtn}
-                onClick={() => {
-                  handleOfferStatus(id, "accepted");
-                  setDeleteAdvertId(id);
-                }}
-                className="bg-[#36B37E] flex items-center justify-center w-9 h-9 text-white rounded-full"
-              >
-                <FaCheck />
-              </button>
-            ) : null}
+              <tbody className="smallLg:table-row-group hidden">
+                {[...OffersData.filter(({ advert }) => advert?.images[0]?.image), ...OffersData.filter(({ advert }) => !advert?.images[0]?.image)].map(
+                  ({ id, offer, name, advert, phone, email, currency, status }) => (
+                    <tr
+                      key={id}
+                      className="bg-white border-b-[20px] shadow-[25px] border-[#f6f6f6] text-sm text-[#696E9D]"
+                    >
+                      <td className="py-4 px-4 whitespace-nowrap">
+                        <div className="flex items-center gap-2">
+                          {advert?.images[0]?.image ? (
+                            <img
+                              src={advert?.images[0]?.image}
+                              alt="N/A"
+                              className="w-16 h-16 object-cover rounded-lg mr-2"
+                            />
+                          ) : (
+                            <div className="w-28 h-16 bg-gray-200 rounded-lg mr- flex items-center justify-center">
+                              <span className="text-gray-500">Expired Offer</span>
+                            </div>
+                          )}
+                          <div>
+                            <p className="text-[#11133D] font-semibold text-base mb-1">
+                              {categoriesList[advert?.category_id]}
+                            </p>
+                            {advert?.images[0]?.image && (
+                              <p>
+                                {currency?.symbol}
+                                {advert?.price}
+                              </p>
+                            )}
+                            {!advert?.images[0]?.image && (
+                              <p>Only details are available</p>
+                            )}
+                          </div>
+                        </div>
+                      </td>
+                      <td className="py-4 px-4">{name}</td>
+                      <td className="py-4 px-4">{email}</td>
+                      <td className="py-4 px-4">{phone}</td>
+                      <td className="py-4 px-4">
+                        <p className="font-semibold ">
+                          {currency?.symbol}
+                          {offer}
+                        </p>
+                      </td>
+                      <td className="py-4 px-4">
+                        <div className="flex gap-3 font-semibold items-center justify-center">
+                          {status == "accepted" ? (
+                            <button
+                              disabled={status == "accepted" || status == "rejected" || disabledBtn}
+                              onClick={() => {
+                                handleOfferStatus(id, "accepted");
+                                setDeleteAdvertId(id);
+                              }}
+                              className="bg-[#36B37E] flex items-center justify-center w-9 h-9 text-white rounded-full"
+                            >
+                              <FaCheck />
+                            </button>
+                          ) : null}
 
-            {status == "rejected" ? (
-              <button
-                disabled={status == "accepted" || status == "rejected" || disabledBtn}
-                onClick={() => {
-                  handleOfferStatus(id, "rejected");
-                  setDeleteAdvertId(id);
-                }}
-                className="bg-[#FF4A6B] flex items-center justify-center w-9 h-9 text-white rounded-full"
-              >
-                <FaTimes />
-              </button>
-            ) : null}
-            {status == "pending" ? (
-              <div className="flex gap-3 font-semibold items-center justify-center">
-                <button
-                  disabled={status != "pending" || advert == null}
-                  onClick={() => {
-                    handleOfferStatus(id, "accepted");
-                    setDeleteAdvertId(id);
-                  }}
-                  className="bg-[#36B37E] flex items-center justify-center w-9 h-9 text-white rounded-full"
-                >
-                  <FaCheck />
-                </button>
-                <button
-                  disabled={status != "pending" || advert == null}
-                  onClick={() => {
-                    handleOfferStatus(id, "rejected");
-                    setDeleteAdvertId(id);
-                  }}
-                  className="bg-[#FF4A6B] flex items-center justify-center w-9 h-9 text-white rounded-full"
-                >
-                  <FaTimes />
-                </button>
-                <button
-                  disabled={status != "pending" || advert == null}
-                  onClick={() => {
-                    openModal(setIsOfferOpen);
-                    setCounterOfferId(id);
-                  }}
-                  className="bg-[#FFB800] flex items-center justify-center w-9 h-9 text-white rounded-full"
-                >
-                  <FaDollarSign />
-                </button>
-              </div>
-            ) : null}
-          </div>
-        </td>
-      </tr>
-    )
-  )}
-</tbody>
+                          {status == "rejected" ? (
+                            <button
+                              disabled={status == "accepted" || status == "rejected" || disabledBtn}
+                              onClick={() => {
+                                handleOfferStatus(id, "rejected");
+                                setDeleteAdvertId(id);
+                              }}
+                              className="bg-[#FF4A6B] flex items-center justify-center w-9 h-9 text-white rounded-full"
+                            >
+                              <FaTimes />
+                            </button>
+                          ) : null}
+                          {status == "pending" ? (
+                            <div className="flex gap-3 font-semibold items-center justify-center">
+                              <button
+                                disabled={status != "pending" || advert == null}
+                                onClick={() => {
+                                  handleOfferStatus(id, "accepted");
+                                  setDeleteAdvertId(id);
+                                }}
+                                className="bg-[#36B37E] flex items-center justify-center w-9 h-9 text-white rounded-full"
+                              >
+                                <FaCheck />
+                              </button>
+                              <button
+                                disabled={status != "pending" || advert == null}
+                                onClick={() => {
+                                  handleOfferStatus(id, "rejected");
+                                  setDeleteAdvertId(id);
+                                }}
+                                className="bg-[#FF4A6B] flex items-center justify-center w-9 h-9 text-white rounded-full"
+                              >
+                                <FaTimes />
+                              </button>
+                              <button
+                                disabled={status != "pending" || advert == null}
+                                onClick={() => {
+                                  openModal(setIsOfferOpen);
+                                  setCounterOfferId(id);
+                                }}
+                                className="bg-[#FFB800] flex items-center justify-center w-9 h-9 text-white rounded-full"
+                              >
+                                <FaDollarSign />
+                              </button>
+                            </div>
+                          ) : null}
+                        </div>
+                      </td>
+                    </tr>
+                  )
+                )}
+              </tbody>
 
 
               <div className="smallLg:hidden grid gap-4">
@@ -667,9 +666,9 @@ const ListingTable = ({
                       key={id}
                       className="bg-white sm:text-base text-sm block rounded-lg sm:flex gap-4 w-full p-4"
                     >
-                    
+
                       <img
-                      
+
                         src={
                           advert?.images[0]?.image ||
                           "https://cdn-icons-png.flaticon.com/512/16/16096.png"
@@ -729,8 +728,8 @@ const ListingTable = ({
                                   status == "accepted"
                                     ? true
                                     : status == "rejected"
-                                    ? true
-                                    : disabledBtn
+                                      ? true
+                                      : disabledBtn
                                 }
                                 onClick={() => {
                                   handleOfferStatus(id, "accepted");
@@ -750,8 +749,8 @@ const ListingTable = ({
                                   status == "accepted"
                                     ? true
                                     : status == "rejected"
-                                    ? true
-                                    : disabledBtn
+                                      ? true
+                                      : disabledBtn
                                 }
                                 onClick={() => {
                                   handleOfferStatus(id, "rejected");

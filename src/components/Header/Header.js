@@ -15,6 +15,7 @@ import CustomDropdownMenu from "../CustomDropdownMenu.js";
 import CountriesDropdown from "./CountriesDropdown.js";
 import { useLocation } from "react-router-dom";
 import GoogleTranslate from "./GoogleTranslate.js";
+import { fetchOptions } from "../../utils/fetch/fetchData.js";
 
 const Header = ({ menuState, setMenuState }) => {
   const { country } = useContext(AuthContext);
@@ -57,14 +58,29 @@ const Header = ({ menuState, setMenuState }) => {
     return paths.includes(location.pathname);
   };
 
+  const [notifications, setNotifications] = useState([]);
+
+  useEffect(() => {
+    fetchOptions(
+      "notification",
+      (data) => {
+        // Sort notifications based on created_at timestamp
+        const sortedNotifications = data?.sort(
+          (a, b) => new Date(b?.created_at) - new Date(a?.created_at)
+        ).filter(item => item?.type?.name == 'admin_alert')
+        setNotifications(sortedNotifications);
+      },
+    );
+  }, []);
+
+
   return (
     <>
       <div
-        className={`bg-white sm:py-3 py-2 flex gap-2 items-center border-b-2 ${
-          isLogged
-            ? "justify-between sm:px-10 px-6"
-            : "justify-between border-b-2 2xl:px-24 sm:px-10 px-6"
-        }`}
+        className={`bg-white sm:py-3 py-2 flex gap-2 items-center border-b-2 ${isLogged
+          ? "justify-between sm:px-10 px-6"
+          : "justify-between border-b-2 2xl:px-24 sm:px-10 px-6"
+          }`}
       >
         {isLogged ? (
           <>
@@ -105,9 +121,8 @@ const Header = ({ menuState, setMenuState }) => {
               </ul>
             </div>
             <div
-              className={`w-72 p-4 px-0 pb-20 left-0 lg:hidden bg-white fixed top-0 bottom-0  z-[20] text-sm lg:-translate-x-0 transition-transform ${
-                homePageMenu ? "-translate-x-0" : "-translate-x-96"
-              }`}
+              className={`w-72 p-4 px-0 pb-20 left-0 lg:hidden bg-white fixed top-0 bottom-0  z-[20] text-sm lg:-translate-x-0 transition-transform ${homePageMenu ? "-translate-x-0" : "-translate-x-96"
+                }`}
             >
               <img src={logo} className="w-28 my-4 mx-8" />
               <ul className="flex flex-col mt-10 w-full">
@@ -132,9 +147,8 @@ const Header = ({ menuState, setMenuState }) => {
         )}
 
         <div
-          className={`flex ${
-            isLogged ? "items-baseline" : "items-center"
-          } relative`}
+          className={`flex ${isLogged ? "items-baseline" : "items-center"
+            } relative`}
         >
           {/* Language Dropdown */}
           {IsHomePage() ? (
@@ -144,9 +158,8 @@ const Header = ({ menuState, setMenuState }) => {
                   <>
                     <img
                       className="sm:w-10 sm:h-10 w-8 h-8 object-contain block"
-                      src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${
-                        countryCode || "GB"
-                      }.svg`}
+                      src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${countryCode || "GB"
+                        }.svg`}
                     />
                   </>
                 }
@@ -173,11 +186,13 @@ const Header = ({ menuState, setMenuState }) => {
               <Link to="/notifications">
                 <img src={notificationIcon} className="sm:w-10 w-8" />
               </Link>
-              <Link to="/adminAlerts">
-                <div className="p-2" style={{backgroundColor:'rgba(0,0,200,0.1)',borderRadius:7}} >
-                <img src={adminAlertsIcon} className="sm:w-6 w-4" />
-                </div>
-              </Link>
+              {notifications?.length > 0 &&
+                <Link to="/adminAlerts">
+                  <div className="p-2" style={{ backgroundColor: 'rgba(0,0,200,0.1)', borderRadius: 7 }} >
+                    <img src={adminAlertsIcon} className="sm:w-6 w-4" />
+                  </div>
+                </Link>
+              }
               {isLogged ? (
                 <FaCog
                   className="cursor-pointer"

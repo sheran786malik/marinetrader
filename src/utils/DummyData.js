@@ -534,7 +534,7 @@ export const links = [
     href: "/selling",
     label: (
       <>
-        <FaTrashAlt /> Delete
+        <FaTimes /> Delist
       </>
     ),
     colorChange: true,
