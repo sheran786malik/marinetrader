@@ -35,7 +35,9 @@ const Header = ({ menuState, setMenuState }) => {
     }
   }, [country]);
   useEffect(() => {
-      setSearchParams({ country: countryCode })
+    console.log(countryCode,'countryCode');
+    if(countryCode)
+      setSearchParams({ country: countryCode?.toLowerCase() })
   }, [countryCode]);
   
   // useEffect(() => {
