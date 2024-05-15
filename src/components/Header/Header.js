@@ -32,10 +32,12 @@ const Header = ({ menuState, setMenuState }) => {
   useEffect(() => {
     if (country) {
       setCountryCode(country.countryCode);
-      setSearchParams({ country: country?.countryCode?.toLowerCase() });
     }
   }, [country]);
-
+  useEffect(() => {
+      setSearchParams({ country: country?.countryCode?.toLowerCase() })
+  }, [countryCode]);
+  
   // useEffect(() => {
   //   if (country) {
   //     if (window?.location?.pathname == '/' || window?.location?.pathname == `/${country?.countryCode?.toLowerCase()}`)
