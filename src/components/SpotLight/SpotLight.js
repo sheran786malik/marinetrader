@@ -83,6 +83,7 @@ const SpotLight = () => {
                     category_id,
                     images,
                     advert_package_id,
+                    advert_package,
                     make,
                     model,
                     category,
@@ -101,6 +102,7 @@ const SpotLight = () => {
                       image={images[0]?.image}
                       advertID={advert_package_id}
                       setRefresh={setRefresh}
+                      advert_package={advert_package}
                     />
                   )
                 )}
@@ -127,6 +129,7 @@ const SpotLight = () => {
                   category_id,
                   images,
                   advert_package_id,
+                  advert_package,
                   make,
                   model,
                   category,
@@ -145,6 +148,7 @@ const SpotLight = () => {
                     image={images[0]?.image}
                     advertID={advert_package_id}
                     setRefresh={setRefresh}
+                    advert_package={advert_package}
                   />
                 )
               )}

@@ -66,6 +66,7 @@ const ListingItem = ({ itemData }) => {
     images,
     price_type,
     advert_package_id,
+    advert_package,
     warranty,
     water_test_facility,
     part_exchange_available,
@@ -192,7 +193,7 @@ const ListingItem = ({ itemData }) => {
           "-"
         )}-${year}/${id}`}
         className={`${
-          advert_package_id == "4" || advert_package_id == "7"
+          advert_package?.name?.toLowerCase() == "featured"
             ? "bg-[#FEF9EE] border-4  border-[#FFB800]"
             : "bg-[#F9FBFE]"
         } rounded-lg sm:px-5 sm:py-5 p-4 block mt-11 `}
@@ -210,7 +211,7 @@ const ListingItem = ({ itemData }) => {
                 );
               })}
             </Slider>
-            {advert_package_id == "4" || advert_package_id == "7" ? (
+            {advert_package?.name?.toLowerCase() == "featured" ? (
               <img
                 src={featuredRevert}
                 className="w-28 absolute top-0 right-0"
@@ -393,7 +394,7 @@ const ListingItem = ({ itemData }) => {
         <Tooltip id="my-tooltip-12" place="bottom" content="Part Exchange" />
         <div
           className={`flex  sm:items-center sm:mt-8 mt-4 sm:flex-row flex-col ${
-            advert_package_id == "4" || advert_package_id == "7"
+            advert_package?.name?.toLowerCase() == "featured"
               ? "border-t-2 pt-6 pb-3 justify-between"
               : "justify-end"
           }`}

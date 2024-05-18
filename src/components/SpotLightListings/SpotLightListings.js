@@ -22,9 +22,9 @@ const SpotLightListings = ({
   category,
   model,
   year,
+  advert_package
 }) => {
   const { selectedCategory } = useContext(AuthContext);
-
   return (
     <Link
       to={`/listings/${category?.slug}/${make?.name}-${model?.name}-${year}/${id}`}
@@ -44,7 +44,7 @@ const SpotLightListings = ({
               className="w-full lg:max-h-[250px] lg:min-h-[250px] object-cover max-h-[250px] min-h-[250px]"
             />
             {/* <FaHeart className="absolute right-4 top-4" size={20} /> */}
-            {advertID == "3" ? (
+            {advert_package?.name?.toLowerCase() == "featured" ? (
               <img src={featuredImage} className="absolute w-28 top-3" />
             ) : (
               ""
