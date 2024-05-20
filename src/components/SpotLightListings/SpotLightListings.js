@@ -41,11 +41,11 @@ const SpotLightListings = ({
           <div className="relative w-full ">
             <img
               src={image}
-              className="w-full lg:max-h-[250px] lg:min-h-[250px] object-cover max-h-[250px] min-h-[250px]"
+              className="w-full lg:max-h-[250px] lg:min-h-[250px] object-cover max-h-[250px] min-h-[250px] rounded-md"
             />
             {/* <FaHeart className="absolute right-4 top-4" size={20} /> */}
             {advert_package?.name?.toLowerCase() == "featured" ? (
-              <img src={featuredImage} className="absolute w-28 top-3" />
+              <img src={featuredImage} className="absolute w-24 top-3" />
             ) : (
               ""
             )}

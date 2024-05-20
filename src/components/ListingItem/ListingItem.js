@@ -40,7 +40,7 @@ import {
 } from "../../utils/ModalOpeningClosingFunctions";
 
 const ListingItem = ({ itemData }) => {
-  console.log('itemmmmmmm',itemData)
+  console.log('itemmmmmmm', itemData)
   const sliderSettings = {
     infinite: false,
     speed: 500,
@@ -123,7 +123,7 @@ const ListingItem = ({ itemData }) => {
     return country;
   }
 
- 
+
 
   // useEffect(() => {
   //   setAllStates((prevStates) => {
@@ -192,11 +192,10 @@ const ListingItem = ({ itemData }) => {
           /\s+/g,
           "-"
         )}-${year}/${id}`}
-        className={`${
-          advert_package?.name?.toLowerCase() == "featured"
-            ? "bg-[#FEF9EE] border-4  border-[#FFB800]"
-            : "bg-[#F9FBFE]"
-        } rounded-lg sm:px-5 sm:py-5 p-4 block mt-11 `}
+        className={`${advert_package?.name?.toLowerCase() == "featured"
+          ? "bg-[#FEF9EE] border-4  border-[#FFB800]"
+          : "bg-[#F9FBFE]"
+          } rounded-lg sm:px-5 sm:py-5 p-4 block mt-11 `}
       >
         <div className={`flex md:flex-row flex-col gap-5 `}>
           <div className="lg:w-2/12 md:w-4/12 w-full relative">
@@ -214,7 +213,7 @@ const ListingItem = ({ itemData }) => {
             {advert_package?.name?.toLowerCase() == "featured" ? (
               <img
                 src={featuredRevert}
-                className="w-28 absolute top-0 right-0"
+                className="w-24 absolute top-3 right-0"
                 alt="featured-image"
               />
             ) : (
@@ -226,7 +225,7 @@ const ListingItem = ({ itemData }) => {
           <div className="lg:w-10/12 md:w-8/12">
             {/* Item Heading */}
             <div className="flex justify-between items-center">
-              <div className="flex items-center gap-4">
+              <div className="flex gap-4">
                 <h2 className="md:text-xl text-base text-[#11133D] font-semibold">
                   {title}
                 </h2>
@@ -243,7 +242,7 @@ const ListingItem = ({ itemData }) => {
                   <p className="font-semibold text-[#11133D] md:text-xl text-base">
                     {`${currency?.symbol || "£"}${Number(
                       Number(price) * currencyRates[currency?.currency_code] ||
-                        price
+                      price
                     ).toFixed(2)}`}
                   </p>
                 )}
@@ -255,9 +254,9 @@ const ListingItem = ({ itemData }) => {
             </div>
 
             {/* Item Description */}
-            {/* <p className="text-[#696E9D] lg:w-9/12 lg:mt-0 mt-5 w-full md:text-base text-sm">
+            <p className="text-[#696E9D] lg:w-9/12 lg:mt-0 mt-2 w-full md:text-base text-xs">
               {description}
-            </p> */}
+            </p>
 
             {/* List of Features */}
             <div className="flex sm:mt-6 mt-3 gap-5 w-full lg:flex-nowrap flex-wrap">
@@ -393,23 +392,24 @@ const ListingItem = ({ itemData }) => {
         />
         <Tooltip id="my-tooltip-12" place="bottom" content="Part Exchange" />
         <div
-          className={`flex  sm:items-center sm:mt-8 mt-4 sm:flex-row flex-col ${
-            advert_package?.name?.toLowerCase() == "featured"
-              ? "border-t-2 pt-6 pb-3 justify-between"
-              : "justify-end"
-          }`}
+          className={`flex  sm:items-center sm:mt-8 mt-4 sm:flex-row flex-col ${advert_package?.name?.toLowerCase() == "featured"
+            ? "border-t-2 pt-6 pb-3 justify-between"
+            : "justify-end"
+            }`}
         >
-          {advert_package_id == "1" ? (
+          {advert_package?.name?.toLowerCase() != "featured" ? (
             ""
           ) : (
             <div className="flex sm:flex-row flex-col gap-8 w-full">
               <div className="flex items-center justify-between">
 
-                {company_logo ?<img
-                  src={company_logo}
-                  className="border-[1px] max-w-[100px] max-h-20 w-20 object-cover bg-white rounded-lg"
-                /> :  <FontAwesomeIcon icon={faUser} size="lg" color="lightblue"/>}
-                
+                <div className="border-[1px] max-w-[100px] max-h-20 h-11 w-11 bg-white rounded-lg flex justify-center justify-items-center" style={{ justifyItems: 'center' }}>{
+                  company_logo ? <img
+                    src={company_logo}
+                    className="border-[1px] max-w-[100px] max-h-20 w-20 object-cover bg-white rounded-lg"
+                  /> : <FontAwesomeIcon icon={faUser} size="lg" color="lightblue" />}
+                </div>
+
                 <div className="sm:hidden flex items-center justify-end sm:gap-5 gap-4">
                   {/* finance_available */}
                   {finance_available == "yes" ? (
@@ -472,9 +472,8 @@ const ListingItem = ({ itemData }) => {
           )}
 
           <div
-            className={`flex justify-end items-center gap-3 sm:mt-0 mt-3 ${
-              advert_package_id == "2" ? "" : "w-full"
-            }`}
+            className={`flex justify-end items-center gap-3 sm:mt-0 mt-3 ${advert_package?.name?.toLowerCase() == "featured" ? "" : "w-full"
+              }`}
           >
             <a
               data-tooltip-id={`email_${id}`}
