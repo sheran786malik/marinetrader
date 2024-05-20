@@ -360,6 +360,7 @@ const ListingTable = ({
                           children={
                             <ListingMenu
                               openDeleteModal={handleDeleteModalOpen}
+                              isPaid={advert_status == "paid"}
                               id={id}
                               make={make}
                               model={model}
@@ -519,6 +520,7 @@ const ListingTable = ({
                               <ListingMenu
                                 openDeleteModal={handleDeleteModalOpen}
                                 id={id}
+                                isPaid={advert_status == "paid"}
                                 make={make}
                                 model={model}
                                 year={year}

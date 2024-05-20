@@ -1,2 +1,4 @@
 node_modules
 gap_parameters.txt
+*.zip
+*.rar

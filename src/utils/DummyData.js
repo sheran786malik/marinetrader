@@ -539,6 +539,7 @@ export const links = [
     ),
     colorChange: true,
     onClick: true,
+    isDelist: true
   },
 ];
 
