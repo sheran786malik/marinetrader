@@ -204,7 +204,7 @@ const ListingItem = ({ itemData }) => {
                 return (
                   <img
                     key={id}
-                    className="rounded-lg sm:min-h-48 sm:max-h-48 min-h-32 max-h-32 object-cover"
+                    className="rounded-lg sm:min-h-48 min-h-32 object-cover"
                     src={image}
                   />
                 );
@@ -464,10 +464,10 @@ const ListingItem = ({ itemData }) => {
               ? "border-t-2 pt-6 pb-3 justify-between"
               : "justify-end"
               }`}>
-              <div className="border-[1px] max-w-[100px] max-h-20 h-11 w-11 bg-white rounded-lg flex justify-center justify-items-center" style={{ justifyItems: 'center' }}>{
+              <div className="border-[1px] max-w-[100px] max-h-20 min-h-11 min-w-11 bg-white rounded-lg flex justify-center justify-items-center items-center">{
                 company_logo ? <img
                   src={company_logo}
-                  className="border-[1px] max-w-[100px] max-h-20 w-20 object-cover bg-white rounded-lg"
+                  className="border-[1px] max-w-[100px] w-full h-full object-cover bg-white rounded-lg"
                 /> : <FontAwesomeIcon icon={faUser} size="lg" color="lightblue" />}
               </div>
               <div className="flex sm:flex-row flex-col md:gap-1 sm:gap-0  w-full">
@@ -522,7 +522,7 @@ const ListingItem = ({ itemData }) => {
                   <p className="hidden md:block text-[#8891B2]  capitalize text-[12px] font-medium md:mb-1">
                     {seller_type}
                   </p>
-                  <p className="flex font-semibold sm:text-sm text-[12px] items-center gap-3 text-[#11133D] sm:my-1">
+                  <p className="flex font-semibold sm:text-sm text-[12px] items-center gap-3 text-[#11133D] my-1">
                     <FaMapMarkedAlt
                       color="#8891B2"
                       className="sm:w-5 sm:h-5 w-5 h-5"
