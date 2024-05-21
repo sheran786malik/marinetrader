@@ -20,7 +20,7 @@ export const CategorySelectDropdown = ({
     <Field
       as="select"
       name={name}
-      className="border-[#CECED7] text-[#8891B2] border-2 rounded-md p-3 w-full sm:appearance-auto appearance-none"
+      className="border-[#CECED7] text-[#8891B2] border-2 rounded-md p-3 w-full sm:appearance-auto appearance-auto"
       value={value}
       onChange={onChange}
     >

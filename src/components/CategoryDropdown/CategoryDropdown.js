@@ -85,7 +85,7 @@ const CategoryDropdown = ({ onSubmit, category }) => {
                   as="select"
                   label="Category"
                   name="category"
-                  className="border-[#CECED7] mb-4 text-[#8891B2] border-2 rounded-md p-3 w-full sm:appearance-auto appearance-none"
+                  className="border-[#CECED7] mb-4 text-[#8891B2] border-2 rounded-md p-3 w-full sm:appearance-auto appearance-auto"
                 >
                   {/* <option value={selectedCategory?.id}>
                     {selectedCategory?.name || "Select Category"}
