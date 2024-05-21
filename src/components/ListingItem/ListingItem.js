@@ -254,12 +254,12 @@ const ListingItem = ({ itemData }) => {
             </div>
 
             {/* Item Description */}
-            <p className="text-[#696E9D] lg:w-9/12 lg:mt-0 mt-2 w-full md:text-base text-xs">
+            <p className="text-[#696E9D] lg:w-9/12 lg:mt-0 m-0 w-full md:text-base text-[13px]">
               {description}
             </p>
 
             {/* List of Features */}
-            <div className="flex sm:mt-6 mt-3 gap-5 w-full lg:flex-nowrap flex-wrap">
+            <div className="flex sm:mt-1 mt-2 gap-5 w-full lg:flex-nowrap flex-wrap">
               <div className="flex gap-3">
                 <FaTools
                   size={20}
@@ -381,7 +381,71 @@ const ListingItem = ({ itemData }) => {
                 ""
               )}
             </div>
+            {advert_package?.name?.toLowerCase() != "featured" ? (
+                <div>
+                  {/* calling info */}
+                <div
+                  className={`flex md:justify-end items-center gap-3 sm:gap-2 ${advert_package?.name?.toLowerCase() == "featured" ? "" : "w-full"
+                    }`}
+                >
+                  <a
+                    data-tooltip-id={`email_${id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.location.href = `mailto:${email}`;
+                    }}
+                    className="bg-[#0D1A8B] hover:bg-[#0a1dbd] sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
+                  >
+                    <FaEnvelope className="sm:w-6 sm:h-6 h-4 w-4" color="#fff" />
+                  </a>
+                  <Tooltip id={`email_${id}`} place="bottom" content={email} />
+                  {price_type == "enterInfo" ? (
+                    <>
+                      {" "}
+                      <a
+                        data-tooltip-id="my-tooltip-23"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          openModal(setIsOfferModalOpen);
+                        }}
+                        className="bg-[#0D1A8B] hover:bg-[#0a1dbd]  sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
+                      >
+                        <FaDollarSign
+                          className="sm:w-6 sm:h-6 h-4 w-4"
+                          color="#fff"
+                        />
+                      </a>
+                      <Tooltip
+                        id="my-tooltip-23"
+                        place="bottom"
+                        content="Make Offer"
+                      />
+                    </>
+                  ) : (
+                    ""
+                  )}
+
+                  <a
+                    data-tooltip-id={`phone_no${id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.location.href = `tel:${calling_code + phone_no}`;
+                    }}
+                    className="bg-[#0D1A8B] hover:bg-[#0a1dbd] sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
+                  >
+                    <FaPhone className="sm:w-6 sm:h-6 h-4 w-4" color="#fff" />
+                  </a>
+                  <Tooltip
+                    id={`phone_no${id}`}
+                    place="bottom"
+                    content={calling_code + phone_no}
+                  />
+                </div>
+                </div>
+              ) : ("")}
+           
           </div>
+             
         </div>
         <Tooltip id="my-tooltip-9" place="bottom" content="Finance" />
         <Tooltip id="my-tooltip-10" place="bottom" content="Warrenty" />
@@ -391,143 +455,144 @@ const ListingItem = ({ itemData }) => {
           content="Water Test Facility"
         />
         <Tooltip id="my-tooltip-12" place="bottom" content="Part Exchange" />
-        <div
-          className={`flex  sm:items-center sm:mt-8 mt-4 sm:flex-row flex-col ${advert_package?.name?.toLowerCase() == "featured"
-            ? "border-t-2 pt-6 pb-3 justify-between"
-            : "justify-end"
-            }`}
-        >
+        {/* {card footer} */}
+        <div>
           {advert_package?.name?.toLowerCase() != "featured" ? (
             ""
           ) : (
-            <div className="flex sm:flex-row flex-col gap-8 w-full">
-              <div className="flex items-center justify-between">
-
-                <div className="border-[1px] max-w-[100px] max-h-20 h-11 w-11 bg-white rounded-lg flex justify-center justify-items-center" style={{ justifyItems: 'center' }}>{
-                  company_logo ? <img
-                    src={company_logo}
-                    className="border-[1px] max-w-[100px] max-h-20 w-20 object-cover bg-white rounded-lg"
-                  /> : <FontAwesomeIcon icon={faUser} size="lg" color="lightblue" />}
-                </div>
-
-                <div className="sm:hidden flex items-center justify-end sm:gap-5 gap-4">
-                  {/* finance_available */}
-                  {finance_available == "yes" ? (
-                    <FaHandHoldingUsd
-                      data-tooltip-id={"my-tooltip-9"}
-                      size={24}
-                      fill="#696E9D"
-                    />
-                  ) : (
-                    ""
-                  )}
-
-                  {warranty == "yes" ? (
-                    <CiDeliveryTruck
-                      data-tooltip-id={"my-tooltip-10"}
-                      size={30}
-                      fill="#696E9D"
-                    />
-                  ) : (
-                    ""
-                  )}
-                  {water_test_facility == "yes" ? (
-                    <BiDroplet
-                      data-tooltip-id={"my-tooltip-11"}
-                      size={20}
-                      fill="#696E9D"
-                    />
-                  ) : (
-                    ""
-                  )}
-                  {part_exchange_available == "yes" ? (
-                    <FaTools
-                      data-tooltip-id={"my-tooltip-12"}
-                      size={20}
-                      fill="#696E9D"
-                    />
-                  ) : (
-                    ""
-                  )}
-                </div>
+            <div className={`flex gap-3 sm:items-center sm:mt-8 mt-4 sm:flex-row items-center ${advert_package?.name?.toLowerCase() == "featured"
+              ? "border-t-2 pt-6 pb-3 justify-between"
+              : "justify-end"
+              }`}>
+              <div className="border-[1px] max-w-[100px] max-h-20 h-11 w-11 bg-white rounded-lg flex justify-center justify-items-center" style={{ justifyItems: 'center' }}>{
+                company_logo ? <img
+                  src={company_logo}
+                  className="border-[1px] max-w-[100px] max-h-20 w-20 object-cover bg-white rounded-lg"
+                /> : <FontAwesomeIcon icon={faUser} size="lg" color="lightblue" />}
               </div>
-              <div className="w-full">
-                <p className="text-[#11133D] font-semibold sm:text-sm text-[13px]">
-                  {user_name}
-                </p>
-                <p className="text-[#8891B2] sm:text-sm capitalize text-[12px] font-medium mb-1">
-                  {seller_type}
-                </p>
-                <p className="flex font-semibold sm:text-sm text-[12px] items-center gap-3 text-[#11133D]">
-                  <FaMapMarkedAlt
-                    color="#8891B2"
-                    className="sm:w-7 sm:h-7 w-5 h-5"
-                  />{" "}
-                  {city}
-                  {city == undefined || null ? "" : ","}{" "}
-                  {getCountry(country)?.name}
-                </p>
+              <div className="flex sm:flex-row flex-col md:gap-1 sm:gap-0  w-full">
+                {/* tags hidden*/}
+                <div className="hidden flex items-center justify-between">
+                  <div className="hidden flex items-center justify-end sm:gap-5 gap-4">
+                    {/* finance_available */}
+                    {finance_available == "yes" ? (
+                      <FaHandHoldingUsd
+                        data-tooltip-id={"my-tooltip-9"}
+                        size={24}
+                        fill="#696E9D"
+                      />
+                    ) : (
+                      ""
+                    )}
+
+                    {warranty == "yes" ? (
+                      <CiDeliveryTruck
+                        data-tooltip-id={"my-tooltip-10"}
+                        size={30}
+                        fill="#696E9D"
+                      />
+                    ) : (
+                      ""
+                    )}
+                    {water_test_facility == "yes" ? (
+                      <BiDroplet
+                        data-tooltip-id={"my-tooltip-11"}
+                        size={20}
+                        fill="#696E9D"
+                      />
+                    ) : (
+                      ""
+                    )}
+                    {part_exchange_available == "yes" ? (
+                      <FaTools
+                        data-tooltip-id={"my-tooltip-12"}
+                        size={20}
+                        fill="#696E9D"
+                      />
+                    ) : (
+                      ""
+                    )}
+                  </div>
+                </div>
+                {/* details */}
+                <div className="w-full">
+                  <p className="text-[#11133D] font-semibold sm:text-sm text-[13px]">
+                    {user_name} <span className="md:hidden sm:inline text-[#8891B2] capitalize sm:text-[12px] font-medium">({seller_type})</span>
+                  </p>
+                  <p className="hidden md:block text-[#8891B2]  capitalize text-[12px] font-medium md:mb-1">
+                    {seller_type}
+                  </p>
+                  <p className="flex font-semibold sm:text-sm text-[12px] items-center gap-3 text-[#11133D] sm:my-1">
+                    <FaMapMarkedAlt
+                      color="#8891B2"
+                      className="sm:w-5 sm:h-5 w-5 h-5"
+                    />{" "}
+                    {city}
+                    {city == undefined || null ? "" : ","}{" "}
+                    {getCountry(country)?.name}
+                  </p>
+                </div>
+                {/* calling info */}
+                <div
+                  className={`flex md:justify-end items-center gap-3 sm:gap-2 ${advert_package?.name?.toLowerCase() == "featured" ? "" : "w-full"
+                    }`}
+                >
+                  <a
+                    data-tooltip-id={`email_${id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.location.href = `mailto:${email}`;
+                    }}
+                    className="bg-[#0D1A8B] hover:bg-[#0a1dbd] sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
+                  >
+                    <FaEnvelope className="sm:w-6 sm:h-6 h-4 w-4" color="#fff" />
+                  </a>
+                  <Tooltip id={`email_${id}`} place="bottom" content={email} />
+                  {price_type == "enterInfo" ? (
+                    <>
+                      {" "}
+                      <a
+                        data-tooltip-id="my-tooltip-23"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          openModal(setIsOfferModalOpen);
+                        }}
+                        className="bg-[#0D1A8B] hover:bg-[#0a1dbd]  sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
+                      >
+                        <FaDollarSign
+                          className="sm:w-6 sm:h-6 h-4 w-4"
+                          color="#fff"
+                        />
+                      </a>
+                      <Tooltip
+                        id="my-tooltip-23"
+                        place="bottom"
+                        content="Make Offer"
+                      />
+                    </>
+                  ) : (
+                    ""
+                  )}
+
+                  <a
+                    data-tooltip-id={`phone_no${id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.location.href = `tel:${calling_code + phone_no}`;
+                    }}
+                    className="bg-[#0D1A8B] hover:bg-[#0a1dbd] sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
+                  >
+                    <FaPhone className="sm:w-6 sm:h-6 h-4 w-4" color="#fff" />
+                  </a>
+                  <Tooltip
+                    id={`phone_no${id}`}
+                    place="bottom"
+                    content={calling_code + phone_no}
+                  />
+                </div>
               </div>
             </div>
           )}
-
-          <div
-            className={`flex justify-end items-center gap-3 sm:mt-0 mt-3 ${advert_package?.name?.toLowerCase() == "featured" ? "" : "w-full"
-              }`}
-          >
-            <a
-              data-tooltip-id={`email_${id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                window.location.href = `mailto:${email}`;
-              }}
-              className="bg-[#0D1A8B] hover:bg-[#0a1dbd] sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
-            >
-              <FaEnvelope className="sm:w-6 sm:h-6 h-4 w-4" color="#fff" />
-            </a>
-            <Tooltip id={`email_${id}`} place="bottom" content={email} />
-            {price_type == "enterInfo" ? (
-              <>
-                {" "}
-                <a
-                  data-tooltip-id="my-tooltip-23"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    openModal(setIsOfferModalOpen);
-                  }}
-                  className="bg-[#0D1A8B] hover:bg-[#0a1dbd]  sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
-                >
-                  <FaDollarSign
-                    className="sm:w-6 sm:h-6 h-4 w-4"
-                    color="#fff"
-                  />
-                </a>
-                <Tooltip
-                  id="my-tooltip-23"
-                  place="bottom"
-                  content="Make Offer"
-                />
-              </>
-            ) : (
-              ""
-            )}
-
-            <a
-              data-tooltip-id={`phone_no${id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                window.location.href = `tel:${calling_code + phone_no}`;
-              }}
-              className="bg-[#0D1A8B] hover:bg-[#0a1dbd] sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
-            >
-              <FaPhone className="sm:w-6 sm:h-6 h-4 w-4" color="#fff" />
-            </a>
-            <Tooltip
-              id={`phone_no${id}`}
-              place="bottom"
-              content={calling_code + phone_no}
-            />
-          </div>
         </div>
       </Link>
       <Modal
