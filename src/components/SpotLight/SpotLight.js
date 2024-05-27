@@ -116,7 +116,7 @@ const SpotLight = () => {
           )
         ) : homeSpotlights.length == 0 ? (
           <p className="min-h-[40vh] flex items-center justify-center mt-6">
-            No Home SpotLights Found
+            No Spotlight Adverts Found
           </p>
         ) : (
           <>

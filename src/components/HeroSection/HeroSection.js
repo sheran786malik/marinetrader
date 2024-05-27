@@ -28,7 +28,7 @@ const HeroSection = () => {
     jetski:
       "https://images.unsplash.com/photo-1648484983838-b47185140bee?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     commercial:
-      "https://plus.unsplash.com/premium_photo-1663050763676-82ff02c5e02c?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "https://images.unsplash.com/photo-1518291920814-7c4e747d17db?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     "boat-home":
       "https://www.marinetrader.com/wp-content/uploads/2020/12/jet-ski-cat-banner.jpg",
     "small-craft":
@@ -60,7 +60,7 @@ const HeroSection = () => {
         <p className="text-white mb-3 flex items-center gap-3 sm:text-base text-sm">
           {" "}
           <span className="bg-[#FFB800] h-[2px] w-12 inline-block"></span> Buy
-          and Sell {selectedCategory?.name || "Jet Skis"}
+          and Sell {selectedCategory?.name || "Watercrafts"}
         </p>
         <p className="text-white sm:text-5xl text-3xl font-bold sm:leading-tight">
           Freedom is Just <br className="sm:block hidden" /> An Anchor{" "}

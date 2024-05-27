@@ -99,8 +99,7 @@ export default function Selling() {
           </p>
           <div className="category-menu flex flex-wrap">
             <CategoryList
-              className="flex flex-wrap justify-start md:justify-between md:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white
-              sm:px-4 pl-4  mt-3 sm:mb-6 border-2 rounded-lg border-[#D9DFF5]"
+              className="flex flex-wrap justify-center md:justify-between md:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white sm:px-4 pl-1 mt-3 sm:mb-6 border-2 rounded-lg border-[#D9DFF5] items-center"
               activeCategory="border-b-4 border-[#0D1A8B] py-4"
               unActiveCategory="py-4"
               onCategoryChange={(category) => {

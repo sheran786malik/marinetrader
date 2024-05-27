@@ -119,12 +119,13 @@ const Header = ({ menuState, setMenuState }) => {
               alt="hamburger-menu"
             />
             <div className="lg:flex hidden items-center gap-16">
-              <img src={logo} className="w-28" />
-              <ul className="flex items-center gap-10">
+            <Link to="/"> <img src={logo} className="w-28" /></Link>
+
+              {/* <ul className="flex items-center gap-10">
                 {/* <li className="text-[#696E9D]">
                   <Link to="/watercraft">WaterCraft</Link>
                 </li> */}
-                <li className="text-[#696E9D]">
+                {/* <li className="text-[#696E9D]">
                   <Link to="/directory">Directory</Link>
                 </li>
                 <li className="text-[#696E9D]">
@@ -133,7 +134,7 @@ const Header = ({ menuState, setMenuState }) => {
                 <li className="text-[#696E9D]">
                   <Link to="/events">Events</Link>
                 </li>
-              </ul>
+              </ul> */} 
             </div>
             <div
               className={`w-72 p-4 px-0 pb-20 left-0 lg:hidden bg-white fixed top-0 bottom-0  z-[20] text-sm lg:-translate-x-0 transition-transform ${homePageMenu ? "-translate-x-0" : "-translate-x-96"
