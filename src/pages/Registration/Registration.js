@@ -14,11 +14,16 @@ const Registration = () => {
 
   return (
     <>
+      <Link
+        to="/"
+      >
       <img
         src={logo}
         alt="logo"
         className="sm:w-36 w-28 block sm:m-6 sm:mb-0 mx-auto my-6"
       />
+            </Link>
+     
       <div className="flex sm:min-h-[85vh] justify-center xl:justify-normal xl:items-center">
         {/* Left side (Registration options) */}
         <div className="w-full lg:w-1/2 flex flex-col justify-center xl:items-baseline items-center ">
@@ -65,8 +70,9 @@ const Registration = () => {
           </div>
           <Link
             to="/login"
-            className="mt-10 text-sm sm:pb-0 pb-10 text-center text-[#0D1A8B] font-semibold underline"
+            className="mt-10 text-sm sm:pb-0 pb-10 text-[#0D1A8B] font-semibold underline"
           >
+            
             Already a member?
           </Link>
         </div>

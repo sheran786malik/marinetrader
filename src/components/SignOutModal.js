@@ -18,7 +18,7 @@ const SignOutModal = ({ onClick, setMenuState }) => {
     <div className="rounded-lg sd">
       <GiPowerButton color="#FC4040" className="mx-auto" size={40} />
       <p className="text-[#FC4040] font-semibold my-3 text-center">
-        Logout Account
+        Logout 
       </p>
       <p className="text-[#8891B2] w-2/3 mx-auto text-center">
         Are you sure you want to Log Out?{" "}
