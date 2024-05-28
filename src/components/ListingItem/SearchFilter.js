@@ -29,6 +29,7 @@ const SearchFilter = ({
   useEffect(() => {
     setShowFilterMenu(width > 900);
   }, [width]);
+
   const { selectedCategory, conditions, makes, types, dispatch, categories } =
     useContext(AuthContext);
 
@@ -51,12 +52,12 @@ const SearchFilter = ({
   }, [selectedCategory, refresh]);
 
   const initialValues = {
-    setCategoryName: '',
-    make: '',
-    model: '',
-    year: '',
-    type: '',
-    condition: '',
+    setCategoryName: selectedCategory?.id || '',
+    make: make || '',
+    model: model || '',
+    year: year || '',
+    type: type || '',
+    condition: condition || '',
   };
 
   const handleSubmit = async values => {
@@ -84,9 +85,7 @@ const SearchFilter = ({
       setSpinner(false);
     }
   };
-  console.log('Geting Seleted Category');
-  console.log(categories);
-  console.log(setCategoryName);
+
   return (
     <>
       <Formik initialValues={initialValues} onSubmit={handleSubmit}>
@@ -94,21 +93,25 @@ const SearchFilter = ({
           <Form
             className={`flex smallLg:flex-row flex-col gap-3 smallLg:items-end w-full border-t-2 border-b-2 py-6 mb-10 `}
           >
-            {/* <div className='block md:hidden'>
+            <div className='block md:hidden'>
               <SelectDropdown
-                value={selectedCategory?.id || selectedCategory?.id}
+                value={values.setCategoryName}
                 options={categories}
                 label='Category Name'
                 name='setCategoryName'
                 onChange={e => {
-                  setFieldValue('setCategoryName', e.target.value);
-                  setRefresh(e.target.value);
+                  const categoryId = e.target.value;
+                  setFieldValue('setCategoryName', categoryId);
+                  setRefresh(categoryId);
+
+                  const selected = categories.find(category => category.id === categoryId);
+                  dispatch({ type: 'SET_SELECTED_CATEGORY', payload: selected });
                 }}
               />
-            </div> */}
+            </div>
 
             <SelectDropdown
-              value={values?.make || make}
+              value={values.make}
               options={makes}
               label='Make'
               name='make'
@@ -118,7 +121,7 @@ const SearchFilter = ({
               }}
             />
             <SelectDropdown
-              value={values?.model || model}
+              value={values.model}
               options={modals}
               label='Model'
               name='model'
@@ -130,13 +133,13 @@ const SearchFilter = ({
               options={types}
               label='Type'
               name='type'
-              value={values?.type || type}
+              value={values.type}
               onChange={e => {
                 setFieldValue('type', e.target.value);
               }}
             />
             <SelectDropdown
-              value={values?.condition || condition}
+              value={values.condition}
               options={conditions}
               label='Condition'
               name='condition'
@@ -145,7 +148,7 @@ const SearchFilter = ({
               }}
             />
             <SelectDropdown
-              value={values?.year || year}
+              value={values.year}
               options={yearsArray}
               label='Year'
               name='year'
@@ -153,12 +156,6 @@ const SearchFilter = ({
                 setFieldValue('year', e.target.value);
               }}
             />
-            {/* <SelectDropdown
-              options={["priceOptions"]}
-              options2={[""]}
-              label="Price"
-              name="Price"
-            /> */}
             <button
               type='submit'
               className='bg-[#0D1A8B] min-w-[104px] min-h-[48px] hover:bg-[#0a1dbd] text-white py-3 px-6 font-medium rounded-lg smallLg:mt-0 mt-4'
