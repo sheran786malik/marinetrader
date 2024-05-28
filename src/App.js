@@ -1,19 +1,19 @@
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import "swiper/swiper-bundle.css";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { useContext, useEffect } from "react";
-import { AuthContext } from "./Context/AuthContext";
-import ProtectedRoute from "./utils/ProtectedRoute";
-import { getUserData } from "./utils/getUserData";
-import "react-loading-skeleton/dist/skeleton.css";
-import axios from "axios";
-import { SERVER_BASE_URL } from ".";
-import { messaging } from "./utils/firebaseSetup";
-import { getToken, onMessage } from "firebase/messaging";
-import Message from "./components/Message";
-import ErrorBoundary from "./components/ErrorBoundary";
-import { routes } from "./utils/routes";
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import 'swiper/swiper-bundle.css';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { useContext, useEffect } from 'react';
+import { AuthContext } from './Context/AuthContext';
+import ProtectedRoute from './utils/ProtectedRoute';
+import { getUserData } from './utils/getUserData';
+import 'react-loading-skeleton/dist/skeleton.css';
+import axios from 'axios';
+import { SERVER_BASE_URL } from '.';
+import { messaging } from './utils/firebaseSetup';
+import { getToken, onMessage } from 'firebase/messaging';
+import Message from './components/Message';
+import ErrorBoundary from './components/ErrorBoundary';
+import { routes } from './utils/routes';
 
 function App() {
   const {
@@ -24,13 +24,13 @@ function App() {
     isAuthenticated,
     refresh,
   } = useContext(AuthContext);
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem('token');
   useEffect(() => {
     getUserData(user, dispatch, token);
   }, [isAuthenticated, refresh]);
 
   const getIp = async () => {
-    const { data } = await axios.get("https://api.ipify.org?format=json");
+    const { data } = await axios.get('https://api.ipify.org?format=json');
     return data.ip;
   };
 
@@ -46,17 +46,17 @@ function App() {
       const { data } = await axios.get(
         `https://api.exchangerate-api.com/v4/latest/GBP`
       );
-      dispatch({ type: "CURRENCY_RATES", payload: data?.rates });
+      dispatch({ type: 'CURRENCY_RATES', payload: data?.rates });
     }
     fetchCurrencyRates();
     async function fetchOptions(url, type) {
       const { data } = await axios.get(`${SERVER_BASE_URL}/${url}`);
       dispatch({ type: type, payload: data.data });
     }
-    fetchOptions("countries", "SPOTLIGHT_COUNTRIES");
+    fetchOptions('countries', 'SPOTLIGHT_COUNTRIES');
   }, []);
 
-  const paths = ["/subscriptions", "/contact"];
+  const paths = ['/subscriptions', '/contact'];
 
   useEffect(() => {
     async function fetchOptions(url, type) {
@@ -66,28 +66,28 @@ function App() {
         );
         dispatch({ type: type, payload: data.data });
       } catch (error) {
-        console.error("Error fetching data:", error);
+        console.error('Error fetching data:', error);
       }
     }
-    fetchOptions("categories", "CATEGORIES");
-    fetchOptions("make", "MAKES");
+    fetchOptions('categories', 'CATEGORIES');
+    fetchOptions('make', 'MAKES');
 
     const fetchData = async () => {
       try {
         // Check if the current path is not exactly "/selling" and does not match any path from the 'paths' array
         if (
-          window.location.pathname !== "/selling" &&
+          window.location.pathname !== '/selling' &&
           !paths.includes(window.location.pathname)
         ) {
           await Promise.all([
-            fetchOptions("types", "TYPES"),
-            fetchOptions("conditions", "CONDITIONS"),
-            fetchOptions("currencies", "CURRENCY"),
-            fetchOptions("taxes", "TAXES"),
+            fetchOptions('types', 'TYPES'),
+            fetchOptions('conditions', 'CONDITIONS'),
+            fetchOptions('currencies', 'CURRENCY'),
+            fetchOptions('taxes', 'TAXES'),
           ]);
         }
       } catch (error) {
-        console.error("Error fetching data:", error);
+        console.error('Error fetching data:', error);
       }
     };
 
@@ -102,17 +102,17 @@ function App() {
     //requesting permission using Notification API
     const permission = await Notification.requestPermission();
 
-    if (permission === "granted") {
+    if (permission === 'granted') {
       const token = await getToken(messaging, {
         // vapidKey:
         //   "BAiqc7-uEWMc08ecnXYznT5NUPsYlsq5StIPpwPQV5Q9HSmNLU_Zkqmop64QJ2tt3ZeexvHK3j0ZWKIisuy-Hek",
       });
 
       //We can send token to server
-      dispatch({ type: "FCM_TOKEN", payload: token });
-    } else if (permission === "denied") {
+      dispatch({ type: 'FCM_TOKEN', payload: token });
+    } else if (permission === 'denied') {
       //notifications are blocked
-      console.log("You denied for the notification");
+      console.log('You denied for the notification');
     }
   }
 
@@ -121,14 +121,14 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const storedCountry = JSON.parse(localStorage.getItem("selectedCountry"));
+    const storedCountry = JSON.parse(localStorage.getItem('selectedCountry'));
     dispatch({
-      type: "SELECTED_COUNTRY",
+      type: 'SELECTED_COUNTRY',
       payload: storedCountry || {},
     });
   }, []);
 
-  onMessage(messaging, (payload) => {
+  onMessage(messaging, payload => {
     toast(<Message notification={payload.notification} />);
   });
 

@@ -1,30 +1,30 @@
-import React, { useContext, useEffect, useState } from "react";
-import BuyerLayout from "../../components/BuyerLayout/BuyerLayout";
-import ListingItem from "../../components/ListingItem/ListingItem";
-import SearchFilter from "../../components/ListingItem/SearchFilter";
-import { useLocation } from "react-router-dom";
-import axios from "axios";
-import { SERVER_BASE_URL } from "../..";
-import LoadingWrapper from "../../utils/LoadingWrapper";
-import { FaChevronDown } from "react-icons/fa";
-import SortingOptionsMenu from "../../components/SortingOptionsMenu";
-import CustomDropdownMenu from "../../components/CustomDropdownMenu";
+import axios from 'axios';
+import React, { useContext, useEffect, useState } from 'react';
+import { FaChevronDown } from 'react-icons/fa';
+import { useLocation } from 'react-router-dom';
+import { SERVER_BASE_URL } from '../..';
+import { AuthContext } from '../../Context/AuthContext';
+import BuyerLayout from '../../components/BuyerLayout/BuyerLayout';
+import CustomDropdownMenu from '../../components/CustomDropdownMenu';
+import ListingItem from '../../components/ListingItem/ListingItem';
+import SearchFilter from '../../components/ListingItem/SearchFilter';
+import SortingOptionsMenu from '../../components/SortingOptionsMenu';
+import LoadingWrapper from '../../utils/LoadingWrapper';
 import {
   handleSortByDate,
   handleSortByPrice,
-} from "../../utils/SortingFunctions";
-import { AuthContext } from "../../Context/AuthContext";
+} from '../../utils/SortingFunctions';
 
 const ListPage = () => {
   const { selectedCategory } = useContext(AuthContext);
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
-  const category = queryParams.get("category");
-  const make = queryParams.get("make");
-  const model = queryParams.get("model");
-  const type = queryParams.get("type");
-  const condition = queryParams.get("condition");
-  const year = queryParams.get("year");
+  const category = queryParams.get('category');
+  const make = queryParams.get('make');
+  const model = queryParams.get('model');
+  const type = queryParams.get('type');
+  const condition = queryParams.get('condition');
+  const year = queryParams.get('year');
 
   const [searchedListings, setSearchedListings] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -40,7 +40,7 @@ const ListPage = () => {
         if (condition) url += `condition=${condition}&`;
         if (year) url += `year=${year}&`;
 
-        if (url.endsWith("&")) {
+        if (url.endsWith('&')) {
           url = url.slice(0, -1);
         }
 
@@ -55,14 +55,14 @@ const ListPage = () => {
     searchedListing();
   }, []);
 
-  const [categoryName, setCategoryName] = useState("");
-  const [sortType, setSortType] = useState("Sort By");
+  const [categoryName, setCategoryName] = useState('');
+  const [sortType, setSortType] = useState('Sort By');
 
   console.log(searchedListings);
 
   return (
     <BuyerLayout showCategoryList={true}>
-      <div className="2xl:px-24 sm:px-10 px-4">
+      <div className='2xl:px-24 sm:px-10 px-4'>
         <SearchFilter
           setCategoryName={setCategoryName}
           setSearchedListings={setSearchedListings}
@@ -73,19 +73,19 @@ const ListPage = () => {
           type={type}
           year={year}
         />
-        <div className="flex items-center justify-between mb-8">
-          <p className="md:text-2xl text-xl text-[#11133D] font-semibold capitalize">
+        <div className='flex items-center justify-between mb-8'>
+          <p className='md:text-2xl text-xl text-[#11133D] font-semibold capitalize'>
             {/* {selectedCategory?.name || "All"} For Sale */}
-            {`${categoryName || "All"} For Sale`}
+            {`${categoryName || 'All'} For Sale`}
           </p>
 
-          <div className="relative inline-block mr-7">
+          <div className='relative inline-block mr-7'>
             <CustomDropdownMenu
               buttonToOpenMenu={
                 <>
                   <button
-                    className="border-2 hover:bg-[#8891B2] hover:text-white hover:border-[#8891B2] text-sm border-[#C8C8C8] rounded-lg flex items-center gap-4 md:py-3 px-3 py-2 text-[#8891B2]"
-                    name="sortLists"
+                    className='border-2 hover:bg-[#8891B2] hover:text-white hover:border-[#8891B2] text-sm border-[#C8C8C8] rounded-lg flex items-center gap-4 md:py-3 px-3 py-2 text-[#8891B2]'
+                    name='sortLists'
                   >
                     {sortType}
 
@@ -106,10 +106,10 @@ const ListPage = () => {
           </div>
         </div>
 
-        <div className="min-h-[50vh]">
+        <div className='min-h-[50vh]'>
           <LoadingWrapper
             loading={loading}
-            className="top-1/4 xl:-translate-x-0 -translate-x-1/2"
+            className='top-1/4 xl:-translate-x-0 -translate-x-1/2'
           >
             {searchedListings.length == 0 ? (
               <div>No Listing Found</div>

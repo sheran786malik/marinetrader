@@ -1,10 +1,10 @@
-import React, { useContext, useEffect, useState } from "react";
-import HomeHeading from "../HomeHeading";
-import SpotLightListings from "../SpotLightListings/SpotLightListings";
-import axios from "axios";
-import { AuthContext } from "../../Context/AuthContext";
-import { SERVER_BASE_URL } from "../..";
-import LoadingWrapper from "../../utils/LoadingWrapper";
+import axios from 'axios';
+import React, { useContext, useEffect, useState } from 'react';
+import { SERVER_BASE_URL } from '../..';
+import { AuthContext } from '../../Context/AuthContext';
+import LoadingWrapper from '../../utils/LoadingWrapper';
+import HomeHeading from '../HomeHeading';
+import SpotLightListings from '../SpotLightListings/SpotLightListings';
 
 const SpotLight = () => {
   const { country, selectedCategory } = useContext(AuthContext);
@@ -12,13 +12,13 @@ const SpotLight = () => {
   const [homeSpotlights, setHomeSpotlights] = useState([]);
   const [categorySpotlights, setCategorySpotlights] = useState([]);
   const [refresh, setRefresh] = useState(false);
-  const [spotlightType, setSpotlightType] = useState("home");
+  const [spotlightType, setSpotlightType] = useState('home');
 
   const getSpotlight = async (country, setData, url) => {
     try {
       const { data } = await axios.get(
         `${SERVER_BASE_URL}/${url}/spotlight?country=${
-          country || "United Kingdom"
+          country || 'United Kingdom'
         }&category_id=${selectedCategory?.id}`
       );
       setData(data.data);
@@ -30,21 +30,21 @@ const SpotLight = () => {
   };
 
   useEffect(() => {
-    getSpotlight(country?.countryName, setHomeSpotlights, "home");
+    getSpotlight(country?.countryName, setHomeSpotlights, 'home');
   }, [country]);
 
   useEffect(() => {
-    getSpotlight(country?.countryName, setCategorySpotlights, "category");
+    getSpotlight(country?.countryName, setCategorySpotlights, 'category');
   }, [country, selectedCategory]);
 
   useEffect(() => {
     if (selectedCategory) {
-      setSpotlightType("category");
+      setSpotlightType('category');
     }
   }, [selectedCategory]);
 
   return (
-    <div className="mt-24 relative min-h-[40vh]">
+    <div className='mt-24 relative min-h-[40vh]'>
       {/* {spotlightType == "category" ? (
         <HomeHeading
           heading="In The Spotlight"
@@ -57,24 +57,24 @@ const SpotLight = () => {
         ""
       )} */}
       <HomeHeading
-        heading="In The Spotlight"
-        buttonText=""
-        to="/"
-        className="2xl:px-24 sm:px-10 px-6"
+        heading='In The Spotlight'
+        buttonText=''
+        to='/'
+        className='2xl:px-24 sm:px-10 px-6'
       />
 
       <LoadingWrapper
         loading={loading}
-        className="-top-1/2 xl:-translate-x-0 -translate-x-1/2"
+        className='-top-1/2 xl:-translate-x-0 -translate-x-1/2'
       >
-        {spotlightType == "category" ? (
+        {spotlightType == 'category' ? (
           categorySpotlights.length == 0 ? (
-            <p className="min-h-[40vh] flex items-center justify-center mt-6">
+            <p className='min-h-[40vh] flex items-center justify-center mt-6'>
               No Category SpotLights Found
             </p>
           ) : (
             <>
-              <div className="2xl:px-24 sm:px-10 px-6 mt-5 grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-10">
+              <div className='2xl:px-24 sm:px-10 px-6 mt-5 grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-10'>
                 {categorySpotlights.map(
                   ({
                     id,
@@ -88,6 +88,8 @@ const SpotLight = () => {
                     model,
                     category,
                     year,
+                    company_logo,
+                    country,
                   }) => (
                     <SpotLightListings
                       make={make}
@@ -95,6 +97,8 @@ const SpotLight = () => {
                       year={year}
                       category={category}
                       key={id}
+                      company_logo={company_logo}
+                      country={country}
                       id={id}
                       title={title}
                       category_id={category_id}
@@ -115,12 +119,12 @@ const SpotLight = () => {
             </>
           )
         ) : homeSpotlights.length == 0 ? (
-          <p className="min-h-[40vh] flex items-center justify-center mt-6">
+          <p className='min-h-[40vh] flex items-center justify-center mt-6'>
             No Spotlight Adverts Found
           </p>
         ) : (
           <>
-            <div className="2xl:px-24 sm:px-10 px-6 mt-5 grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-10">
+            <div className='2xl:px-24 sm:px-10 px-6 mt-5 grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-10'>
               {homeSpotlights.map(
                 ({
                   id,
@@ -134,6 +138,8 @@ const SpotLight = () => {
                   model,
                   category,
                   year,
+                  country,
+                  company_logo,
                 }) => (
                   <SpotLightListings
                     make={make}
@@ -145,6 +151,8 @@ const SpotLight = () => {
                     title={title}
                     category_id={category_id}
                     price={price}
+                    country={country}
+                    company_logo={company_logo}
                     image={images[0]?.image}
                     advertID={advert_package_id}
                     setRefresh={setRefresh}
