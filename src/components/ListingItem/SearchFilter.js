@@ -2,7 +2,7 @@ import axios from 'axios';
 import { Form, Formik } from 'formik';
 import React, { useContext, useEffect, useState } from 'react';
 import { Oval } from 'react-loader-spinner';
-import { SERVER_BASE_URL } from '../..';
+import { SERVER_BASE_URL, categoriesList } from '../..';
 import { AuthContext } from '../../Context/AuthContext';
 import { useWindowSize } from '../../Hooks/windowResize';
 import { yearsArray } from '../../utils/DummyData';
@@ -32,9 +32,10 @@ const SearchFilter = ({
 
   const { selectedCategory, conditions, makes, types, dispatch, categories } =
     useContext(AuthContext);
-
   const fetchModalsByMake = async () => {
     console.log(refresh);
+    console.log('Before Fetching');
+    console.log(fetchModalsByMake);
     try {
       const { data } = await axios.get(
         `${SERVER_BASE_URL}/models?make_id=${refresh}&category_id=${selectedCategory?.id}`
@@ -85,6 +86,8 @@ const SearchFilter = ({
       setSpinner(false);
     }
   };
+  console.log('Start');
+  console.log(selectedCategory);
 
   return (
     <>
@@ -95,22 +98,34 @@ const SearchFilter = ({
           >
             <div className='block md:hidden'>
               <SelectDropdown
-                value={values.setCategoryName}
+                value={selectedCategory?.id}
                 options={categories}
-                label='Category Name'
-                name='setCategoryName'
+                label='Category'
+                name='category'
                 onChange={e => {
                   const categoryId = e.target.value;
-                  setFieldValue('setCategoryName', categoryId);
+                  // setFieldValue('category', categoryId);
+                  setFieldValue('category', e.target.value);
                   setRefresh(categoryId);
 
-                  const selected = categories.find(category => category.id === categoryId);
-                  dispatch({ type: 'SET_SELECTED_CATEGORY', payload: selected });
+                  const selected = categories.find(
+                    category => category.id === categoryId
+                  );
+                  dispatch({
+                    type: 'SELECTED_CATEGORY',
+
+                    // type: 'SET_SELECTED_CATEGORY',
+                    // payload: selected,
+                    payload: {
+                      name: categoriesList[e.target.value],
+                      id: e.target.value,
+                    },
+                  });
                 }}
               />
             </div>
 
-            <SelectDropdown
+            {/* <SelectDropdown
               value={values.make}
               options={makes}
               label='Make'
@@ -119,8 +134,20 @@ const SearchFilter = ({
                 setFieldValue('make', e.target.value);
                 setRefresh(e.target.value);
               }}
-            />
+            /> */}
+
             <SelectDropdown
+              value={values?.make}
+              label='Make'
+              name='make'
+              options={makes}
+              onChange={e => {
+                setFieldValue('make', e.target.value);
+                setRefresh(e.target.value);
+              }}
+            />
+
+            {/* <SelectDropdown
               value={values.model}
               options={modals}
               label='Model'
@@ -128,8 +155,18 @@ const SearchFilter = ({
               onChange={e => {
                 setFieldValue('model', e.target.value);
               }}
-            />
+            /> */}
             <SelectDropdown
+              label='Model'
+              name='model'
+              options={modals}
+              value={values?.model}
+              onChange={e => {
+                setFieldValue('model', e.target.value);
+              }}
+            />
+
+            {/* <SelectDropdown
               options={types}
               label='Type'
               name='type'
@@ -137,7 +174,17 @@ const SearchFilter = ({
               onChange={e => {
                 setFieldValue('type', e.target.value);
               }}
+            /> */}
+            <SelectDropdown
+              label='Type'
+              name='type'
+              options={types}
+              value={values?.type}
+              onChange={e => {
+                setFieldValue('type', e.target.value);
+              }}
             />
+
             <SelectDropdown
               value={values.condition}
               options={conditions}
