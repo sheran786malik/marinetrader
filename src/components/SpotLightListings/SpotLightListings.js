@@ -1,9 +1,11 @@
 import { faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import React, { useContext } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
+import { GetCountries } from 'react-country-state-city/dist/cjs';
 import { FaArrowRight } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { AuthContext } from '../../Context/AuthContext';
+
 const SpotLightListings = ({
   id,
   title,
@@ -11,10 +13,12 @@ const SpotLightListings = ({
   isFeatured,
   isNews,
   newsTitle,
+  cities,
   newsDate,
+  advert,
   thumbnail,
   category_id,
-  country,
+  // country,
   company_logo,
   image,
   advertID,
@@ -23,9 +27,32 @@ const SpotLightListings = ({
   category,
   model,
   year,
+  user,
   advert_package,
 }) => {
   const { selectedCategory } = useContext(AuthContext);
+  const [countries, setCountries] = useState([]);
+  // const { user } = Object(advert);
+  const { city, country } = Object(user);
+  const initialValues = {
+    advert: id,
+  };
+  useEffect(() => {
+    GetCountries().then(result => {
+      setCountries(result);
+    });
+  }, []);
+
+  function getCountry(countryName) {
+    const country = countries.find(country => country?.id == countryName);
+    return country;
+  }
+
+  console.log('user:', user);
+  console.log('City:', cities);
+  console.log('Country:', country);
+  console.log('Country Name:', getCountry(country)?.name);
+
   return (
     <Link
       to={`/listings/${category?.slug}/${make?.name}-${model?.name}-${year}/${id}`}
@@ -38,27 +65,6 @@ const SpotLightListings = ({
           <p className='text-[#11133D] font-semibold mt-2 mb-3'>{newsTitle}</p>
         </div>
       ) : (
-        // <div>
-        //   <div className="relative w-full ">
-        //     <img
-        //       src={image}
-        //       className="w-full lg:max-h-[250px] lg:min-h-[250px] object-cover max-h-[250px] min-h-[250px] rounded-md"
-        //     />
-        //     {/* <FaHeart className="absolute right-4 top-4" size={20} /> */}
-        //     {advert_package?.name?.toLowerCase() == "featured" ? (
-        //       <img src={featuredImage} className="absolute w-24 top-3" />
-        //     ) : (
-        //       ""
-        //     )}
-        //   </div>
-        //   <p className="text-[#8891B2] text-sm mt-2">
-        //     {categoriesList[category_id]}
-        //   </p>
-        //   <p className="text-[#11133D] font-semibold">{title}</p>
-        //   <p className="text-[#0D1A8B] mt-2 font-semibold">
-        //     £{Number(price).toFixed(0)}
-        //   </p>
-        // </div>
         <div className='relative'>
           <div
             style={{
@@ -95,11 +101,6 @@ const SpotLightListings = ({
             </div>
             <div className='flex justify-between items-center mt-2'>
               <div className='w-[36px] h-[36px]'>
-                {/* <img
-                  // src='/Marine_trader_Spotcard.svg'
-                  src='/{company_logo}'
-                  alt='Marine trader Spotcard'
-                /> */}
                 {company_logo ? (
                   <img
                     src={company_logo}
@@ -111,7 +112,7 @@ const SpotLightListings = ({
               </div>
               <div className='flex items-center'>
                 <img src='/location_on.svg' alt='location' className='mr-1' />
-                <p className='text-sm text-[#0D1A8B] '>{country}</p>
+                <p className='text-sm text-[#0D1A8B] '>{city}</p>
               </div>
             </div>
           </div>

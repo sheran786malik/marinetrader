@@ -42,6 +42,8 @@ const SpotLight = () => {
       setSpotlightType('category');
     }
   }, [selectedCategory]);
+  const cities = homeSpotlights.map(({ user }) => user.city);
+  console.log('cities:', cities);
 
   return (
     <div className='mt-24 relative min-h-[40vh]'>
@@ -82,9 +84,11 @@ const SpotLight = () => {
                     price,
                     category_id,
                     images,
+                    user,
                     advert_package_id,
                     advert_package,
                     make,
+                    cities,
                     model,
                     category,
                     year,
@@ -95,10 +99,12 @@ const SpotLight = () => {
                       make={make}
                       model={model}
                       year={year}
+                      user={user}
                       category={category}
                       key={id}
                       company_logo={company_logo}
                       country={country}
+                      cities={user.city}
                       id={id}
                       title={title}
                       category_id={category_id}
@@ -136,6 +142,8 @@ const SpotLight = () => {
                   advert_package,
                   make,
                   model,
+                  user,
+                  city,
                   category,
                   year,
                   country,
@@ -148,10 +156,12 @@ const SpotLight = () => {
                     category={category}
                     key={id}
                     id={id}
+                    cities={cities}
                     title={title}
                     category_id={category_id}
                     price={price}
                     country={country}
+                    user={user}
                     company_logo={company_logo}
                     image={images[0]?.image}
                     advertID={advert_package_id}

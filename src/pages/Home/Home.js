@@ -1,7 +1,7 @@
-import React from "react";
-import HeroSection from "../../components/HeroSection/HeroSection";
-import SpotLight from "../../components/SpotLight/SpotLight";
-import BuyerLayout from "../../components/BuyerLayout/BuyerLayout";
+import React from 'react';
+import BuyerLayout from '../../components/BuyerLayout/BuyerLayout';
+import HeroSection from '../../components/HeroSection/HeroSection';
+import SpotLight from '../../components/SpotLight/SpotLight';
 
 const HomePage = () => {
   return (

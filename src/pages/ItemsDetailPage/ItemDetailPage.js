@@ -101,7 +101,8 @@ const ItemDetailPage = () => {
   const handleTabClick = tab => {
     setSelectedTab(tab);
   };
-
+  console.log('New Data', advert);
+  // console.log('listing', similarListings);
   return (
     <LoadingWrapper
       loading={loading}
@@ -196,9 +197,12 @@ const ItemDetailPage = () => {
                     images,
                     advert_package_id,
                     company_logo,
+                    // user,
                     country,
                   }) => (
                     <SpotLightListings
+                      advert={advert}
+                      user={advert.user}
                       make={make}
                       model={model}
                       category={category}

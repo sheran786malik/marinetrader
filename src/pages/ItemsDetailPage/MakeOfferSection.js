@@ -1,18 +1,18 @@
-import React, { useEffect, useState } from "react";
-import MakeOfferForm from "../../components/ItemDetailsPage/MakeOfferForm";
-import { CiDeliveryTruck } from "react-icons/ci";
-import { BiDroplet } from "react-icons/bi";
-import { userProfile } from "../../assets";
-import { FaHandHoldingUsd, FaTools } from "react-icons/fa";
-import ContentToggle from "../../components/ItemDetailsPage/ToggleContent";
-import OfferSectionHeader from "./OfferSectionHeader";
-import axios from "axios";
-import { SERVER_BASE_URL } from "../..";
-import { convertTimestampToMonthYear } from "../../utils/TimeStampConverter";
-import { makeOfferValidationSchema } from "../../utils/ValidationSchema";
-import { toast } from "react-toastify";
-import { Tooltip } from "react-tooltip";
-import { GetCountries } from "react-country-state-city/dist/cjs";
+import axios from 'axios';
+import React, { useEffect, useState } from 'react';
+import { GetCountries } from 'react-country-state-city/dist/cjs';
+import { BiDroplet } from 'react-icons/bi';
+import { CiDeliveryTruck } from 'react-icons/ci';
+import { FaHandHoldingUsd, FaTools } from 'react-icons/fa';
+import { toast } from 'react-toastify';
+import { Tooltip } from 'react-tooltip';
+import { SERVER_BASE_URL } from '../..';
+import { userProfile } from '../../assets';
+import MakeOfferForm from '../../components/ItemDetailsPage/MakeOfferForm';
+import ContentToggle from '../../components/ItemDetailsPage/ToggleContent';
+import { convertTimestampToMonthYear } from '../../utils/TimeStampConverter';
+import { makeOfferValidationSchema } from '../../utils/ValidationSchema';
+import OfferSectionHeader from './OfferSectionHeader';
 
 const MakeOfferSection = ({ advert }) => {
   const [spinner, setSpinner] = useState(false);
@@ -44,27 +44,27 @@ const MakeOfferSection = ({ advert }) => {
     phone_no,
   } = Object(user);
 
-  const isPrivateSeller = seller_type == "private seller";
+  const isPrivateSeller = seller_type == 'private seller';
 
   const initialValues = {
-    name: "",
-    email: "",
-    phone: "",
-    offer: "",
+    name: '',
+    email: '',
+    phone: '',
+    offer: '',
     currency: currency_id,
     advert: id,
   };
 
-  const handleFormSubmit = async (values) => {
-    if (advert_status == "paid") {
-      console.log("Form submitted with values:", values);
+  const handleFormSubmit = async values => {
+    if (advert_status == 'paid') {
+      console.log('Form submitted with values:', values);
       setSpinner(true);
 
       try {
         const { data } = await axios.post(`${SERVER_BASE_URL}/offer`, values, {
           headers: {
-            "Content-Type": "multipart/form-data",
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            'Content-Type': 'multipart/form-data',
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
         });
         console.log(data);
@@ -76,25 +76,25 @@ const MakeOfferSection = ({ advert }) => {
         setSpinner(false);
       }
     } else {
-      toast.error("You have to pay for advert in order to create offer");
+      toast.error('You have to pay for advert in order to create offer');
     }
   };
 
   useEffect(() => {
-    GetCountries().then((result) => {
+    GetCountries().then(result => {
       setCountries(result);
     });
   }, []);
 
   function getCountry(countryName) {
-    const country = countries.find((country) => country?.id == countryName);
+    const country = countries.find(country => country?.id == countryName);
     return country;
   }
 
   return (
-    <div className="xl:w-4/12 w-full">
-      <div className="rounded-lg border-2">
-        <div className="hidden sm:block">
+    <div className='xl:w-4/12 w-full'>
+      <div className='rounded-lg border-2'>
+        <div className='hidden sm:block'>
           <OfferSectionHeader
             phone_no={phone_no}
             email={email}
@@ -103,67 +103,67 @@ const MakeOfferSection = ({ advert }) => {
           />
         </div>
 
-        <Tooltip id="my-tooltip-5" place="bottom" content="Finance" />
-        <Tooltip id="my-tooltip-6" place="bottom" content="Warrenty" />
+        <Tooltip id='my-tooltip-5' place='bottom' content='Finance' />
+        <Tooltip id='my-tooltip-6' place='bottom' content='Warrenty' />
         <Tooltip
-          id="my-tooltip-7"
-          place="bottom"
-          content="Water Test Facility"
+          id='my-tooltip-7'
+          place='bottom'
+          content='Water Test Facility'
         />
-        <Tooltip id="my-tooltip-8" place="bottom" content="Part Exchange" />
+        <Tooltip id='my-tooltip-8' place='bottom' content='Part Exchange' />
 
-        <div className="flex gap-4 items-center sm:px-7 py-6 px-4">
+        <div className='flex gap-4 items-center sm:px-7 py-6 px-4'>
           <img
             src={image_field || main_picture || userProfile}
-            className="rounded-full w-20 h-20 object-cover"
+            className='rounded-full w-20 h-20 object-cover'
           />
           <div>
-            <p className="text-[#11133D] font-semibold">{user_name}</p>
-            <p className="text-sm text-[#696E9D]">
+            <p className='text-[#11133D] font-semibold'>{user_name}</p>
+            <p className='text-sm text-[#696E9D]'>
               Member Since {convertTimestampToMonthYear(created_at)}
             </p>
-            <p className="text-[#11133D] font-semibold text-sm">
+            <p className='text-[#11133D] font-semibold text-sm'>
               {city}, {getCountry(country)?.name}
             </p>
           </div>
         </div>
-        <div className="flex items-center justify-between pb-6 sm:px-7 px-4 text-[#696E9D] ">
-          <p className="text-[#11133D] font-medium sm:text-base text-sm capitalize">
+        <div className='flex items-center justify-between pb-6 sm:px-7 px-4 text-[#696E9D] '>
+          <p className='text-[#11133D] font-medium sm:text-base text-sm capitalize'>
             {user?.seller_type}
           </p>
-          <div className="flex items-center sm:gap-5 gap-4">
+          <div className='flex items-center sm:gap-5 gap-4'>
             {/* finance_available */}
-            {finance_available == "yes" ? (
-              <FaHandHoldingUsd data-tooltip-id={"my-tooltip-5"} size={24} />
+            {finance_available == 'yes' ? (
+              <FaHandHoldingUsd data-tooltip-id={'my-tooltip-5'} size={24} />
             ) : (
-              ""
+              ''
             )}
 
-            {warranty == "yes" ? (
+            {warranty == 'yes' ? (
               <CiDeliveryTruck
-                data-tooltip-id={"my-tooltip-6"}
+                data-tooltip-id={'my-tooltip-6'}
                 size={30}
-                fill="#696E9D"
+                fill='#696E9D'
               />
             ) : (
-              ""
+              ''
             )}
-            {water_test_facility == "yes" ? (
-              <BiDroplet data-tooltip-id={"my-tooltip-7"} size={20} />
+            {water_test_facility == 'yes' ? (
+              <BiDroplet data-tooltip-id={'my-tooltip-7'} size={20} />
             ) : (
-              ""
+              ''
             )}
-            {part_exchange_available == "yes" ? (
-              <FaTools data-tooltip-id={"my-tooltip-8"} size={20} />
+            {part_exchange_available == 'yes' ? (
+              <FaTools data-tooltip-id={'my-tooltip-8'} size={20} />
             ) : (
-              ""
+              ''
             )}
           </div>
         </div>
-        <p className="sm:px-7 px-4 py-6 bg-[#B6BDD7] bg-opacity-20 text-[#11133D] font-semibold text-xl ">
+        <p className='sm:px-7 px-4 py-6 bg-[#B6BDD7] bg-opacity-20 text-[#11133D] font-semibold text-xl '>
           Make An Offer
         </p>
-        <div className="sm:px-7 py-6 px-4">
+        <div className='sm:px-7 py-6 px-4'>
           <MakeOfferForm
             initialValues={initialValues}
             handleFormSubmit={handleFormSubmit}
@@ -175,7 +175,7 @@ const MakeOfferSection = ({ advert }) => {
       </div>
       {!isPrivateSeller ? (
         <>
-          {" "}
+          {' '}
           {/* <div className="rounded-lg border-2 mt-5">
             <ContentToggle
               className="flex justify-between cursor-pointer items-center py-6 px-7"
@@ -204,27 +204,27 @@ const MakeOfferSection = ({ advert }) => {
             </div>
           </div> */}
           {facilities?.length == 0 || facilities?.length == undefined ? (
-            ""
+            ''
           ) : (
-            <div className="rounded-lg border-2 mt-5">
+            <div className='rounded-lg border-2 mt-5'>
               <ContentToggle
-                className="flex justify-between cursor-pointer items-center py-6 px-7"
+                className='flex justify-between cursor-pointer items-center py-6 px-7'
                 setShowContent={setShowFacilities}
-                title="Facilities"
-                textStyles="font-semibold md:text-xl text-base text-[#11133D]"
+                title='Facilities'
+                textStyles='font-semibold md:text-xl text-base text-[#11133D]'
                 iconSize={24}
               />
               <div
                 className={`pb-5 px-7 ${
-                  showFacilities ? "block" : "hidden"
+                  showFacilities ? 'block' : 'hidden'
                 } grid grid-cols-2`}
               >
-                {facilities?.map((day) => {
+                {facilities?.map(day => {
                   return (
-                    <div className=" mt-5 text-[#11133D] font-semibold">
-                      <div className="flex items-center gap-5">
-                        <span className="h-2 w-2 rounded-full bg-[#0D1A8B]"></span>
-                        <p className="sm:text-base text-sm">{day}</p>
+                    <div className=' mt-5 text-[#11133D] font-semibold'>
+                      <div className='flex items-center gap-5'>
+                        <span className='h-2 w-2 rounded-full bg-[#0D1A8B]'></span>
+                        <p className='sm:text-base text-sm'>{day}</p>
                       </div>
                     </div>
                   );
@@ -234,7 +234,7 @@ const MakeOfferSection = ({ advert }) => {
           )}
         </>
       ) : (
-        ""
+        ''
       )}
     </div>
   );
