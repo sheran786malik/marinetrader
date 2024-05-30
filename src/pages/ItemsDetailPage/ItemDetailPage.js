@@ -76,7 +76,7 @@ const ItemDetailPage = () => {
     {
       id: 'itemOverview',
       label: (
-        <div className='flex items-center gap-2 justify-center'>
+        <div className='flex items-center gap-1 justify-center'>
           <FaClipboardList size={19} /> Overview
         </div>
       ),
@@ -84,7 +84,7 @@ const ItemDetailPage = () => {
     {
       id: 'specifications',
       label: (
-        <div className='flex items-center gap-2 justify-center'>
+        <div className='flex items-center gap-1 justify-center'>
           <FaSearch size={19} /> Specifications
         </div>
       ),
@@ -92,7 +92,7 @@ const ItemDetailPage = () => {
     {
       id: 'itemVideos',
       label: (
-        <div className='flex items-center gap-2 justify-center'>
+        <div className='flex items-center gap-1 justify-center'>
           <FaVideo size={19} /> Videos
         </div>
       ),
@@ -152,7 +152,7 @@ const ItemDetailPage = () => {
             ''
           )}
 
-          <div className='flex xl:flex-row flex-col gap-6 mt-8 items-start '>
+          <div className='flex xl:flex-row flex-col gap-2 md:gap-6 mt-8 items-start '>
             <div
               className={`${
                 price_type == 'enterInfo' ? 'xl:w-8/12' : 'w-full'
@@ -163,7 +163,7 @@ const ItemDetailPage = () => {
                   tabs={tabs}
                   selectedTab={selectedTab}
                   handleTabClick={handleTabClick}
-                  className='w-[700px] sm:text-base text-sm sm:w-full'
+                  className='sm:text-base text-sm sm:w-full'
                 />
               </div>
               <div className='tab-content xl:px-6 py-10'>
