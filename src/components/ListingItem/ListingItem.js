@@ -13,10 +13,11 @@ import { toast } from 'react-toastify';
 import { SERVER_BASE_URL } from '../..';
 import { AuthContext } from '../../Context/AuthContext';
 import { featuredRevert } from '../../assets';
-import {
-  closeModal,
-  openModal,
-} from '../../utils/ModalOpeningClosingFunctions';
+import
+  {
+    closeModal,
+    openModal,
+  } from '../../utils/ModalOpeningClosingFunctions';
 import { makeOfferValidationSchema } from '../../utils/ValidationSchema';
 import MakeOfferForm from '../ItemDetailsPage/MakeOfferForm';
 import Modal from '../Modal';
@@ -386,8 +387,8 @@ const ListingItem = ({ itemData }) => {
                   }}
                 >
                   <img
-                    src='/offer.svg'
-                    alt='email icon'
+                    src='/Offer.svg'
+                    alt='Offer icon'
                     className='w-5 h-5 mr-2'
                   />
                   <p className='text-white me-2' id='my-tooltip-23'>
@@ -402,8 +403,8 @@ const ListingItem = ({ itemData }) => {
                   }}
                 >
                   <img
-                    src='/call.svg'
-                    alt='email icon'
+                    src='/Call.svg'
+                    alt='call icon'
                     className='w-5 h-5 mr-2'
                   />
                   <p className='text-white me-2' id={`phone_no${id}`}>
