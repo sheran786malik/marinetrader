@@ -13,11 +13,10 @@ import { toast } from 'react-toastify';
 import { SERVER_BASE_URL } from '../..';
 import { AuthContext } from '../../Context/AuthContext';
 import { featuredRevert } from '../../assets';
-import
-  {
-    closeModal,
-    openModal,
-  } from '../../utils/ModalOpeningClosingFunctions';
+import {
+  closeModal,
+  openModal,
+} from '../../utils/ModalOpeningClosingFunctions';
 import { makeOfferValidationSchema } from '../../utils/ValidationSchema';
 import MakeOfferForm from '../ItemDetailsPage/MakeOfferForm';
 import Modal from '../Modal';
@@ -138,7 +137,7 @@ const ListingItem = ({ itemData }) => {
             : 'bg-[#F9FBFE]'
         } rounded-lg block mt-11`}
       >
-        <div className='flex flex-col lg:flex-row bg-[#FEF9EE] rounded-lg w-[100%]'>
+        <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>
           <div className='bg-center bg-no-repeat w-full rounded-lg h-96 lg:h-[340px] lg:w-[437px] p-2'>
             <Slider {...sliderSettings} className='list-slider'>
               {images?.map(({ image, id }) => {
@@ -342,10 +341,10 @@ const ListingItem = ({ itemData }) => {
                           <div className='ml-4 mt-2'>
                             <p className='font-medium text-nowrap'>
                               {user_name}
-                              <span>({seller_type})</span>
+                              {/* <span></span> */}
                             </p>
                             <p className='text-sm text-gray-500 text-nowrap'>
-                              (Trade Seller)
+                              {seller_type}
                             </p>
                             <div className='flex items-center mt-1'>
                               <img
