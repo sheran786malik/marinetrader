@@ -148,11 +148,11 @@ const ItemDetailPage = () => {
               <p className='text-2xl font-semibold text-[#11133D]'>
                 {advert.title}
               </p>{' '}
-              <p className='text-2xl font-semibold text-[#696E9D]'>
+              <p className='text-xs font-semibold text-[#696E9D]'>
                 {advert.sub_title}
               </p>
             </div>
-            <div className='relative'>
+            <div className='flex gap-1'>
               <p className='text-[#11133D] font-semibold sm:text-4xl text-2xl'>
                 {advert?.currency?.symbol}
                 {advert?.price}
@@ -162,7 +162,7 @@ const ItemDetailPage = () => {
                   ? `Tax: ${advert.tax.value}%`
                   : 'Non Taxable'}
               </p> */}
-              <p className='absolute top-0 -right-12'>
+              <p className='top-0 -right-12'>
                 {advert?.trailers == 'yes' ? (
                   <GiSailboat color='#1CBF73' size={35} />
                 ) : advert?.trailers == 'no' ? (
