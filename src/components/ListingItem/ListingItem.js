@@ -1,53 +1,35 @@
-// SliderComponent.js
-import React, { useContext, useEffect, useState } from "react";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import { Tooltip } from "react-tooltip";
+import React, { useContext, useEffect, useState } from 'react';
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick-theme.css';
+import 'slick-carousel/slick/slick.css';
+
+import { faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUser } from '@fortawesome/free-solid-svg-icons'; // Import the specific icon you need
-
-
-import {
-  FaCalendarAlt,
-  FaChevronLeft,
-  FaChevronRight,
-  FaCog,
-  FaDollarSign,
-  FaEnvelope,
-  FaHandHoldingUsd,
-  FaMapMarkedAlt,
-  FaPhone,
-  FaShip,
-  FaTools,
-  FaUser,
-} from "react-icons/fa";
-import { featuredRevert, logo } from "../../assets";
-import { Link } from "react-router-dom";
-import { AuthContext } from "../../Context/AuthContext";
-import { GetCountries } from "react-country-state-city/dist/cjs";
-import { BiDroplet } from "react-icons/bi";
-import { CiDeliveryTruck } from "react-icons/ci";
-import axios from "axios";
-import Modal from "../Modal";
-import MakeOfferForm from "../ItemDetailsPage/MakeOfferForm";
-import { SERVER_BASE_URL } from "../..";
-import { toast } from "react-toastify";
-import { makeOfferValidationSchema } from "../../utils/ValidationSchema";
+import axios from 'axios';
+import { GetCountries } from 'react-country-state-city/dist/cjs';
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import { SERVER_BASE_URL } from '../..';
+import { AuthContext } from '../../Context/AuthContext';
+import { featuredRevert } from '../../assets';
 import {
   closeModal,
   openModal,
-} from "../../utils/ModalOpeningClosingFunctions";
+} from '../../utils/ModalOpeningClosingFunctions';
+import { makeOfferValidationSchema } from '../../utils/ValidationSchema';
+import MakeOfferForm from '../ItemDetailsPage/MakeOfferForm';
+import Modal from '../Modal';
 
 const ListingItem = ({ itemData }) => {
-  console.log('itemmmmmmm', itemData)
+  console.log('itemmmmmmm', itemData);
   const sliderSettings = {
     infinite: false,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
-    nextArrow: <FaChevronRight color="transparent" size={10} />,
-    prevArrow: <FaChevronLeft color="transparent" size={10} />,
+    nextArrow: <FaChevronRight color='transparent' size={10} />,
+    prevArrow: <FaChevronLeft color='transparent' size={10} />,
   };
 
   const {
@@ -56,10 +38,12 @@ const ListingItem = ({ itemData }) => {
     title,
     description,
     hours,
+    color,
     year,
     price,
     condition,
     make,
+    image,
     model,
     tags,
     user: listItemUser,
@@ -72,10 +56,8 @@ const ListingItem = ({ itemData }) => {
     part_exchange_available,
     finance_available,
     advert_status,
-    tax
+    tax,
   } = Object(itemData);
-
-  console.log(itemData)
 
   const { currencyRates, user } = useContext(AuthContext);
   const [spinner, setSpinner] = useState(false);
@@ -97,80 +79,36 @@ const ListingItem = ({ itemData }) => {
   } = Object(listItemUser);
 
   const [countries, setCountries] = useState([]);
-  // const [states, setStates] = useState([]);
-  // const [cities, setCities] = useState([]);
-  // const [AllStates, setAllStates] = useState([]);
-  // const [cityByStates, setCitiesByStates] = useState([]);
 
   useEffect(() => {
-
-    GetCountries().then((result) => {
+    GetCountries().then(result => {
       setCountries(result);
     });
-    // getOptions(
-    //   "https://venkatmcajj.github.io/react-country-state-city/data/statesminified.json",
-    //   setStates
-    // );
-
-    // getOptions(
-    //   "https://venkatmcajj.github.io/react-country-state-city/data/citiesminified.json",
-    //   setCities
-    // );
   }, []);
 
   function getCountry(countryName) {
-    const country = countries.find((country) => country?.id == countryName);
+    const country = countries.find(country => country?.id == countryName);
     return country;
   }
 
-
-
-  // useEffect(() => {
-  //   setAllStates((prevStates) => {
-  //     const newStates = cities?.reduce((acc, city) => {
-  //       return acc.concat(Object(city)?.states);
-  //     }, []);
-
-  //     return [...prevStates, ...newStates];
-  //   });
-  // }, [cities]);
-
-  // function getCitiesByStates(stateID) {
-  //   const selectedCities = AllStates?.find((state) => state?.id == stateID);
-  //   setCitiesByStates(selectedCities?.cities);
-  // }
-
-  // function getCity(ID) {
-  //   const city = cityByStates?.find((city) => city?.id == ID);
-  //   return city;
-  // }
-
-  // useEffect(() => {
-  //   getCitiesByStates(region);
-  //   getCity(city);
-  // }, [states, countries, AllStates]);
-
-  // console.log(currencyRates[currency?.currency_code]);
-
   const initialValues = {
-    name: "",
-    email: "",
-    phone: "",
-    offer: "",
+    name: '',
+    email: '',
+    phone: '',
+    offer: '',
     currency: currency_id,
     advert: id,
   };
 
-  const handleFormSubmit = async (values) => {
-    // Your logic for handling form submission
-    console.log("Form submitted with values:", values);
+  const handleFormSubmit = async values => {
+    console.log('Form submitted with values:', values);
     setSpinner(true);
 
     try {
       const { data } = await axios.post(`${SERVER_BASE_URL}/offer`, values, {
         headers: {
-          "Content-Type": "multipart/form-data",
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
+          'Content-Type': 'multipart/form-data',
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
       });
 
@@ -183,424 +121,307 @@ const ListingItem = ({ itemData }) => {
     }
   };
 
+  console.log('Tags', itemData.tags);
+
   return (
     <>
       <Link
         key={id}
-        // to={`/listings/${make?.name}-${id}`}
         to={`/listings/${category?.slug}/${make?.name}-${model?.name.replace(
           /\s+/g,
-          "-"
+          '-'
         )}-${year}/${id}`}
-        className={`${advert_package?.name?.toLowerCase() == "featured"
-          ? "bg-[#FEF9EE] border-4  border-[#FFB800]"
-          : "bg-[#F9FBFE]"
-          } rounded-lg sm:px-5 sm:py-5 p-4 block mt-11 `}
+        className={`${
+          advert_package?.name?.toLowerCase() == 'featured'
+            ? 'bg-[#FEF9EE] border-4 border-[#FFB800]'
+            : 'bg-[#F9FBFE]'
+        } rounded-lg block mt-11`}
       >
-        <div className={`flex md:flex-row flex-col gap-5 `}>
-          <div className="lg:w-2/12 md:w-4/12 w-full relative">
-            <Slider {...sliderSettings} className="list-slider">
+        <div className='flex flex-col lg:flex-row bg-[#FEF9EE] rounded-lg w-[100%]'>
+          <div className='bg-center bg-no-repeat w-full rounded-lg h-96 lg:h-[340px] lg:w-[437px] p-2'>
+            <Slider {...sliderSettings} className='list-slider'>
               {images?.map(({ image, id }) => {
                 return (
                   <img
+                    className='w-[437px] h-[324px] object-cover rounded-lg'
                     key={id}
-                    className="rounded-lg sm:min-h-48 min-h-32 object-cover"
                     src={image}
+                    alt=''
                   />
                 );
               })}
             </Slider>
-            {advert_package?.name?.toLowerCase() == "featured" ? (
+            {advert_package?.name?.toLowerCase() == 'featured' ? (
               <img
                 src={featuredRevert}
-                className="w-24 absolute top-3 right-0"
-                alt="featured-image"
+                className='w-[437px] h-[324px] object-cover rounded-lg absolute right-0 hidden'
+                alt='featured-image'
               />
             ) : (
-              ""
+              ''
             )}
           </div>
 
-          {/* Right Side - Item Details */}
-          <div className="lg:w-10/12 md:w-8/12">
-            {/* Item Heading */}
-            <div className="flex justify-between items-center">
-              <div className="flex gap-4">
-                <h2 className="md:text-xl text-base text-[#11133D] font-semibold">
-                  {title}
-                </h2>
-                {/* <p className="bg-white md:flex hidden shadow-2xl  items-center justify-center custom-shadow rounded-full w-7 h-7">
-                  <FaHeart color="#8891B2" />
-                </p> */}
+          <div className='flex flex-col justify-start items-center lg:items-start w-[100%] px-4 lg:p-0'>
+            <div className='flex justify-between items-center w-full mt-4 lg:mt-0'>
+              <div className=''>
+                <p className='text-[#11133D] ms-5 text-[20px]'>{title}</p>
               </div>
+
               <div>
-                {price_type == "poa" ? (
-                  <p className="font-semibold text-right text-[#11133D] md:text-xl text-base">
+                {price_type === 'poa' ? (
+                  <p className='font-semibold text-right text-[#11133D] lg:text-xl text-base'>
                     POA
                   </p>
                 ) : (
-                  <p className="font-semibold text-[#11133D] md:text-xl text-base">
-                    {`${currency?.symbol || "£"}${Number(
-                      Number(price) * currencyRates[currency?.currency_code] ||
-                      price
-                    ).toFixed(2)}`}
-                  </p>
+                  <button
+                    className={`lg:py-2 lg:px-8 lg:rounded-bl-[35px] lg:rounded-tl-[0px] ${
+                      advert_package?.name?.toLowerCase() === 'featured'
+                        ? 'lg:bg-[#FFB800]'
+                        : 'bg-transparent'
+                    }`}
+                  >
+                    <p className='text-[#11133D] text-[20px] font-normal'>
+                      {`${currency?.symbol || '£'}${Number(
+                        Number(price) *
+                          currencyRates[currency?.currency_code] || price
+                      ).toFixed(2)}`}
+                    </p>
+                    <p className='text-[#FFFFFF] text-[15px] font-normal'>
+                      {tax?.value ? `Tax: ${tax.value}%` : 'Non Taxable'}
+                    </p>
+                  </button>
                 )}
-
-                <p className="text-[#8891B2] md:text-base sm:text-sm text-[12px]">
-                  {tax?.value ? `Tax: ${tax.value}%` : "Non Taxable"}
-                </p>
               </div>
             </div>
 
-            {/* Item Description */}
-            <p className="text-[#696E9D] lg:w-9/12 lg:mt-0 m-0 w-full md:text-base text-[13px]">
+            <p className='text-[#696E9D] ms-5 text-[14px] my-0 lg:w-10/12 lg:mt-0 m-0 w-full'>
               {description}
             </p>
 
-            {/* List of Features */}
-            <div className="flex sm:mt-1 mt-2 gap-5 w-full lg:flex-nowrap flex-wrap">
-              <div className="flex gap-3">
-                <FaTools
-                  size={20}
-                  color="#8891B2"
-                  className="sm:block hidden"
-                />
-                <div>
-                  <p className="text-[#11133D] font-medium md:text-base text-[12px]">
-                    Make
-                  </p>
-                  <p className="text-[#696E9D] sm:text-sm text-[12px]">
-                    {make?.name}
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <FaShip size={20} color="#8891B2" className="sm:block hidden" />
-                <div>
-                  <p className="text-[#11133D] font-medium md:text-base text-[12px]">
-                    Model
-                  </p>
-                  <p className="text-[#696E9D] sm:text-sm text-[12px]">
-                    {model?.name}
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <FaCog size={20} color="#8891B2" className="sm:block hidden" />
-                <div>
-                  <p className="text-[#11133D] font-medium md:text-base text-[12px]">
-                    Condition
-                  </p>
-                  <p className="text-[#696E9D] sm:text-sm text-[12px]">
-                    {condition?.name}
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <FaCalendarAlt
-                  size={20}
-                  color="#8891B2"
-                  className="sm:block hidden"
-                />
-                <div>
-                  <p className="text-[#11133D] font-medium md:text-base text-[12px]">
-                    Year
-                  </p>
-                  <p className="text-[#696E9D] sm:text-sm text-[12px]">
-                    {year}
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <FaCalendarAlt
-                  size={20}
-                  color="#8891B2"
-                  className="sm:block hidden"
-                />
-                <div>
-                  <p className="text-[#11133D] font-medium md:text-base text-[12px]">
-                    Hours
-                  </p>
-                  <p className="text-[#696E9D] sm:text-sm text-[12px]">
-                    {hours}
-                  </p>
-                </div>
-              </div>
-              {/* Add more features as needed */}
-            </div>
-
-            {/* Tags */}
-            <div className="flex lg:flex-nowrap flex-wrap sm:mt-8 mt-4 gap-4">
-              {tags?.map(({ id, name }) => (
-                <span
-                  key={id}
-                  className="bg-[#E0E3FB] sm:text-sm text-[12px] font-semibold text-[#0D1A8B] px-4 py-1 rounded-md"
-                >
-                  {name}
-                </span>
-              ))}
-            </div>
-            <div className="sm:flex hidden items-center justify-end sm:gap-5 gap-4">
-              {/* finance_available */}
-              {finance_available == "yes" ? (
-                <FaHandHoldingUsd
-                  data-tooltip-id={"my-tooltip-9"}
-                  size={24}
-                  fill="#696E9D"
-                />
-              ) : (
-                ""
-              )}
-
-              {warranty == "yes" ? (
-                <CiDeliveryTruck
-                  data-tooltip-id={"my-tooltip-10"}
-                  size={30}
-                  fill="#696E9D"
-                />
-              ) : (
-                ""
-              )}
-              {water_test_facility == "yes" ? (
-                <BiDroplet
-                  data-tooltip-id={"my-tooltip-11"}
-                  size={20}
-                  fill="#696E9D"
-                />
-              ) : (
-                ""
-              )}
-              {part_exchange_available == "yes" ? (
-                <FaTools
-                  data-tooltip-id={"my-tooltip-12"}
-                  size={20}
-                  fill="#696E9D"
-                />
-              ) : (
-                ""
-              )}
-            </div>
-            {advert_package?.name?.toLowerCase() != "featured" ? (
-                <div>
-                  {/* calling info */}
-                <div
-                  className={`flex md:justify-end items-center gap-3 sm:gap-2 ${advert_package?.name?.toLowerCase() == "featured" ? "" : "w-full"
-                    }`}
-                >
-                  <a
-                    data-tooltip-id={`email_${id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      window.location.href = `mailto:${email}`;
-                    }}
-                    className="bg-[#0D1A8B] hover:bg-[#0a1dbd] sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
-                  >
-                    <FaEnvelope className="sm:w-6 sm:h-6 h-4 w-4" color="#fff" />
-                  </a>
-                  <Tooltip id={`email_${id}`} place="bottom" content={email} />
-                  {price_type == "enterInfo" ? (
-                    <>
-                      {" "}
-                      <a
-                        data-tooltip-id="my-tooltip-23"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          openModal(setIsOfferModalOpen);
-                        }}
-                        className="bg-[#0D1A8B] hover:bg-[#0a1dbd]  sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
-                      >
-                        <FaDollarSign
-                          className="sm:w-6 sm:h-6 h-4 w-4"
-                          color="#fff"
-                        />
-                      </a>
-                      <Tooltip
-                        id="my-tooltip-23"
-                        place="bottom"
-                        content="Make Offer"
-                      />
-                    </>
-                  ) : (
-                    ""
-                  )}
-
-                  <a
-                    data-tooltip-id={`phone_no${id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      window.location.href = `tel:${calling_code + phone_no}`;
-                    }}
-                    className="bg-[#0D1A8B] hover:bg-[#0a1dbd] sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
-                  >
-                    <FaPhone className="sm:w-6 sm:h-6 h-4 w-4" color="#fff" />
-                  </a>
-                  <Tooltip
-                    id={`phone_no${id}`}
-                    place="bottom"
-                    content={calling_code + phone_no}
+            <div className='lg:w-[90%] ms-5 w-full'>
+              <div className='flex flex-wrap justify-between items-center w-full'>
+                <div className='flex justify-start items-center mb-4 lg:mb-0'>
+                  <img
+                    src='/ListingCard/manufacturer-svgrepo-com 1.svg'
+                    alt=''
+                    className='w-[20px] h-[20px] hidden lg:block'
                   />
-                </div>
-                </div>
-              ) : ("")}
-           
-          </div>
-             
-        </div>
-        <Tooltip id="my-tooltip-9" place="bottom" content="Finance" />
-        <Tooltip id="my-tooltip-10" place="bottom" content="Warrenty" />
-        <Tooltip
-          id="my-tooltip-11"
-          place="bottom"
-          content="Water Test Facility"
-        />
-        <Tooltip id="my-tooltip-12" place="bottom" content="Part Exchange" />
-        {/* {card footer} */}
-        <div>
-          {advert_package?.name?.toLowerCase() != "featured" ? (
-            ""
-          ) : (
-            <div className={`flex gap-3 sm:items-center sm:mt-8 mt-4 sm:flex-row items-center ${advert_package?.name?.toLowerCase() == "featured"
-              ? "border-t-2 pt-6 pb-3 justify-between"
-              : "justify-end"
-              }`}>
-              <div className="border-[1px] max-w-[100px] max-h-20 min-h-11 min-w-11 bg-white rounded-lg flex justify-center justify-items-center items-center">{
-                company_logo ? <img
-                  src={company_logo}
-                  className="border-[1px] max-w-[100px] w-full h-full object-cover bg-white rounded-lg"
-                /> : <FontAwesomeIcon icon={faUser} size="lg" color="lightblue" />}
-              </div>
-              <div className="flex sm:flex-row flex-col md:gap-1 sm:gap-0  w-full">
-                {/* tags hidden*/}
-                <div className="hidden flex items-center justify-between">
-                  <div className="hidden flex items-center justify-end sm:gap-5 gap-4">
-                    {/* finance_available */}
-                    {finance_available == "yes" ? (
-                      <FaHandHoldingUsd
-                        data-tooltip-id={"my-tooltip-9"}
-                        size={24}
-                        fill="#696E9D"
-                      />
-                    ) : (
-                      ""
-                    )}
-
-                    {warranty == "yes" ? (
-                      <CiDeliveryTruck
-                        data-tooltip-id={"my-tooltip-10"}
-                        size={30}
-                        fill="#696E9D"
-                      />
-                    ) : (
-                      ""
-                    )}
-                    {water_test_facility == "yes" ? (
-                      <BiDroplet
-                        data-tooltip-id={"my-tooltip-11"}
-                        size={20}
-                        fill="#696E9D"
-                      />
-                    ) : (
-                      ""
-                    )}
-                    {part_exchange_available == "yes" ? (
-                      <FaTools
-                        data-tooltip-id={"my-tooltip-12"}
-                        size={20}
-                        fill="#696E9D"
-                      />
-                    ) : (
-                      ""
-                    )}
+                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                    <p className='text-[#11133D] text-[14px] font-medium'>
+                      Make
+                    </p>
+                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                      {make?.name}
+                    </p>
                   </div>
                 </div>
-                {/* details */}
-                <div className="w-full">
-                  <p className="text-[#11133D] font-semibold sm:text-sm text-[13px]">
-                    {user_name} <span className="md:hidden sm:inline text-[#8891B2] capitalize sm:text-[12px] font-medium">({seller_type})</span>
-                  </p>
-                  <p className="hidden md:block text-[#8891B2]  capitalize text-[12px] font-medium md:mb-1">
-                    {seller_type}
-                  </p>
-                  <p className="flex font-semibold sm:text-sm text-[12px] items-center gap-3 text-[#11133D] my-1">
-                    <FaMapMarkedAlt
-                      color="#8891B2"
-                      className="sm:w-5 sm:h-5 w-5 h-5"
-                    />{" "}
-                    {city}
-                    {city == undefined || null ? "" : ","}{" "}
-                    {getCountry(country)?.name}
+                <div className='flex justify-start items-center mb-4 lg:mb-0'>
+                  <img
+                    src='/ListingCard/shoppingmode.svg'
+                    alt=''
+                    className='w-[20px] h-[20px] hidden lg:block'
+                  />
+                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                    <p className='text-[#11133D] text-[14px] font-medium'>
+                      Model
+                    </p>
+                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                      {model?.name}
+                    </p>
+                  </div>
+                </div>
+                <div className='flex justify-start items-center mb-4 lg:mb-0'>
+                  <img
+                    src='/ListingCard/Frame.svg'
+                    alt=''
+                    className='w-[20px] h-[20px] hidden lg:block'
+                  />
+                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                    <p className='text-[#11133D] text-[14px] font-medium'>
+                      Condition
+                    </p>
+                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                      {condition?.name}
+                    </p>
+                  </div>
+                </div>
+                <div className='flex justify-start items-center mb-4 lg:mb-0'>
+                  <img
+                    src='/ListingCard/Frame (1).svg'
+                    alt=''
+                    className='w-[20px] h-[20px] hidden lg:block'
+                  />
+                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                    <p className='text-[#11133D] text-[14px] font-medium'>
+                      Year
+                    </p>
+                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                      {year}
+                    </p>
+                  </div>
+                </div>
+                <div className='flex justify-start items-center mb-4 lg:mb-0'>
+                  <img
+                    src='/ListingCard/speed.svg'
+                    alt=''
+                    className='w-[20px] h-[20px] hidden lg:block'
+                  />
+                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                    <p className='text-[#11133D] text-[14px] font-medium'>
+                      Hours
+                    </p>
+                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                      {hours}
+                    </p>
+                  </div>
+                </div>
+                <div className='flex justify-start items-center mb-4 lg:mb-0'>
+                  <img
+                    src='/ListingCard/palette.svg'
+                    alt=''
+                    className='w-[20px] h-[20px] hidden lg:block'
+                  />
+                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                    <p className='text-[#11133D] text-[14px] font-medium'>
+                      Colour
+                    </p>
+                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                      {color}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Tags */}
+              <div className='flex lg:flex-nowrap flex-wrap sm:mt-8 mt-3 gap-4'>
+                {tags?.map(({ id, name }) => (
+                  <span
+                    key={id}
+                    className='bg-[#E0E3FB] sm:text-sm text-[12px] font-semibold text-[#0D1A8B] px-4 py-1 rounded-md'
+                  >
+                    {name}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <hr className='bg-[#F1E5CA] border-[1px] w-[95%] mt-2 mx-auto' />
+            <div className='flex-col lg:flex-row flex justify-between items-center w-full'>
+              <div>
+                <>
+                  {advert_package?.name?.toLowerCase() != 'featured' ? (
+                    ''
+                  ) : (
+                    <>
+                      <div
+                        className={` px-5 ${
+                          advert_package?.name?.toLowerCase() == 'featured'
+                            ? 'justify-between'
+                            : 'justify-end'
+                        }`}
+                      >
+                        <div className='flex justify-start items-center w-full lg:w-[40%] lg:mb-0'>
+                          <div className='lg:w-[58px] lg:h-[58px] w-[71px] h-[71px] bg-center bg-no-repeat rounded-lg'>
+                            {company_logo ? (
+                              <img
+                                src={company_logo}
+                                className=' lg:w-[38px] lg:h-[38px] w-[38px] h-[38px] object-cover bg-white rounded-lg'
+                                alt='company logo'
+                              />
+                            ) : (
+                              <FontAwesomeIcon
+                                icon={faUser}
+                                size='lg'
+                                color='lightblue'
+                                className='w-[71px] h-[71px]'
+                              />
+                            )}
+                          </div>
+                          <div className='ml-4 mt-2'>
+                            <p className='font-medium text-nowrap'>
+                              {user_name}
+                              <span>({seller_type})</span>
+                            </p>
+                            <p className='text-sm text-gray-500 text-nowrap'>
+                              (Trade Seller)
+                            </p>
+                            <div className='flex items-center mt-1'>
+                              <img
+                                src='/location_on.svg'
+                                alt='flag'
+                                className='w-5 h-5 mr-2'
+                              />
+                              <p className='text-sm text-nowrap'>{city}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </>
+              </div>
+              <div className='flex flex-row mt-4 lg:mt-3 justify-between items-center'>
+                <div
+                  className='bg-[#0D1A8B] py-3 px-3 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0'
+                  onClick={e => {
+                    e.preventDefault();
+                    window.location.href = `mailto:${email}`;
+                  }}
+                >
+                  <img
+                    src='/Email.svg'
+                    alt='email icon'
+                    className='w-5 h-5 mr-2'
+                  />
+                  <p className='text-white me-2' id={`email_${id}`}>
+                    Email
                   </p>
                 </div>
-                {/* calling info */}
                 <div
-                  className={`flex md:justify-end items-center gap-3 sm:gap-2 ${advert_package?.name?.toLowerCase() == "featured" ? "" : "w-full"
-                    }`}
+                  className='bg-[#0D1A8B] mx-4 lg:mx-5 py-3 px-3 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0'
+                  onClick={e => {
+                    e.preventDefault();
+                    openModal(setIsOfferModalOpen);
+                  }}
                 >
-                  <a
-                    data-tooltip-id={`email_${id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      window.location.href = `mailto:${email}`;
-                    }}
-                    className="bg-[#0D1A8B] hover:bg-[#0a1dbd] sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
-                  >
-                    <FaEnvelope className="sm:w-6 sm:h-6 h-4 w-4" color="#fff" />
-                  </a>
-                  <Tooltip id={`email_${id}`} place="bottom" content={email} />
-                  {price_type == "enterInfo" ? (
-                    <>
-                      {" "}
-                      <a
-                        data-tooltip-id="my-tooltip-23"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          openModal(setIsOfferModalOpen);
-                        }}
-                        className="bg-[#0D1A8B] hover:bg-[#0a1dbd]  sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
-                      >
-                        <FaDollarSign
-                          className="sm:w-6 sm:h-6 h-4 w-4"
-                          color="#fff"
-                        />
-                      </a>
-                      <Tooltip
-                        id="my-tooltip-23"
-                        place="bottom"
-                        content="Make Offer"
-                      />
-                    </>
-                  ) : (
-                    ""
-                  )}
-
-                  <a
-                    data-tooltip-id={`phone_no${id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      window.location.href = `tel:${calling_code + phone_no}`;
-                    }}
-                    className="bg-[#0D1A8B] hover:bg-[#0a1dbd] sm:w-12 sm:h-12 h-9 w-9 sm:rounded-xl rounded-md flex items-center justify-center"
-                  >
-                    <FaPhone className="sm:w-6 sm:h-6 h-4 w-4" color="#fff" />
-                  </a>
-                  <Tooltip
-                    id={`phone_no${id}`}
-                    place="bottom"
-                    content={calling_code + phone_no}
+                  <img
+                    src='/offer.svg'
+                    alt='email icon'
+                    className='w-5 h-5 mr-2'
                   />
+                  <p className='text-white me-2' id='my-tooltip-23'>
+                    Offer
+                  </p>
+                </div>
+                <div
+                  className='bg-[#0D1A8B] py-3 px-3 me-5 lg:px-5 rounded-lg flex mb-2 lg:mb-0 items-center'
+                  onClick={e => {
+                    e.preventDefault();
+                    window.location.href = `tel:${calling_code + phone_no}`;
+                  }}
+                >
+                  <img
+                    src='/call.svg'
+                    alt='email icon'
+                    className='w-5 h-5 mr-2'
+                  />
+                  <p className='text-white me-2' id={`phone_no${id}`}>
+                    Call
+                  </p>
                 </div>
               </div>
             </div>
-          )}
+          </div>
         </div>
       </Link>
+
       <Modal
         isOpen={isOfferModalOpen}
         onClose={() => closeModal(setIsOfferModalOpen)}
-        opacity="bg-opacity-40"
-        padding="p-6"
-        width="md:w-9/12 w-full"
+        opacity='bg-opacity-40'
+        padding='p-6'
+        width='lg:w-9/12 w-full'
       >
         <MakeOfferForm
           initialValues={initialValues}
@@ -609,7 +430,7 @@ const ListingItem = ({ itemData }) => {
           spinner={spinner}
           onClick={() => closeModal(setIsOfferModalOpen)}
           advertStatus={advert_status}
-        />{" "}
+        />
       </Modal>
     </>
   );

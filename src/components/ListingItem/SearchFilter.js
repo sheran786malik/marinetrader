@@ -96,7 +96,7 @@ const SearchFilter = ({
           <Form
             className={`flex smallLg:flex-row flex-col gap-3 smallLg:items-end w-full border-t-2 border-b-2 py-6 mb-10 `}
           >
-            <div className='block md:hidden'>
+            <div className='block sm:hidden'>
               <SelectDropdown
                 value={selectedCategory?.id}
                 options={categories}
