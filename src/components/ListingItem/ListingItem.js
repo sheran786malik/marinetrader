@@ -318,8 +318,8 @@ const ListingItem = ({ itemData }) => {
               </div>
             </div>
 
-            <hr className='bg-[#F1E5CA] border-[1px] w-[95%] mt-2 mx-auto' />
-            <div className='flex-col md:flex-row flex justify-between items-center w-full'>
+            <hr className='bg-[#F1E5CA] border-[1px] w-[95%] mt-auto mx-auto' />
+            <div className='flex-col md:flex-row py-3 md:px-5 flex justify-between items-start w-full'>
               <div>
                 <>
                   {advert_package?.name?.toLowerCase() != 'featured' ? (
@@ -327,7 +327,7 @@ const ListingItem = ({ itemData }) => {
                   ) : (
                     <>
                       <div
-                        className={`flex flex-col md:flex-row lg:flex-row justify-between items-center w-full px-5 ${
+                        className={`flex flex-col md:flex-row lg:flex-row justify-between items-center w-full  ${
                           advert_package?.name?.toLowerCase() == 'featured'
                             ? 'justify-between'
                             : 'justify-end'

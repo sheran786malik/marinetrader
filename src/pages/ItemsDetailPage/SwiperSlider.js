@@ -68,7 +68,7 @@ const SwiperSlider = ({ advert }) => {
               onClick={() => openModal(idx)}
             >
               <img
-                className="w-full sm:min-h-[560px] sm:max-h-[560px] min-h-[211px] max-h-[211px] object-cover"
+                className="w-full sm:min-h-[500px] sm:max-h-[500px] min-h-[211px] max-h-[211px] object-cover"
                 src={item.image}
                 alt={item.alt}
               />

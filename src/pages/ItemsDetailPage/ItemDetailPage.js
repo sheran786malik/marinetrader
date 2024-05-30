@@ -15,9 +15,11 @@ import Specifications from './Specifications';
 import SwiperSlider from './SwiperSlider';
 
 import axios from 'axios';
+import { GiSailboat } from 'react-icons/gi';
 import { Tooltip } from 'react-tooltip';
 import { SERVER_BASE_URL } from '../..';
 import { AuthContext } from '../../Context/AuthContext';
+import { noTrailer } from '../../assets';
 import HomeHeading from '../../components/HomeHeading';
 import SpotLightListings from '../../components/SpotLightListings/SpotLightListings';
 import LoadingWrapper from '../../utils/LoadingWrapper';
@@ -117,9 +119,6 @@ const ItemDetailPage = () => {
             <FaArrowLeft /> Back
           </Link>
           <div className='flex items-center justify-between mt-5'>
-            <p className='text-2xl font-semibold text-[#11133D]'>
-              {category?.name}
-            </p>
             {/* <div className="flex items-center gap-4">
               <FaHeart
                 color="#696E9D"
@@ -139,11 +138,42 @@ const ItemDetailPage = () => {
             content='Add To Favourites'
           />
           <Tooltip id='my-tooltip-4' place='bottom' content='Share Now' />
-
-          <p className='text-sm font-semibold text-[#696E9D] mt-3'>
+          {/* <p className='text-sm font-semibold text-[#696E9D] mt-3'>
             {condition?.name}
-          </p>
+          </p> */}
           <SwiperSlider advert={advert} />
+
+          <div className='w-[95%]  flex justify-between items-center'>
+            <div>
+              <p className='text-2xl font-semibold text-[#11133D]'>
+                {advert.title}
+              </p>{' '}
+              <p className='text-2xl font-semibold text-[#696E9D]'>
+                {advert.sub_title}
+              </p>
+            </div>
+            <div className='relative'>
+              <p className='text-[#11133D] font-semibold sm:text-4xl text-2xl'>
+                {advert?.currency?.symbol}
+                {advert?.price}
+              </p>
+              {/* <p className='text-[#696E9D] text-sm mt-2'>
+                {advert?.tax?.value
+                  ? `Tax: ${advert.tax.value}%`
+                  : 'Non Taxable'}
+              </p> */}
+              <p className='absolute top-0 -right-12'>
+                {advert?.trailers == 'yes' ? (
+                  <GiSailboat color='#1CBF73' size={35} />
+                ) : advert?.trailers == 'no' ? (
+                  <img src={noTrailer} className='w-10' />
+                ) : (
+                  <GiSailboat color='#FFB800' size={35} />
+                )}
+              </p>
+            </div>
+          </div>
+
           {price_type == '1' ? (
             <div className='sm:hidden block'>
               <OfferSectionHeader advert={advert} />
@@ -151,7 +181,6 @@ const ItemDetailPage = () => {
           ) : (
             ''
           )}
-
           <div className='flex xl:flex-row flex-col gap-2 md:gap-6 mt-8 items-start '>
             <div
               className={`${
