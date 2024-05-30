@@ -1,21 +1,25 @@
-import React, { useContext, useEffect, useState } from "react";
-import { FaCog } from "react-icons/fa";
-import { adminAlertsIcon, bars, logo, notificationIcon, offerIcon } from "../../assets";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { isUserLoggedIn } from "../../utils/isLoggedIn.js";
-import { AuthContext } from "../../Context/AuthContext.js";
-import Skeleton from "react-loading-skeleton";
-import Modal from "../Modal.js";
+import React, { useContext, useEffect, useState } from 'react';
+import { FaCog } from 'react-icons/fa';
+import Skeleton from 'react-loading-skeleton';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { AuthContext } from '../../Context/AuthContext.js';
+import {
+  adminAlertsIcon,
+  bars,
+  logo,
+  notificationIcon,
+  offerIcon,
+} from '../../assets';
 import {
   closeModal,
   openModal,
-} from "../../utils/ModalOpeningClosingFunctions.js";
-import FeedbackModal from "../Feedback/FeedbackModal.js";
-import CustomDropdownMenu from "../CustomDropdownMenu.js";
-import CountriesDropdown from "./CountriesDropdown.js";
-import { useLocation } from "react-router-dom";
-import GoogleTranslate from "./GoogleTranslate.js";
-import { fetchOptions } from "../../utils/fetch/fetchData.js";
+} from '../../utils/ModalOpeningClosingFunctions.js';
+import { fetchOptions } from '../../utils/fetch/fetchData.js';
+import { isUserLoggedIn } from '../../utils/isLoggedIn.js';
+import CustomDropdownMenu from '../CustomDropdownMenu.js';
+import FeedbackModal from '../Feedback/FeedbackModal.js';
+import Modal from '../Modal.js';
+import CountriesDropdown from './CountriesDropdown.js';
 
 const Header = ({ menuState, setMenuState }) => {
   const { country } = useContext(AuthContext);
@@ -23,11 +27,11 @@ const Header = ({ menuState, setMenuState }) => {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const isLogged = isUserLoggedIn();
   const [homePageMenu, setHomePageMenu] = useState(false);
-  const [countryCode, setCountryCode] = useState(country ? country?.countryCode : "UK");
+  const [countryCode, setCountryCode] = useState(
+    country ? country?.countryCode : 'UK'
+  );
   const { user, dispatch } = useContext(AuthContext);
   const [searchParams, setSearchParams] = useSearchParams();
-
-
 
   useEffect(() => {
     if (country) {
@@ -35,11 +39,10 @@ const Header = ({ menuState, setMenuState }) => {
     }
   }, [country]);
   useEffect(() => {
-    console.log(countryCode,'countryCode');
-    if(countryCode)
-      setSearchParams({ country: countryCode?.toLowerCase() })
+    console.log(countryCode, 'countryCode');
+    if (countryCode) setSearchParams({ country: countryCode?.toLowerCase() });
   }, [countryCode]);
-  
+
   // useEffect(() => {
   //   if (country) {
   //     if (window?.location?.pathname == '/' || window?.location?.pathname == `/${country?.countryCode?.toLowerCase()}`)
@@ -65,37 +68,33 @@ const Header = ({ menuState, setMenuState }) => {
 
   const [isFeedbackModalOpen, setIsFeedbackModalOpen] = useState(false);
 
-  const paths = ["/"];
+  const paths = ['/'];
 
   const IsHomePage = () => {
     const location = useLocation();
     return paths.includes(location.pathname);
-
   };
 
   const [notifications, setNotifications] = useState([]);
 
   useEffect(() => {
-    fetchOptions(
-      "notification",
-      (data) => {
-        // Sort notifications based on created_at timestamp
-        const sortedNotifications = data?.sort(
-          (a, b) => new Date(b?.created_at) - new Date(a?.created_at)
-        ).filter(item => item?.type?.name == 'admin_alert')
-        setNotifications(sortedNotifications);
-      },
-    );
+    fetchOptions('notification', data => {
+      // Sort notifications based on created_at timestamp
+      const sortedNotifications = data
+        ?.sort((a, b) => new Date(b?.created_at) - new Date(a?.created_at))
+        .filter(item => item?.type?.name == 'admin_alert');
+      setNotifications(sortedNotifications);
+    });
   }, []);
-
 
   return (
     <>
       <div
-        className={`bg-white sm:py-3 py-2 flex gap-2 items-center border-b-2 ${isLogged
-          ? "justify-between sm:px-10 px-6"
-          : "justify-between border-b-2 2xl:px-24 sm:px-10 px-6"
-          }`}
+        className={`bg-white sm:py-3 py-2 flex gap-2 items-center border-b-2 ${
+          isLogged
+            ? 'justify-between sm:px-10 px-6'
+            : 'justify-between border-b-2 2xl:px-24 sm:px-10 px-6'
+        }`}
       >
         {isLogged ? (
           <>
@@ -103,9 +102,9 @@ const Header = ({ menuState, setMenuState }) => {
               onClick={() => {
                 toggleMenu();
               }}
-              className="sm:w-6 w-5 cursor-pointer "
+              className='sm:w-6 w-5 cursor-pointer '
               src={bars}
-              alt="hamburger-menu"
+              alt='hamburger-menu'
             />
           </>
         ) : (
@@ -114,18 +113,21 @@ const Header = ({ menuState, setMenuState }) => {
               onClick={() => {
                 setHomePageMenu(!homePageMenu);
               }}
-              className="sm:w-6 w-5 cursor-pointer lg:hidden block"
+              className='sm:w-6 w-5 cursor-pointer lg:hidden block'
               src={bars}
-              alt="hamburger-menu"
+              alt='hamburger-menu'
             />
-            <div className="lg:flex hidden items-center gap-16">
-            <Link to="/"> <img src={logo} className="w-28" /></Link>
+            <div className='lg:flex hidden items-center gap-16'>
+              <Link to='/'>
+                {' '}
+                <img src={logo} className='w-28' />
+              </Link>
 
               {/* <ul className="flex items-center gap-10">
                 {/* <li className="text-[#696E9D]">
                   <Link to="/watercraft">WaterCraft</Link>
                 </li> */}
-                {/* <li className="text-[#696E9D]">
+              {/* <li className="text-[#696E9D]">
                   <Link to="/directory">Directory</Link>
                 </li>
                 <li className="text-[#696E9D]">
@@ -134,28 +136,31 @@ const Header = ({ menuState, setMenuState }) => {
                 <li className="text-[#696E9D]">
                   <Link to="/events">Events</Link>
                 </li>
-              </ul> */} 
+              </ul> */}
             </div>
             <div
-              className={`w-72 p-4 px-0 pb-20 left-0 lg:hidden bg-white fixed top-0 bottom-0  z-[20] text-sm lg:-translate-x-0 transition-transform ${homePageMenu ? "-translate-x-0" : "-translate-x-96"
-                }`}
+              className={`w-72 p-4 px-0 pb-20 left-0 lg:hidden bg-white fixed top-0 bottom-0  z-[20] text-sm lg:-translate-x-0 transition-transform ${
+                homePageMenu ? '-translate-x-0' : '-translate-x-96'
+              }`}
             >
-              <img src={logo} className="w-28 my-4 mx-8" />
-              <ul className="flex flex-col mt-10 w-full">
+              <Link to='/'>
+                <img src={logo} className='w-28 my-4 mx-8' />
+              </Link>
+              <ul className='flex flex-col mt-10 w-full'>
                 {/* <li className="text-[#696E9D] font-semibold  hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8">
                   <Link to="/watercraft">WaterCraft</Link>
                 </li> */}
-                <li className="text-[#696E9D] font-semibold hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8">
-                  <Link to="/directory">Directory</Link>
+                <li className='text-[#696E9D] font-semibold hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8'>
+                  <Link to='/directory'>Directory</Link>
                 </li>
-                <li className="text-[#696E9D] font-semibold hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8">
-                  <Link to="/news">News</Link>
+                <li className='text-[#696E9D] font-semibold hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8'>
+                  <Link to='/news'>News</Link>
                 </li>
-                <li className="text-[#696E9D] font-semibold hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8">
-                  <Link to="/events">Events</Link>
+                <li className='text-[#696E9D] font-semibold hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8'>
+                  <Link to='/events'>Events</Link>
                 </li>
-                <li className="text-[#696E9D] font-semibold hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8 sm:hidden block">
-                  <Link to="/login">Log In</Link>
+                <li className='text-[#696E9D] font-semibold hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8 sm:hidden block'>
+                  <Link to='/login'>Log In</Link>
                 </li>
               </ul>
             </div>
@@ -163,18 +168,21 @@ const Header = ({ menuState, setMenuState }) => {
         )}
 
         <div
-          className={`flex ${isLogged ? "items-baseline" : "items-center"
-            } relative`}
+          className={`flex ${
+            isLogged ? 'items-baseline' : 'items-center'
+          } relative`}
         >
           {/* Language Dropdown */}
           {IsHomePage() ? (
-            <div className="relative inline-block sm:mr-7 mr-4">
+            <div className='relative inline-block sm:mr-7 mr-4'>
               <CustomDropdownMenu
                 buttonToOpenMenu={
                   <>
                     <img
-                      className="sm:w-10 sm:h-10 w-8 h-8 object-contain block"
-                      src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${countryCode || "GB"}.svg`}
+                      className='sm:w-10 sm:h-10 w-8 h-8 object-contain block'
+                      src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${
+                        countryCode || 'GB'
+                      }.svg`}
                     />
                   </>
                 }
@@ -187,49 +195,55 @@ const Header = ({ menuState, setMenuState }) => {
               />
             </div>
           ) : (
-            ""
+            ''
           )}
 
           {/* <GoogleTranslate /> */}
 
           {/* Bell and Notification Icons */}
           {isLogged ? (
-            <div className="flex items-center space-x-4 mr-7">
-              <Link to="/offers">
-                <img src={offerIcon} className="sm:w-10 w-8" />
+            <div className='flex items-center space-x-4 mr-7'>
+              <Link to='/offers'>
+                <img src={offerIcon} className='sm:w-10 w-8' />
               </Link>
-              <Link to="/notifications">
-                <img src={notificationIcon} className="sm:w-10 w-8" />
+              <Link to='/notifications'>
+                <img src={notificationIcon} className='sm:w-10 w-8' />
               </Link>
-              {notifications?.length > 0 &&
-                <Link to="/adminAlerts">
-                  <div className="p-2" style={{ backgroundColor: 'rgba(0,0,200,0.1)', borderRadius: 7 }} >
-                    <img src={adminAlertsIcon} className="sm:w-6 w-4" />
+              {notifications?.length > 0 && (
+                <Link to='/adminAlerts'>
+                  <div
+                    className='p-2'
+                    style={{
+                      backgroundColor: 'rgba(0,0,200,0.1)',
+                      borderRadius: 7,
+                    }}
+                  >
+                    <img src={adminAlertsIcon} className='sm:w-6 w-4' />
                   </div>
                 </Link>
-              }
+              )}
               {isLogged ? (
                 <FaCog
-                  className="cursor-pointer"
+                  className='cursor-pointer'
                   onClick={() => openModal(setIsFeedbackModalOpen)}
                   size={24}
-                  color="#0D1A8B"
+                  color='#0D1A8B'
                 />
               ) : (
-                ""
+                ''
               )}
             </div>
           ) : (
-            <div className="flex items-center gap-7">
+            <div className='flex items-center gap-7'>
               <Link
-                to="/login"
-                className="text-[#0D1A8B] font-medium sm:block hidden"
+                to='/login'
+                className='text-[#0D1A8B] font-medium sm:block hidden'
               >
                 Log In
               </Link>
               <Link
-                to="/register"
-                className="bg-[#0D1A8B] text-white text-sm sm:text-base  rounded-md py-2 px-5"
+                to='/register'
+                className='bg-[#0D1A8B] text-white text-sm sm:text-base  rounded-md py-2 px-5'
               >
                 Sign Up
               </Link>
@@ -238,34 +252,34 @@ const Header = ({ menuState, setMenuState }) => {
 
           {/* User Picture and Menu */}
           {isLogged ? (
-            <div className="relative inline-block">
+            <div className='relative inline-block'>
               <Link
-                to="/userProfile"
+                to='/userProfile'
                 onClick={toggleUserMenu}
-                className="flex items-center space-x-2 focus:outline-none"
+                className='flex items-center space-x-2 focus:outline-none'
               >
-                <div className="flex items-center justify-start gap-3 text-left">
+                <div className='flex items-center justify-start gap-3 text-left'>
                   {image_field || company_logo ? (
                     <img
                       src={image_field || company_logo}
-                      className="w-10 h-10  rounded-full object-cover object-top"
+                      className='w-10 h-10  rounded-full object-cover object-top'
                     />
                   ) : (
                     <Skeleton
-                      className="w-10 h-10 block"
+                      className='w-10 h-10 block'
                       circle={true}
-                      containerClassName="w-10 h-10 block"
+                      containerClassName='w-10 h-10 block'
                     />
                   )}
 
-                  <div className="hidden sm:block">
-                    <p className="text-[#151D48] items-center font-semibold text-left flex gap-2">
-                      <span className="min-w-20">
+                  <div className='hidden sm:block'>
+                    <p className='text-[#151D48] items-center font-semibold text-left flex gap-2'>
+                      <span className='min-w-20'>
                         {user_name || <Skeleton />}
                       </span>
                       {/* <FaChevronDown size={12} /> */}
                     </p>
-                    <span className="text-[#737791] text-sm capitalize">
+                    <span className='text-[#737791] text-sm capitalize'>
                       {seller_type || <Skeleton />}
                     </span>
                   </div>
@@ -273,7 +287,7 @@ const Header = ({ menuState, setMenuState }) => {
               </Link>
             </div>
           ) : (
-            ""
+            ''
           )}
         </div>
       </div>
@@ -282,18 +296,18 @@ const Header = ({ menuState, setMenuState }) => {
           onClick={() => {
             setHomePageMenu(!homePageMenu);
           }}
-          className="fixed inset-0 w-full bg-black bg-opacity-40 z-10 xl:hidden block"
+          className='fixed inset-0 w-full bg-black bg-opacity-40 z-10 xl:hidden block'
         ></div>
       ) : (
-        ""
+        ''
       )}
 
       <Modal
         isOpen={isFeedbackModalOpen}
         onClose={() => closeModal(setIsFeedbackModalOpen)}
-        opacity="bg-opacity-40"
-        padding="p-6"
-        width="md:w-9/12 w-full"
+        opacity='bg-opacity-40'
+        padding='p-6'
+        width='md:w-9/12 w-full'
       >
         <FeedbackModal onClick={() => closeModal(setIsFeedbackModalOpen)} />
       </Modal>

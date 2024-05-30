@@ -138,6 +138,11 @@ const ListingItem = ({ itemData }) => {
         } rounded-lg block mt-11`}
       >
         <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>
+          
+          
+          
+          
+          
           <div className='bg-center bg-no-repeat w-full rounded-lg h-96 lg:h-[340px] lg:w-[437px] p-2'>
             <Slider {...sliderSettings} className='list-slider'>
               {images?.map(({ image, id }) => {
@@ -161,6 +166,9 @@ const ListingItem = ({ itemData }) => {
               ''
             )}
           </div>
+
+
+
 
           <div className='flex flex-col justify-start items-center lg:items-start w-[100%] px-4 lg:p-0'>
             <div className='flex justify-between items-center w-full mt-4 lg:mt-0'>
