@@ -181,13 +181,25 @@ const ListingItem = ({ itemData }) => {
                         : 'bg-transparent'
                     }`}
                   >
-                    <p className='text-[#11133D] text-[20px] font-normal'>
+                    <p
+                      className={`text-[20px] font-normal ${
+                        advert_package?.name?.toLowerCase() === 'featured'
+                          ? 'text-[#FFFFFF]'
+                          : 'text-[#0D1A8B]'
+                      }`}
+                    >
                       {`${currency?.symbol || '£'}${Number(
                         Number(price) *
                           currencyRates[currency?.currency_code] || price
                       ).toFixed(2)}`}
                     </p>
-                    <p className='text-[#FFFFFF] text-[15px] font-normal'>
+                    <p
+                      className={`text-[15px] font-normal ${
+                        advert_package?.name?.toLowerCase() === 'featured'
+                          ? 'text-[#FFFFFF]'
+                          : 'text-[#0D1A8B]'
+                      }`}
+                    >
                       {tax?.value ? `Tax: ${tax.value}%` : 'Non Taxable'}
                     </p>
                   </button>
@@ -326,7 +338,8 @@ const ListingItem = ({ itemData }) => {
                             {company_logo ? (
                               <img
                                 src={company_logo}
-                                className=' lg:w-[38px] lg:h-[38px] w-[38px] h-[38px] object-cover bg-white rounded-lg'
+                                className='w-full h-full object-cover rounded-lg'
+                                // className=' lg:w-[38px] lg:h-[38px] w-[38px] h-[38px] object-cover rounded-lg'
                                 alt='company logo'
                               />
                             ) : (
