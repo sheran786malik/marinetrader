@@ -40,6 +40,7 @@ const NotesSteps4 = ({ isEditMode, packages }) => {
                 value={isEditMode ? advert?.description : values?.description}
                 onKeyDown={(e) => {
                   if (
+                    descriptionLength !== "unlimited" && 
                     e.target.value.length >= descriptionLength &&
                     e.key !== "Backspace" &&
                     e.key !== "Delete" &&

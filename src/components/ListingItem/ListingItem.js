@@ -152,13 +152,13 @@ const ListingItem = ({ itemData }) => {
         } rounded-lg block mt-11`}
       >
         <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>
-          <div className='bg-center bg-no-repeat w-full rounded-lg lg:h-[340px] lg:w-[437px] p-0 md:p-2'>
+          <div className='bg-center bg-no-repeat rounded-lg lg:h-[340px] lg:w-[437px] p-0 md:p-2'>
             <Slider {...sliderSettings} className='list-slider'>
               {images?.map(({ image, id }) => {
                 return (
-                  <div className='w-[437px] md:[700px] lg:w-[437px]  relative h-[170px] overflow-hidden rounded-lg'>
+                  <div className='w-[437px] md:[700px] lg:w-[437px]  relative h-[324px] overflow-hidden rounded-lg'>
                     <img
-                      className='w-full h-full object-cover'
+                      className='w-full  h-[324px] object-cover'
                       key={id}
                       src={image}
                       alt=''
@@ -471,7 +471,7 @@ const ListingItem = ({ itemData }) => {
                                 alt='flag'
                                 className='w-5 h-5 mr-2'
                               />
-                              <p className='text-sm text-nowrap'>{city}</p>
+                              <p className='text-sm'>{city}</p>
                             </div>
                           </div>
                         </div>
