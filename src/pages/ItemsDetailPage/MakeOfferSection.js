@@ -94,7 +94,7 @@ const MakeOfferSection = ({ advert }) => {
   return (
     <div className='xl:w-4/12 w-full'>
       <div className='rounded-lg border-2'>
-        <div className='hidden sm:block'>
+        <div className='block'>
           <OfferSectionHeader
             phone_no={phone_no}
             email={email}
