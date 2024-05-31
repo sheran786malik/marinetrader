@@ -152,7 +152,7 @@ const ListingItem = ({ itemData }) => {
         } rounded-lg block mt-11`}
       >
         <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>
-          <div className='bg-center bg-no-repeat w-full rounded-lg lg:h-[340px] lg:w-[437px] p-2'>
+          <div className='bg-center bg-no-repeat w-full rounded-lg lg:h-[340px] lg:w-[437px] p-0 md:p-2'>
             <Slider {...sliderSettings} className='list-slider'>
               {images?.map(({ image, id }) => {
                 return (
@@ -249,8 +249,8 @@ const ListingItem = ({ itemData }) => {
             )}
           </div>
 
-          <div className='flex flex-col justify-start items-center lg:items-start w-[100%] px-2 lg:ps-4 lg:p-0'>
-            <div className='flex justify-between items-center w-full mt-4 lg:mt-0'>
+          <div className='flex flex-col justify-start items-center lg:items-start w-[100%] px-0  md:px-2 lg:ps-4 lg:p-0'>
+            <div className='flex justify-between items-center w-full mt-0 md:mt-4 lg:mt-0'>
               <div className=''>
                 <p className='text-[#11133D] lg:ms-5 text-[20px]'>{title}</p>
               </div>
@@ -301,121 +301,15 @@ const ListingItem = ({ itemData }) => {
               </div>
             </div>
 
-            <p className='text-[#696E9D] ms-2 lg:ms-5 text-[14px] my-0 lg:w-10/12 lg:mt-0 m-0 w-full overflow-hidden'>
+            <p className='text-[#696E9D] ms-0 md:ms-2 lg:ms-5 text-[14px] my-0 lg:w-10/12 lg:mt-0 m-0 w-full overflow-hidden'>
               {description && description.length > 100
                 ? `${description.slice(0, 100)}...`
                 : description}
             </p>
 
-            {/* <div className='lg:w-[90%] ms-0 md:md-5 w-full'>
-              <div className='flex flex-wrap justify-start md:justify-between items-center w-full'>
-                <div className='flex justify-start items-center mb-4 lg:mb-0'>
-                  <img
-                    src='/ListingCard/manufacturer-svgrepo-com 1.svg'
-                    alt=''
-                    className='w-[20px] h-[20px] hidden lg:block'
-                  />
-                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
-                    <p className='text-[#11133D] text-[14px] font-medium'>
-                      Make
-                    </p>
-                    <p className='text-[#696E9D] text-[14px] font-normal'>
-                      {make?.name}
-                    </p>
-                  </div>
-                </div>
-                <div className='flex justify-start items-center mb-4 lg:mb-0'>
-                  <img
-                    src='/ListingCard/shoppingmode.svg'
-                    alt=''
-                    className='w-[20px] h-[20px] hidden lg:block'
-                  />
-                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
-                    <p className='text-[#11133D] text-[14px] font-medium'>
-                      Model
-                    </p>
-                    <p className='text-[#696E9D] text-[14px] font-normal'>
-                      {model?.name}
-                    </p>
-                  </div>
-                </div>
-                <div className='flex justify-start items-center mb-4 lg:mb-0'>
-                  <img
-                    src='/ListingCard/Frame.svg'
-                    alt=''
-                    className='w-[20px] h-[20px] hidden lg:block'
-                  />
-                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
-                    <p className='text-[#11133D] text-[14px] font-medium'>
-                      Condition
-                    </p>
-                    <p className='text-[#696E9D] text-[14px] font-normal'>
-                      {condition?.name}
-                    </p>
-                  </div>
-                </div>
-                <div className='flex justify-start items-center mb-4 lg:mb-0'>
-                  <img
-                    src='/ListingCard/Frame (1).svg'
-                    alt=''
-                    className='w-[20px] h-[20px] hidden lg:block'
-                  />
-                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
-                    <p className='text-[#11133D] text-[14px] font-medium'>
-                      Year
-                    </p>
-                    <p className='text-[#696E9D] text-[14px] font-normal'>
-                      {year}
-                    </p>
-                  </div>
-                </div>
-                <div className='flex justify-start items-center mb-4 lg:mb-0'>
-                  <img
-                    src='/ListingCard/speed.svg'
-                    alt=''
-                    className='w-[20px] h-[20px] hidden lg:block'
-                  />
-                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
-                    <p className='text-[#11133D] text-[14px] font-medium'>
-                      Hours
-                    </p>
-                    <p className='text-[#696E9D] text-[14px] font-normal'>
-                      {hours}
-                    </p>
-                  </div>
-                </div>
-                <div className='flex justify-start items-center mb-4 lg:mb-0'>
-                  <img
-                    src='/ListingCard/palette.svg'
-                    alt=''
-                    className='w-[20px] h-[20px] hidden lg:block'
-                  />
-                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
-                    <p className='text-[#11133D] text-[14px] font-medium'>
-                      Colour
-                    </p>
-                    <p className='text-[#696E9D] text-[14px] font-normal'>
-                      {color}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className='flex lg:flex-nowrap flex-wrap sm:mt-8 mt-3 gap-4'>
-                {tags?.map(({ id, name }) => (
-                  <span
-                    key={id}
-                    className='bg-[#E0E3FB] sm:text-sm text-[12px] font-semibold text-[#0D1A8B] px-4 py-1 rounded-md'
-                  >
-                    {name}
-                  </span>
-                ))}
-              </div>
-            </div> */}
-
             <div className='lg:w-[90%] ms-0 md:md-5 w-full'>
               <div className='flex flex-wrap justify-start md:justify-between items-center w-full'>
-                <div className='flex justify-start items-center mb-4 lg:mb-0 w-full lg:w-auto'>
+                <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
                     src='/ListingCard/manufacturer-svgrepo-com 1.svg'
                     alt=''
@@ -430,7 +324,7 @@ const ListingItem = ({ itemData }) => {
                     </p>
                   </div>
                 </div>
-                <div className='flex justify-start items-center mb-4 lg:mb-0 w-full lg:w-auto'>
+                <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
                     src='/ListingCard/shoppingmode.svg'
                     alt=''
@@ -447,7 +341,7 @@ const ListingItem = ({ itemData }) => {
                     </p>
                   </div>
                 </div>
-                <div className='flex justify-start items-center mb-4 lg:mb-0 w-full lg:w-auto'>
+                <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
                     src='/ListingCard/Frame.svg'
                     alt=''
@@ -462,7 +356,7 @@ const ListingItem = ({ itemData }) => {
                     </p>
                   </div>
                 </div>
-                <div className='flex justify-start items-center mb-4 lg:mb-0 w-full lg:w-auto'>
+                <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
                     src='/ListingCard/Frame (1).svg'
                     alt=''
@@ -477,7 +371,7 @@ const ListingItem = ({ itemData }) => {
                     </p>
                   </div>
                 </div>
-                <div className='flex justify-start items-center mb-4 lg:mb-0 w-full lg:w-auto'>
+                <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
                     src='/ListingCard/speed.svg'
                     alt=''
@@ -492,7 +386,7 @@ const ListingItem = ({ itemData }) => {
                     </p>
                   </div>
                 </div>
-                <div className='flex justify-start items-center mb-4 lg:mb-0 w-full lg:w-auto'>
+                <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
                     src='/ListingCard/palette.svg'
                     alt=''
@@ -589,7 +483,7 @@ const ListingItem = ({ itemData }) => {
 
               <div className='flex flex-row mt-4 lg:mt-3 md:justify-between justify-center md:ms-0 items-center'>
                 <div
-                  className='bg-[#0D1A8B] py-2 md:py-3 px-3 lg:px-5 rounded-lg flex justify-center items-center mb-2 lg:mb-0 sm:w-[33%] md:w-[100%]'
+                  className='bg-[#0D1A8B] py-2 md:py-3 px-3 lg:px-5 rounded-lg flex justify-center items-center mb-2 lg:mb-0 sm:w-[36%] md:w-[100%]'
                   onClick={e => {
                     e.preventDefault();
                     window.location.href = `mailto:${email}`;
@@ -605,7 +499,7 @@ const ListingItem = ({ itemData }) => {
                   </p>
                 </div>
                 <div
-                  className='bg-[#0D1A8B] mx-4 lg:mx-5 sm:w-[33%] md:w-[100%] py-2 md:py-3 justify-center px-3 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0'
+                  className='bg-[#0D1A8B] mx-4 lg:mx-5 sm:w-[36%] md:w-[100%] py-2 md:py-3 justify-center px-3 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0'
                   onClick={e => {
                     e.preventDefault();
                     openModal(setIsOfferModalOpen);
@@ -621,7 +515,7 @@ const ListingItem = ({ itemData }) => {
                   </p>
                 </div>
                 <div
-                  className='bg-[#0D1A8B] py-2 md:py-3 px-3 me-5 sm:w-[33%] md:w-[100%] lg:px-5 justify-center rounded-lg flex mb-2 lg:mb-0 items-center'
+                  className='bg-[#0D1A8B] py-2 md:py-3 px-3 me-5 sm:w-[36%] md:w-[100%] lg:px-5 justify-center rounded-lg flex mb-2 lg:mb-0 items-center'
                   onClick={e => {
                     e.preventDefault();
                     window.location.href = `tel:${calling_code + phone_no}`;
