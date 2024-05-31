@@ -90,6 +90,7 @@ const SpotLight = () => {
                     make,
                     cities,
                     model,
+                    subscription_plan_name,
                     category,
                     year,
                     company_logo,
@@ -104,6 +105,7 @@ const SpotLight = () => {
                       key={id}
                       company_logo={company_logo}
                       country={country}
+                      subscription_plan_name={subscription_plan_name}
                       cities={user.city}
                       id={id}
                       title={title}
@@ -143,6 +145,7 @@ const SpotLight = () => {
                   make,
                   model,
                   user,
+                  subscription_plan_name,
                   city,
                   category,
                   year,
@@ -155,6 +158,7 @@ const SpotLight = () => {
                     year={year}
                     category={category}
                     key={id}
+                    subscription_plan_name={subscription_plan_name}
                     id={id}
                     cities={cities}
                     title={title}

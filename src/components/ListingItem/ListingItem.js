@@ -49,6 +49,7 @@ const ListingItem = ({ itemData }) => {
     year,
     price,
     condition,
+    subscription_plan_name,
     make,
     image,
     model,
@@ -129,7 +130,11 @@ const ListingItem = ({ itemData }) => {
   };
 
   console.log('Tags', listItemUser);
+  // const [displayText, setDisplayText] = useState('');
 
+  // const handleChange = event => {
+  //   setDisplayText(event.target.value);
+  // };
   return (
     <>
       <Link
@@ -147,77 +152,89 @@ const ListingItem = ({ itemData }) => {
         } rounded-lg block mt-11`}
       >
         <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>
-          <div className='bg-center bg-no-repeat w-full rounded-lg h-96 lg:h-[340px] lg:w-[437px] p-2'>
+          <div className='bg-center bg-no-repeat w-full rounded-lg lg:h-[340px] lg:w-[437px] p-2'>
             <Slider {...sliderSettings} className='list-slider'>
               {images?.map(({ image, id }) => {
                 return (
-                  <>
-                    {/* <div className='w-[437px] h-[324px]   rounded-lg overflow-hidden'>
+                  <div className='w-[437px] md:[700px] lg:w-[437px]  relative h-[324px] overflow-hidden rounded-lg'>
+                    <img
+                      className='w-full h-full object-cover'
+                      key={id}
+                      src={image}
+                      alt=''
+                    />
+
+                    <div className='absolute top-0 left-0 '>
                       <div
-                        className='w-full h-full bg-no-repeat bg-center'
-                        style={{
-                          backgroundImage: `url(${image})`,
-                          backgroundSize: 'bg-cover',
-                          backgroundPosition: 'center',
-                        }}
-                      ></div>
-                    </div> */}
-                    <div className='w-[437px] relative h-[324px] overflow-hidden rounded-lg'>
-                      <img
-                        className='w-full h-full object-cover'
-                        key={id}
-                        src={image}
-                        alt=''
-                      />
+                        className={`w-[138px] h-[24px] text-nowrap py-1 px-1 ms-1 ${
+                          subscription_plan_name === 'Broker plus' ||
+                          subscription_plan_name === 'Dealer plus'
+                            ? 'block'
+                            : 'hidden'
+                        }`}
+                      >
+                        <p className='bg-[#FFFFFF] flex text-[12px] rounded-[4px] py-1 font-medium'>
+                          <img
+                            src='/verified.svg'
+                            alt='verified'
+                            className='mx-1'
+                          />{' '}
+                          {subscription_plan_name === 'Broker plus'
+                            ? ' Approved Broker'
+                            : subscription_plan_name === 'Dealer plus'
+                            ? 'Approved Dealer'
+                            : ''}
+                        </p>
+                      </div>
+                    </div>
 
-                      <div className='absolute bottom-0 right-5'>
-                        <div className='flex sm:flex-row flex-col md:gap-1 sm:gap-0 w-full'>
-                          <div className='items-center flex justify-between'>
-                            <div className='flex items-center justify-center sm:gap-5 gap-4'>
-                              {/* finance_available */}
-                              {finance_available === 'yes' ? (
-                                <FaHandHoldingUsd
-                                  data-tooltip-id={'my-tooltip-9'}
-                                  size={24}
-                                  fill='#FFFFFF'
-                                />
-                              ) : (
-                                ''
-                              )}
+                    <div className='absolute bottom-0 right-10 md:right-5'>
+                      <div className='flex sm:flex-row flex-col md:gap-1 sm:gap-0 w-full'>
+                        <div className='items-center flex justify-between'>
+                          <div className='flex items-center justify-center sm:gap-5 gap-4'>
+                            {/* finance_available */}
+                            {finance_available === 'yes' ? (
+                              <FaHandHoldingUsd
+                                data-tooltip-id={'my-tooltip-9'}
+                                size={24}
+                                fill='#FFFFFF'
+                              />
+                            ) : (
+                              ''
+                            )}
 
-                              {warranty === 'yes' ? (
-                                <CiDeliveryTruck
-                                  data-tooltip-id={'my-tooltip-10'}
-                                  size={30}
-                                  fill='#FFFFFF'
-                                />
-                              ) : (
-                                ''
-                              )}
-                              {water_test_facility === 'yes' ? (
-                                <BiDroplet
-                                  data-tooltip-id={'my-tooltip-11'}
-                                  size={20}
-                                  fill='#FFFFFF'
-                                />
-                              ) : (
-                                ''
-                              )}
-                              {part_exchange_available === 'yes' ? (
-                                <FaTools
-                                  data-tooltip-id={'my-tooltip-12'}
-                                  size={20}
-                                  fill='#FFFFFF'
-                                />
-                              ) : (
-                                ''
-                              )}
-                            </div>
+                            {warranty === 'yes' ? (
+                              <CiDeliveryTruck
+                                data-tooltip-id={'my-tooltip-10'}
+                                size={30}
+                                fill='#FFFFFF'
+                              />
+                            ) : (
+                              ''
+                            )}
+                            {water_test_facility === 'yes' ? (
+                              <BiDroplet
+                                data-tooltip-id={'my-tooltip-11'}
+                                size={20}
+                                fill='#FFFFFF'
+                              />
+                            ) : (
+                              ''
+                            )}
+                            {part_exchange_available === 'yes' ? (
+                              <FaTools
+                                data-tooltip-id={'my-tooltip-12'}
+                                size={20}
+                                fill='#FFFFFF'
+                              />
+                            ) : (
+                              ''
+                            )}
                           </div>
                         </div>
                       </div>
                     </div>
-                  </>
+                  </div>
                 );
               })}
             </Slider>
@@ -232,10 +249,10 @@ const ListingItem = ({ itemData }) => {
             )}
           </div>
 
-          <div className='flex flex-col justify-start items-center lg:items-start w-[100%] px-4 lg:p-0'>
+          <div className='flex flex-col justify-start items-center lg:items-start w-[100%] px-2 lg:ps-4 lg:p-0'>
             <div className='flex justify-between items-center w-full mt-4 lg:mt-0'>
               <div className=''>
-                <p className='text-[#11133D] ms-5 text-[20px]'>{title}</p>
+                <p className='text-[#11133D] lg:ms-5 text-[20px]'>{title}</p>
               </div>
 
               <div>
@@ -257,10 +274,10 @@ const ListingItem = ({ itemData }) => {
                     <p
                       className={`text-[20px] font-normal ${
                         advert_package?.name?.toLowerCase() === 'featured'
-                          ? 'text-[#FFFFFF]'
+                          ? 'text-[#000] lg:text-[#FFFFFF]'
                           : advert_package?.name?.toLowerCase() === 'premium'
-                          ? 'text-[#FFFFFF]'
-                          : 'text-[#0D1A8B]'
+                          ? 'text-[#000] lg:text-[#FFFFFF]'
+                          : 'text-[#000] lg:text-[#0D1A8B]'
                       }`}
                     >
                       {`${currency?.symbol || '£'}${Number(
@@ -271,10 +288,10 @@ const ListingItem = ({ itemData }) => {
                     <p
                       className={`text-[15px] font-normal ${
                         advert_package?.name?.toLowerCase() === 'featured'
-                          ? 'text-[#FFFFFF]'
+                          ? 'text-[#000] lg:text-[#FFFFFF]'
                           : advert_package?.name?.toLowerCase() === 'premium'
-                          ? 'text-[#FFFFFF]'
-                          : 'text-[#0D1A8B]'
+                          ? 'text-[#000] lg:text-[#FFFFFF]'
+                          : 'text-[#000] lg:text-[#0D1A8B]'
                       }`}
                     >
                       {tax?.value ? `Tax: ${tax.value}%` : 'Non Taxable'}
@@ -284,12 +301,14 @@ const ListingItem = ({ itemData }) => {
               </div>
             </div>
 
-            <p className='text-[#696E9D] ms-5 text-[14px] my-0 lg:w-10/12 lg:mt-0 m-0 w-full'>
-              {description}
+            <p className='text-[#696E9D] ms-2 lg:ms-5 text-[14px] my-0 lg:w-10/12 lg:mt-0 m-0 w-full overflow-hidden'>
+              {description && description.length > 100
+                ? `${description.slice(0, 100)}...`
+                : description}
             </p>
 
-            <div className='lg:w-[90%] ms-5 w-full'>
-              <div className='flex flex-wrap justify-between items-center w-full'>
+            {/* <div className='lg:w-[90%] ms-0 md:md-5 w-full'>
+              <div className='flex flex-wrap justify-start md:justify-between items-center w-full'>
                 <div className='flex justify-start items-center mb-4 lg:mb-0'>
                   <img
                     src='/ListingCard/manufacturer-svgrepo-com 1.svg'
@@ -382,8 +401,116 @@ const ListingItem = ({ itemData }) => {
                 </div>
               </div>
 
-              {/* Tags */}
               <div className='flex lg:flex-nowrap flex-wrap sm:mt-8 mt-3 gap-4'>
+                {tags?.map(({ id, name }) => (
+                  <span
+                    key={id}
+                    className='bg-[#E0E3FB] sm:text-sm text-[12px] font-semibold text-[#0D1A8B] px-4 py-1 rounded-md'
+                  >
+                    {name}
+                  </span>
+                ))}
+              </div>
+            </div> */}
+
+            <div className='lg:w-[90%] ms-0 md:md-5 w-full'>
+              <div className='flex flex-wrap justify-start md:justify-between items-center w-full'>
+                <div className='flex justify-start items-center mb-4 lg:mb-0 w-full lg:w-auto'>
+                  <img
+                    src='/ListingCard/manufacturer-svgrepo-com 1.svg'
+                    alt=''
+                    className='w-[20px] h-[20px] hidden lg:block'
+                  />
+                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                    <p className='text-[#11133D] text-[14px] font-medium'>
+                      Make
+                    </p>
+                    <p className='text-[#696E9D] text-[14px] font-normal '>
+                      {make?.name}
+                    </p>
+                  </div>
+                </div>
+                <div className='flex justify-start items-center mb-4 lg:mb-0 w-full lg:w-auto'>
+                  <img
+                    src='/ListingCard/shoppingmode.svg'
+                    alt=''
+                    className='w-[20px] h-[20px] hidden lg:block'
+                  />
+                  <div className='flex flex-col justify-start items-start ml-2 mt-5 w-full overflow-hidden'>
+                    <p className='text-[#11133D] text-[14px] font-medium'>
+                      Model
+                    </p>
+                    <p className='text-[#696E9D] text-[14px] font-normal overflow-hidden overflow-ellipsis'>
+                      {model?.name && model.name.length > 7
+                        ? `${model.name.slice(0, 7)}...`
+                        : model?.name}
+                    </p>
+                  </div>
+                </div>
+                <div className='flex justify-start items-center mb-4 lg:mb-0 w-full lg:w-auto'>
+                  <img
+                    src='/ListingCard/Frame.svg'
+                    alt=''
+                    className='w-[20px] h-[20px] hidden lg:block'
+                  />
+                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                    <p className='text-[#11133D] text-[14px] font-medium'>
+                      Condition
+                    </p>
+                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                      {condition?.name}
+                    </p>
+                  </div>
+                </div>
+                <div className='flex justify-start items-center mb-4 lg:mb-0 w-full lg:w-auto'>
+                  <img
+                    src='/ListingCard/Frame (1).svg'
+                    alt=''
+                    className='w-[20px] h-[20px] hidden lg:block'
+                  />
+                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                    <p className='text-[#11133D] text-[14px] font-medium'>
+                      Year
+                    </p>
+                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                      {year}
+                    </p>
+                  </div>
+                </div>
+                <div className='flex justify-start items-center mb-4 lg:mb-0 w-full lg:w-auto'>
+                  <img
+                    src='/ListingCard/speed.svg'
+                    alt=''
+                    className='w-[20px] h-[20px] hidden lg:block'
+                  />
+                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                    <p className='text-[#11133D] text-[14px] font-medium'>
+                      Hours
+                    </p>
+                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                      {hours}
+                    </p>
+                  </div>
+                </div>
+                <div className='flex justify-start items-center mb-4 lg:mb-0 w-full lg:w-auto'>
+                  <img
+                    src='/ListingCard/palette.svg'
+                    alt=''
+                    className='w-[20px] h-[20px] hidden lg:block'
+                  />
+                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                    <p className='text-[#11133D] text-[14px] font-medium'>
+                      Colour
+                    </p>
+                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                      {color}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Tags */}
+              <div className='flex flex-wrap mt-3 gap-4'>
                 {tags?.map(({ id, name }) => (
                   <span
                     key={id}
@@ -459,9 +586,61 @@ const ListingItem = ({ itemData }) => {
                   )}
                 </>
               </div>
-              <div className='flex flex-row mt-4 lg:mt-3 justify-between items-center'>
+
+              <div className='flex flex-row mt-4 lg:mt-3 md:justify-between justify-center md:ms-0 items-center'>
                 <div
-                  className='bg-[#0D1A8B] py-3 px-3 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0'
+                  className='bg-[#0D1A8B] py-2 md:py-3 px-3 lg:px-5 rounded-lg flex justify-center items-center mb-2 lg:mb-0 sm:w-[33%] md:w-[100%]'
+                  onClick={e => {
+                    e.preventDefault();
+                    window.location.href = `mailto:${email}`;
+                  }}
+                >
+                  <img
+                    src='/Email.svg'
+                    alt='email icon'
+                    className='w-4 h-4 md:w-5 md:h-5 mr-2'
+                  />
+                  <p className='text-white text-sm me-2' id={`email_${id}`}>
+                    Email
+                  </p>
+                </div>
+                <div
+                  className='bg-[#0D1A8B] mx-4 lg:mx-5 sm:w-[33%] md:w-[100%] py-2 md:py-3 justify-center px-3 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0'
+                  onClick={e => {
+                    e.preventDefault();
+                    openModal(setIsOfferModalOpen);
+                  }}
+                >
+                  <img
+                    src='/Offer.svg'
+                    alt='Offer icon'
+                    className='w-4 h-4 md:w-5 md:h-5 mr-2'
+                  />
+                  <p className='text-white me-2 text-sm' id='my-tooltip-23'>
+                    Offer
+                  </p>
+                </div>
+                <div
+                  className='bg-[#0D1A8B] py-2 md:py-3 px-3 me-5 sm:w-[33%] md:w-[100%] lg:px-5 justify-center rounded-lg flex mb-2 lg:mb-0 items-center'
+                  onClick={e => {
+                    e.preventDefault();
+                    window.location.href = `tel:${calling_code + phone_no}`;
+                  }}
+                >
+                  <img
+                    src='/Call.svg'
+                    alt='call icon'
+                    className='w-4 h-4 md:w-5 md:h-5 mr-2'
+                  />
+                  <p className='text-white me-2 text-sm' id={`phone_no${id}`}>
+                    Call
+                  </p>
+                </div>
+              </div>
+
+              {/* <div className='flex flex-wrap mt-4 lg:mt-3 md:justify-between justify-center items-center'>
+                <div
+                  className='bg-[#0D1A8B] py-2 px-2 sm:py-3 sm:px-4 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0 w-[30%] sm:w-[30%] md:w-auto m-1'
                   onClick={e => {
                     e.preventDefault();
                     window.location.href = `mailto:${email}`;
@@ -472,12 +651,15 @@ const ListingItem = ({ itemData }) => {
                     alt='email icon'
                     className='w-5 h-5 mr-2'
                   />
-                  <p className='text-white me-2' id={`email_${id}`}>
+                  <p
+                    className='text-white text-xs sm:text-sm md:text-base me-2'
+                    id={`email_${id}`}
+                  >
                     Email
                   </p>
                 </div>
                 <div
-                  className='bg-[#0D1A8B] mx-4 lg:mx-5 py-3 px-3 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0'
+                  className='bg-[#0D1A8B] py-2 px-2 sm:py-3 sm:px-4 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0 w-[30%] sm:w-[30%] md:w-auto m-1'
                   onClick={e => {
                     e.preventDefault();
                     openModal(setIsOfferModalOpen);
@@ -488,12 +670,15 @@ const ListingItem = ({ itemData }) => {
                     alt='Offer icon'
                     className='w-5 h-5 mr-2'
                   />
-                  <p className='text-white me-2' id='my-tooltip-23'>
+                  <p
+                    className='text-white text-xs sm:text-sm md:text-base me-2'
+                    id='my-tooltip-23'
+                  >
                     Offer
                   </p>
                 </div>
                 <div
-                  className='bg-[#0D1A8B] py-3 px-3 me-5 lg:px-5 rounded-lg flex mb-2 lg:mb-0 items-center'
+                  className='bg-[#0D1A8B] py-2 px-2 sm:py-3 sm:px-4 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0 w-[30%] sm:w-[30%] md:w-auto m-1'
                   onClick={e => {
                     e.preventDefault();
                     window.location.href = `tel:${calling_code + phone_no}`;
@@ -504,11 +689,14 @@ const ListingItem = ({ itemData }) => {
                     alt='call icon'
                     className='w-5 h-5 mr-2'
                   />
-                  <p className='text-white me-2' id={`phone_no${id}`}>
+                  <p
+                    className='text-white text-xs sm:text-sm md:text-base me-2'
+                    id={`phone_no${id}`}
+                  >
                     Call
                   </p>
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

@@ -20,6 +20,7 @@ const SpotLightListings = ({
   category_id,
   // country,
   company_logo,
+  subscription_plan_name,
   image,
   advertID,
   make,
@@ -30,7 +31,7 @@ const SpotLightListings = ({
   user,
   advert_package,
 }) => {
-  console.log('rydy', user);
+  console.log('advert', subscription_plan_name);
   const { selectedCategory } = useContext(AuthContext);
   const [countries, setCountries] = useState([]);
   // const { user } = Object(advert);
@@ -76,12 +77,23 @@ const SpotLightListings = ({
             className='w-full h-[200px] lg:h-[200px] overflow-hidden object-cover rounded-md'
           >
             <div className='flex justify-between items-center'>
-              {/* <div className='w-[138px] h-[24px] text-nowrap py-1 px-1 ms-1'>
+              <div
+                className={`w-[138px] h-[24px] text-nowrap py-1 px-1 ms-1 ${
+                  subscription_plan_name === 'Broker plus' ||
+                  subscription_plan_name === 'Dealer plus'
+                    ? 'block'
+                    : 'hidden'
+                }`}
+              >
                 <p className='bg-[#FFFFFF] flex text-[12px] rounded-[4px] py-1 font-medium'>
                   <img src='/verified.svg' alt='verified' className='mx-1' />{' '}
-                  Approved Broker
+                  {subscription_plan_name === 'Broker plus'
+                    ? ' Approved Broker'
+                    : subscription_plan_name === 'Dealer plus'
+                    ? 'Approved Dealer'
+                    : ''}
                 </p>
-              </div> */}
+              </div>
               <div></div>
               <div className='text-end'>
                 <button

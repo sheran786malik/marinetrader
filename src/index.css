@@ -198,7 +198,22 @@ code {
   .category-icon svg {
     width: 70px;
   }
+
   .FilterCategoryDrop {
     display: block;
+  }
+}
+
+@media (max-width: 639px) {
+  .flex-wrap>div {
+    width: calc(33.33% - 10px);
+    /* Three items per row */
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .flex-wrap>div {
+    width: calc(25% - 10px);
+    /* Four items per row */
   }
 }
