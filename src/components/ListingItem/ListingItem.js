@@ -7,7 +7,14 @@ import { faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import axios from 'axios';
 import { GetCountries } from 'react-country-state-city/dist/cjs';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { BiDroplet } from 'react-icons/bi';
+import { CiDeliveryTruck } from 'react-icons/ci';
+import {
+  FaChevronLeft,
+  FaChevronRight,
+  FaHandHoldingUsd,
+  FaTools,
+} from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { SERVER_BASE_URL } from '../..';
@@ -121,7 +128,7 @@ const ListingItem = ({ itemData }) => {
     }
   };
 
-  console.log('Tags', itemData.tags);
+  console.log('Tags', listItemUser);
 
   return (
     <>
@@ -132,9 +139,11 @@ const ListingItem = ({ itemData }) => {
           '-'
         )}-${year}/${id}`}
         className={`${
-          advert_package?.name?.toLowerCase() == 'featured'
+          advert_package?.name?.toLowerCase() === 'featured'
             ? 'bg-[#FEF9EE] border-4 border-[#FFB800]'
-            : 'bg-[#F9FBFE]'
+            : advert_package?.name?.toLowerCase() === 'premium'
+            ? 'bg-[#f1fbfb] border-4 border-[#008080]'
+            : 'bg-[#F9FBFE] border-4 border-[#F9FBFE]'
         } rounded-lg block mt-11`}
       >
         <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>
@@ -143,12 +152,71 @@ const ListingItem = ({ itemData }) => {
               {images?.map(({ image, id }) => {
                 return (
                   <>
-                    <img
-                      className='w-[437px] h-[324px] object-cover rounded-lg'
-                      key={id}
-                      src={image}
-                      alt=''
-                    />
+                    {/* <div className='w-[437px] h-[324px]   rounded-lg overflow-hidden'>
+                      <div
+                        className='w-full h-full bg-no-repeat bg-center'
+                        style={{
+                          backgroundImage: `url(${image})`,
+                          backgroundSize: 'bg-cover',
+                          backgroundPosition: 'center',
+                        }}
+                      ></div>
+                    </div> */}
+                    <div className='w-[437px] relative h-[324px] overflow-hidden rounded-lg'>
+                      <img
+                        className='w-full h-full object-cover'
+                        key={id}
+                        src={image}
+                        alt=''
+                      />
+
+                      <div className='absolute bottom-0 right-5'>
+                        <div className='flex sm:flex-row flex-col md:gap-1 sm:gap-0 w-full'>
+                          <div className='items-center flex justify-between'>
+                            <div className='flex items-center justify-center sm:gap-5 gap-4'>
+                              {/* finance_available */}
+                              {finance_available === 'yes' ? (
+                                <FaHandHoldingUsd
+                                  data-tooltip-id={'my-tooltip-9'}
+                                  size={24}
+                                  fill='#FFFFFF'
+                                />
+                              ) : (
+                                ''
+                              )}
+
+                              {warranty === 'yes' ? (
+                                <CiDeliveryTruck
+                                  data-tooltip-id={'my-tooltip-10'}
+                                  size={30}
+                                  fill='#FFFFFF'
+                                />
+                              ) : (
+                                ''
+                              )}
+                              {water_test_facility === 'yes' ? (
+                                <BiDroplet
+                                  data-tooltip-id={'my-tooltip-11'}
+                                  size={20}
+                                  fill='#FFFFFF'
+                                />
+                              ) : (
+                                ''
+                              )}
+                              {part_exchange_available === 'yes' ? (
+                                <FaTools
+                                  data-tooltip-id={'my-tooltip-12'}
+                                  size={20}
+                                  fill='#FFFFFF'
+                                />
+                              ) : (
+                                ''
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </>
                 );
               })}
@@ -177,15 +245,20 @@ const ListingItem = ({ itemData }) => {
                   </p>
                 ) : (
                   <button
-                    className={`lg:py-2 lg:px-8 lg:rounded-bl-[35px] lg:rounded-tl-[0px] ${
+                    className={`lg:py-2 lg:px-8 lg:rounded-bl-[35px] lg:rounded-tl-[0px]
+                    ${
                       advert_package?.name?.toLowerCase() === 'featured'
                         ? 'lg:bg-[#FFB800]'
+                        : advert_package?.name?.toLowerCase() === 'premium'
+                        ? 'lg:bg-[#008080]'
                         : 'bg-transparent'
                     }`}
                   >
                     <p
                       className={`text-[20px] font-normal ${
                         advert_package?.name?.toLowerCase() === 'featured'
+                          ? 'text-[#FFFFFF]'
+                          : advert_package?.name?.toLowerCase() === 'premium'
                           ? 'text-[#FFFFFF]'
                           : 'text-[#0D1A8B]'
                       }`}
@@ -198,6 +271,8 @@ const ListingItem = ({ itemData }) => {
                     <p
                       className={`text-[15px] font-normal ${
                         advert_package?.name?.toLowerCase() === 'featured'
+                          ? 'text-[#FFFFFF]'
+                          : advert_package?.name?.toLowerCase() === 'premium'
                           ? 'text-[#FFFFFF]'
                           : 'text-[#0D1A8B]'
                       }`}
@@ -335,24 +410,32 @@ const ListingItem = ({ itemData }) => {
                             : 'justify-end'
                         }`}
                       >
-                        <div className='flex justify-start items-center w-full lg:w-[40%] lg:mb-0'>
-                          <div className='lg:w-[58px] lg:h-[58px] w-[71px] h-[71px] bg-center bg-no-repeat rounded-lg'>
-                            {company_logo ? (
-                              <img
-                                src={company_logo}
-                                className='w-full h-full object-cover rounded-lg'
-                                // className=' lg:w-[38px] lg:h-[38px] w-[38px] h-[38px] object-cover rounded-lg'
-                                alt='company logo'
-                              />
-                            ) : (
-                              <FontAwesomeIcon
-                                icon={faUser}
-                                size='lg'
-                                color='lightblue'
-                                className='w-[71px] h-[71px]'
-                              />
-                            )}
-                          </div>
+                        <div className='flex justify-start items-center w-full lg:mb-0'>
+                          {seller_type !== 'private seller' ? (
+                            <>
+                              <div className='w-[71px] h-[71px]'>
+                                <img
+                                  src={
+                                    listItemUser.image_field ||
+                                    listItemUser.main_picture ||
+                                    listItemUser.userProfile
+                                  }
+                                  className='w-[71px] h-[71px] rounded-lg'
+                                  // className='w-full h-full object-cover rounded-lg'
+                                  // className=' lg:w-[38px] lg:h-[38px] w-[38px] h-[38px] object-cover rounded-lg'
+                                  alt='company logo'
+                                />
+                              </div>
+                            </>
+                          ) : (
+                            <FontAwesomeIcon
+                              icon={faUser}
+                              size='lg'
+                              color='lightblue'
+                              className='w-[71px] h-[71px]'
+                            />
+                          )}
+
                           <div className='ml-4 mt-2'>
                             <p className='font-medium text-nowrap'>
                               {user_name}

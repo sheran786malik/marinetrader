@@ -30,6 +30,7 @@ const SpotLightListings = ({
   user,
   advert_package,
 }) => {
+  console.log('rydy', user);
   const { selectedCategory } = useContext(AuthContext);
   const [countries, setCountries] = useState([]);
   // const { user } = Object(advert);
@@ -75,12 +76,13 @@ const SpotLightListings = ({
             className='w-full h-[200px] lg:h-[200px] overflow-hidden object-cover rounded-md'
           >
             <div className='flex justify-between items-center'>
-              <div className='w-[138px] h-[24px] text-nowrap py-1 px-1 ms-1'>
+              {/* <div className='w-[138px] h-[24px] text-nowrap py-1 px-1 ms-1'>
                 <p className='bg-[#FFFFFF] flex text-[12px] rounded-[4px] py-1 font-medium'>
                   <img src='/verified.svg' alt='verified' className='mx-1' />{' '}
                   Approved Broker
                 </p>
-              </div>
+              </div> */}
+              <div></div>
               <div className='text-end'>
                 <button
                   className='bg-[#FFB800] py-2 px-3 w-[94px] text-[#FFFFFF] text-[12px] font-semibold '
@@ -101,13 +103,20 @@ const SpotLightListings = ({
             </div>
             <div className='flex justify-between items-center mt-2'>
               <div className='w-[36px] h-[36px]'>
-                {company_logo ? (
+                {user.seller_type !== 'private seller' ? (
                   <img
-                    src={company_logo}
+                    src={
+                      user.image_field || user.main_picture || user.userProfile
+                    }
                     className='border-[1px] max-w-[100px] w-full h-full object-cover bg-white rounded-lg'
                   />
                 ) : (
-                  <FontAwesomeIcon icon={faUser} size='lg' color='lightblue' />
+                  <FontAwesomeIcon
+                    icon={faUser}
+                    size='lg'
+                    color='lightblue'
+                    className='mt-2'
+                  />
                 )}
               </div>
               <div className='flex items-center'>

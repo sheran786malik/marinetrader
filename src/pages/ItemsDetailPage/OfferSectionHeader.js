@@ -7,7 +7,7 @@ import { noTrailer } from '../../assets';
 const OfferSectionHeader = ({ advert, phone_no, email, calling_code }) => {
   console.log(advert);
   return (
-    <div className='flex items-center justify-between sm:py-6 sm:px-7 py-4 px-3 sm:border-b-2'>
+    <div className='flex items-center justify-between sm:py-6 sm:px-7 py-4 px-3 border-b-2'>
       <div className='relative'>
         <p className='text-[#11133D] font-semibold sm:text-4xl text-2xl'>
           {advert?.currency?.symbol}
