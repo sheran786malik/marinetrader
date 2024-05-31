@@ -156,7 +156,7 @@ const ListingItem = ({ itemData }) => {
             <Slider {...sliderSettings} className='list-slider'>
               {images?.map(({ image, id }) => {
                 return (
-                  <div className='w-[437px] md:[700px] lg:w-[437px]  relative h-[324px] overflow-hidden rounded-lg'>
+                  <div className='w-[437px] md:[700px] lg:w-[437px]  relative h-[170px] overflow-hidden rounded-lg'>
                     <img
                       className='w-full h-full object-cover'
                       key={id}

@@ -1,14 +1,10 @@
-import React, { useContext, useEffect, useState } from "react";
-import { FormField } from "../../components/FormField";
-import { Field, useFormikContext } from "formik";
-import SelectDropdown from "../../components/SelectDropdown";
-import { AuthContext } from "../../Context/AuthContext";
-import { isEditable } from "@testing-library/user-event/dist/utils";
-import { countryOptions, regionOptions } from "../../utils/DropdownOptions";
-import { GetCountries } from "react-country-state-city/dist/cjs";
-import axios from "axios";
-import { FaChevronDown } from "react-icons/fa";
-import PlaceApi from "../../components/Forms/PlaceApi";
+import axios from 'axios';
+import { Field, useFormikContext } from 'formik';
+import React, { useContext, useEffect, useState } from 'react';
+import { GetCountries } from 'react-country-state-city/dist/cjs';
+import { AuthContext } from '../../Context/AuthContext';
+import { FormField } from '../../components/FormField';
+import PlaceApi from '../../components/Forms/PlaceApi';
 
 const CompanyInfo = ({ editable, isPrivateSeller }) => {
   const [countries, setCountries] = useState([]);
@@ -23,15 +19,15 @@ const CompanyInfo = ({ editable, isPrivateSeller }) => {
 
   const { values, setFieldValue } = useFormikContext();
 
-  const handleInputChange = (e) => {
+  const handleInputChange = e => {
     const { name, value } = e.target;
     // For the currency field, extract the ID from the selected currency object
-    if (name === "currency") {
-      const selectedCurrency = currency.find((c) => c.id === parseInt(value));
+    if (name === 'currency') {
+      const selectedCurrency = currency.find(c => c.id === parseInt(value));
       if (selectedCurrency) {
-        setFieldValue("user.currency", selectedCurrency?.id);
+        setFieldValue('user.currency', selectedCurrency?.id);
       } else {
-        console.error("Selected currency not found");
+        console.error('Selected currency not found');
       }
     } else {
       setFieldValue(`user.${name}`, value);
@@ -50,11 +46,11 @@ const CompanyInfo = ({ editable, isPrivateSeller }) => {
   };
 
   useEffect(() => {
-    GetCountries().then((result) => {
+    GetCountries().then(result => {
       setCountries(result);
     });
     getOptions(
-      "https://venkatmcajj.github.io/react-country-state-city/data/statesminified.json",
+      'https://venkatmcajj.github.io/react-country-state-city/data/statesminified.json',
       setStates
     );
 
@@ -65,17 +61,17 @@ const CompanyInfo = ({ editable, isPrivateSeller }) => {
   }, []);
 
   function getCountry(countryName) {
-    const country = countries.find((country) => country?.id == countryName);
+    const country = countries.find(country => country?.id == countryName);
     return country;
   }
 
   function getState(stateID) {
-    const state = statesByCountries?.find((state) => state?.id == stateID);
+    const state = statesByCountries?.find(state => state?.id == stateID);
     return state;
   }
 
   function getStatesByCountry(countryId) {
-    const statesByCountries = states?.find((state) => state?.id == countryId);
+    const statesByCountries = states?.find(state => state?.id == countryId);
     setStatesByCountries(statesByCountries?.states);
   }
 
@@ -106,91 +102,91 @@ const CompanyInfo = ({ editable, isPrivateSeller }) => {
   }, [editable, states, countries, AllStates]);
 
   function getPhoneCodeByCountryName(countryName) {
-    const country = countries.find((country) => country.id == countryName);
+    const country = countries.find(country => country.id == countryName);
     return country ? country?.phone_code : null;
   }
 
   return (
     <>
-      <div className="flex sm:gap-6 items-center sm:flex-row flex-col">
+      <div className='flex sm:gap-6 items-center sm:flex-row flex-col'>
         {isPrivateSeller ? (
           <FormField
-            label="Name"
-            FieldType="text"
+            label='Name'
+            FieldType='text'
             inputField={false}
             value={values.user.name}
-            name="name"
-            onChange={(e) => handleInputChange(e)}
+            name='name'
+            onChange={e => handleInputChange(e)}
             readOnly={true}
           />
         ) : (
           <FormField
-            label="Company Name"
-            FieldType="text"
+            label='Company Name'
+            FieldType='text'
             inputField={false}
             value={values.user.company_name}
-            name="company_name"
-            onChange={(e) => handleInputChange(e)}
+            name='company_name'
+            onChange={e => handleInputChange(e)}
             readOnly={!editable}
           />
         )}
         <FormField
-          label="Username"
-          FieldType="text"
+          label='Username'
+          FieldType='text'
           inputField={false}
           value={values.user.user_name}
-          name="user_name"
-          onChange={(e) => handleInputChange(e)}
+          name='user_name'
+          onChange={e => handleInputChange(e)}
           readOnly={true}
         />
       </div>
-      <div className="flex sm:gap-6 items-center sm:flex-row flex-col">
+      <div className='flex sm:gap-6 items-center sm:flex-row flex-col'>
         <FormField
-          label="Building Number"
-          FieldType="text"
+          label='Building Number'
+          FieldType='text'
           inputField={false}
           value={values.user.building_number}
-          name="building_number"
-          onChange={(e) => handleInputChange(e)}
+          name='building_number'
+          onChange={e => handleInputChange(e)}
           readOnly={!editable}
         />
         <FormField
-          label="Street Name"
-          FieldType="text"
+          label='Street Name'
+          FieldType='text'
           inputField={false}
           value={values.user.street_name}
-          name="street_name"
-          onChange={(e) => handleInputChange(e)}
+          name='street_name'
+          onChange={e => handleInputChange(e)}
           readOnly={!editable}
         />
       </div>
 
-      <div className="flex sm:gap-6 items-center sm:flex-row flex-col">
-        <div className="w-full mb-4">
+      <div className='flex sm:gap-6 items-center sm:flex-row flex-col'>
+        <div className='w-full mb-4'>
           <label
-            className="block text-[#8891B2] text-sm font-medium"
-            htmlFor={"country"}
+            className='block text-[#8891B2] text-sm font-medium'
+            htmlFor={'country'}
           >
             Country
           </label>
           <Field
-            onChange={(e) => {
+            onChange={e => {
               handleInputChange(e);
               getStatesByCountry(e.target.value);
               setFieldValue(
-                "user.calling_code",
+                'user.calling_code',
                 getPhoneCodeByCountryName(getCountry(e.target.value).id)
               );
             }}
             value={getCountry(values.user.country)?.id}
             disabled={!editable}
-            as="select"
+            as='select'
             className={`border-b-2 text-sm font-semibold outline-none sm:appearance-auto appearance-none ${
-              !editable ? "border-[#f1f1f1]" : "border-[#000]"
+              !editable ? 'border-[#f1f1f1]' : 'border-[#000]'
             }  py-2 px-0 text-[#11133D] w-full`}
-            name={"country"}
+            name={'country'}
           >
-            <option>Select a {"country"}</option>
+            <option>Select a {'country'}</option>
             {countries?.map(({ name, id }) => {
               return (
                 <option key={id} value={id}>
@@ -201,27 +197,27 @@ const CompanyInfo = ({ editable, isPrivateSeller }) => {
           </Field>
         </div>
 
-        <div className="w-full mb-4">
+        <div className='w-full mb-4'>
           <label
-            className="block text-[#8891B2] text-sm font-medium"
-            htmlFor={"region"}
+            className='block text-[#8891B2] text-sm font-medium'
+            htmlFor={'region'}
           >
             Region
           </label>
           <Field
-            onChange={(e) => {
+            onChange={e => {
               handleInputChange(e);
               // getCitiesByStates(e.target.value);
             }}
             value={getState(values.user.region)?.id}
             disabled={!editable}
-            as="select"
+            as='select'
             className={`border-b-2 text-sm font-semibold outline-none sm:appearance-auto appearance-none ${
-              !editable ? "border-[#f1f1f1]" : "border-[#000]"
+              !editable ? 'border-[#f1f1f1]' : 'border-[#000]'
             }  py-2 px-0 text-[#11133D] w-full`}
-            name={"region"}
+            name={'region'}
           >
-            <option>Select a {"Region"}</option>
+            <option>Select a {'Region'}</option>
             {statesByCountries?.map(({ name, id }) => {
               return (
                 <option key={id} value={id}>
@@ -232,7 +228,7 @@ const CompanyInfo = ({ editable, isPrivateSeller }) => {
           </Field>
         </div>
       </div>
-      <div className="flex sm:gap-6 items-center sm:flex-row flex-col">
+      <div className='flex sm:gap-6 items-center sm:flex-row flex-col'>
         {/* {editable ? (
           <div className="w-full">
             {" "}
@@ -250,18 +246,18 @@ const CompanyInfo = ({ editable, isPrivateSeller }) => {
           />
         )} */}
 
-        <div className={`w-full ${editable ? "block" : "hidden"}`}>
-          {" "}
+        <div className={`w-full ${editable ? 'block' : 'hidden'}`}>
+          {' '}
           <PlaceApi isEditProfile={true} existingCityValue={values.user.city} />
         </div>
-        <div className={`w-full ${editable ? "hidden" : "block"}`}>
+        <div className={`w-full ${editable ? 'hidden' : 'block'}`}>
           <FormField
-            label="Town/City"
-            FieldType="text"
+            label='Town/City'
+            FieldType='text'
             inputField={false}
             value={values.user.city}
-            name="city"
-            onChange={(e) => handleInputChange(e)}
+            name='city'
+            onChange={e => handleInputChange(e)}
             readOnly={!editable}
           />
         </div>
@@ -296,23 +292,23 @@ const CompanyInfo = ({ editable, isPrivateSeller }) => {
           </Field>
         </div> */}
         <FormField
-          label="Postal Code"
-          FieldType="text"
+          label='Postal Code'
+          FieldType='text'
           inputField={false}
           value={values.user.postcode}
-          name="postcode"
-          onChange={(e) => handleInputChange(e)}
+          name='postcode'
+          onChange={e => handleInputChange(e)}
           readOnly={!editable}
         />
       </div>
-      <div className="flex sm:gap-6 items-center sm:flex-row flex-col relative">
-        <div className="absolute left-0 sm:top-auto top-[14%] flex items-center ">
+      <div className='flex sm:gap-6 items-center sm:flex-row flex-col relative'>
+        <div className='absolute left-0 sm:top-auto top-[14%] flex items-center '>
           <Field
             value={getPhoneCodeByCountryName(values?.user.country)}
-            as="select"
-            name="calling_code"
+            as='select'
+            name='calling_code'
             disabled={true}
-            className="rounded-md py-2 appearance-none callingCode w-full  text-sm bg-white"
+            className='rounded-md py-2 appearance-none callingCode w-full  text-sm bg-white'
           >
             {countries.map(({ phone_code, iso2, id }) => {
               return (
@@ -324,35 +320,35 @@ const CompanyInfo = ({ editable, isPrivateSeller }) => {
           </Field>
         </div>
         <FormField
-          label="Phone Number"
-          FieldType="tel"
+          label='Phone Number'
+          FieldType='tel'
           inputField={false}
           value={values.user.phone_no}
-          name="phone_no"
-          onChange={(e) => handleInputChange(e)}
+          name='phone_no'
+          onChange={e => handleInputChange(e)}
           readOnly={!editable}
           padding={true}
         />
 
-        <div className="w-full mb-4">
+        <div className='w-full mb-4'>
           <label
-            className="block text-[#8891B2] text-sm font-medium"
-            htmlFor={"currency"}
+            className='block text-[#8891B2] text-sm font-medium'
+            htmlFor={'currency'}
           >
             Currency
           </label>
           <Field
-            onChange={(e) => handleInputChange(e)}
+            onChange={e => handleInputChange(e)}
             value={values.user?.currency?.id}
             disabled={!editable}
-            as="select"
+            as='select'
             className={`border-b-2 text-sm font-semibold outline-none sm:appearance-auto appearance-none ${
-              !editable ? "border-[#f1f1f1]" : "border-[#000]"
+              !editable ? 'border-[#f1f1f1]' : 'border-[#000]'
             }  py-2 px-0 text-[#11133D] w-full`}
-            name={"currency"}
+            name={'currency'}
           >
-            <option>Select a {"currency"}</option>
-            {currency.map((option) => (
+            <option>Select a {'currency'}</option>
+            {currency.map(option => (
               <option
                 key={option.id}
                 value={option.id}
@@ -364,23 +360,23 @@ const CompanyInfo = ({ editable, isPrivateSeller }) => {
           </Field>
         </div>
       </div>
-      <div className="flex sm:gap-6 items-center sm:flex-row flex-col">
+      <div className='flex sm:gap-6 items-center sm:flex-row flex-col'>
         <FormField
-          label="Email"
-          FieldType="email"
+          label='Email'
+          FieldType='email'
           inputField={false}
           value={values.user.email}
-          name="email"
-          onChange={(e) => handleInputChange(e)}
+          name='email'
+          onChange={e => handleInputChange(e)}
           readOnly={true}
         />
         <FormField
-          label="Password"
-          FieldType="password"
+          label='Password'
+          FieldType='password'
           inputField={false}
-          value="password"
-          name="password"
-          onChange={(e) => handleInputChange(e)}
+          value='password'
+          name='password'
+          onChange={e => handleInputChange(e)}
           readOnly={true}
         />
       </div>

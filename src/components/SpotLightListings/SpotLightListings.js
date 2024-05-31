@@ -111,7 +111,12 @@ const SpotLightListings = ({
             style={{ border: '1px solid #E0DEEE' }}
           >
             <div className='text-center'>
-              <p className='font-semibold text-lg text-[#11133D]'>{title}</p>
+              <p className='font-semibold text-lg text-[#11133D]'>
+                {title && title.length > 15
+                  ? `${title.slice(0, 15)}
+                ...`
+                  : title}
+              </p>
             </div>
             <div className='flex justify-between items-center mt-2'>
               <div className='w-[36px] h-[36px]'>
@@ -133,7 +138,7 @@ const SpotLightListings = ({
               </div>
               <div className='flex items-center'>
                 <img src='/location_on.svg' alt='location' className='mr-1' />
-                <p className='text-sm text-[#0D1A8B] '>{city}</p>
+                {city}
               </div>
             </div>
           </div>

@@ -1,18 +1,18 @@
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import 'swiper/swiper-bundle.css';
+import axios from 'axios';
+import { getToken, onMessage } from 'firebase/messaging';
+import { useContext, useEffect } from 'react';
+import 'react-loading-skeleton/dist/skeleton.css';
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useContext, useEffect } from 'react';
-import { AuthContext } from './Context/AuthContext';
-import ProtectedRoute from './utils/ProtectedRoute';
-import { getUserData } from './utils/getUserData';
-import 'react-loading-skeleton/dist/skeleton.css';
-import axios from 'axios';
+import 'swiper/swiper-bundle.css';
 import { SERVER_BASE_URL } from '.';
-import { messaging } from './utils/firebaseSetup';
-import { getToken, onMessage } from 'firebase/messaging';
-import Message from './components/Message';
+import { AuthContext } from './Context/AuthContext';
 import ErrorBoundary from './components/ErrorBoundary';
+import Message from './components/Message';
+import ProtectedRoute from './utils/ProtectedRoute';
+import { messaging } from './utils/firebaseSetup';
+import { getUserData } from './utils/getUserData';
 import { routes } from './utils/routes';
 
 function App() {
