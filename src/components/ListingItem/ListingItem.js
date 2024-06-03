@@ -192,7 +192,6 @@ const ListingItem = ({ itemData }) => {
                       <div className='flex sm:flex-row flex-col md:gap-1 sm:gap-0 w-full'>
                         <div className='items-center flex justify-between'>
                           <div className='flex items-center justify-center sm:gap-5 gap-4'>
-                            
                             {finance_available === 'yes' && (
                               <FaHandHoldingUsd
                                 data-tooltip-id={'my-tooltip-9'}
@@ -239,24 +238,22 @@ const ListingItem = ({ itemData }) => {
             )}
           </div>
 
-
-
-
-
-          <div className='flex flex-col justify-start items-center lg:items-start w-[100%] px-0  md:px-2 lg:ps-4 lg:p-0'>
+          <div className='flex flex-col  justify-start items-center lg:items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0'>
             <div className='flex justify-between items-center w-full mt-0 md:mt-4 lg:mt-0'>
               <div className=''>
-                <p className='text-[#11133D] lg:ms-5 text-[20px]'>{title}</p>
+                <p className='text-[#11133D] lg:ms-5 ps:2 md:ps-0 text-[20px]'>
+                  {title}
+                </p>
               </div>
 
               <div>
                 {price_type === 'poa' ? (
-                  <p className='font-semibold text-right text-[#11133D] lg:text-xl text-base'>
+                  <p className='font-semibold ps:2 md:ps-0 text-right text-[#11133D] lg:text-xl text-base'>
                     POA
                   </p>
                 ) : (
                   <button
-                    className={`lg:py-2 lg:px-8 lg:rounded-bl-[35px] lg:rounded-tl-[0px]
+                    className={`lg:py-2 ps:2 md:ps-0 lg:px-8 lg:rounded-bl-[35px] lg:rounded-tl-[0px]
                     ${
                       advert_package?.name?.toLowerCase() === 'featured'
                         ? 'lg:bg-[#FFB800]'
@@ -295,7 +292,7 @@ const ListingItem = ({ itemData }) => {
               </div>
             </div>
 
-            <p className='text-[#696E9D] ms-0 md:ms-2 lg:ms-5 text-[14px] my-0 lg:w-10/12 lg:mt-0 m-0 w-full overflow-hidden'>
+            <p className='text-[#696E9D] ms:0 md:ms-2 lg:ms-5 text-[14px] my-0 lg:w-10/12 lg:mt-0 m-0 w-full overflow-hidden'>
               {description && description.length > 100
                 ? `${description.slice(0, 100)}...`
                 : description}
@@ -309,7 +306,7 @@ const ListingItem = ({ itemData }) => {
                     alt=''
                     className='w-[20px] h-[20px] hidden lg:block'
                   />
-                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                  <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[14px] font-medium'>
                       Make
                     </p>
@@ -324,7 +321,7 @@ const ListingItem = ({ itemData }) => {
                     alt=''
                     className='w-[20px] h-[20px] hidden lg:block'
                   />
-                  <div className='flex flex-col justify-start items-start ml-2 mt-5 w-full overflow-hidden'>
+                  <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5 w-full overflow-hidden'>
                     <p className='text-[#11133D] text-[14px] font-medium'>
                       Model
                     </p>
@@ -341,7 +338,7 @@ const ListingItem = ({ itemData }) => {
                     alt=''
                     className='w-[20px] h-[20px] hidden lg:block'
                   />
-                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                  <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[14px] font-medium'>
                       Condition
                     </p>
@@ -356,7 +353,7 @@ const ListingItem = ({ itemData }) => {
                     alt=''
                     className='w-[20px] h-[20px] hidden lg:block'
                   />
-                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                  <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[14px] font-medium'>
                       Year
                     </p>
@@ -371,7 +368,7 @@ const ListingItem = ({ itemData }) => {
                     alt=''
                     className='w-[20px] h-[20px] hidden lg:block'
                   />
-                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                  <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[14px] font-medium'>
                       Hours
                     </p>
@@ -386,7 +383,7 @@ const ListingItem = ({ itemData }) => {
                     alt=''
                     className='w-[20px] h-[20px] hidden lg:block'
                   />
-                  <div className='flex flex-col justify-start items-start ml-2 mt-5'>
+                  <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[14px] font-medium'>
                       Colour
                     </p>
