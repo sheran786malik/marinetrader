@@ -152,12 +152,12 @@ const ListingItem = ({ itemData }) => {
         } rounded-lg block mt-5 md:mt-10`}
       >
         <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>
-          <div className='bg-center bg-no-repeat rounded-lg h-[324px] md:w-[711px] lg:w-[437px] p-0 lg:p-2  overflow-hidden'>
+          <div className='bg-center bg-no-repeat rounded-lg h-[324px] md:w-full lg:w-[437px] p-0 lg:p-2  overflow-hidden'>
             <Slider {...sliderSettings} className='list-slider'>
               {images?.map(({ image, id }) => {
                 return (
                   <div className='relative' key={id}>
-                    <div className='h-[310px] md:w-[715px] lg:w-[437px] overflow-hidden rounded-lg'>
+                    <div className='h-[310px] md:w-full lg:w-[437px] overflow-hidden rounded-lg'>
                       <img
                         className='w-full h-full max-w-full max-h-full object-cover  lg:p-0 lg:rounded-none p-2 rounded-2xl'
                         src={image}
@@ -315,7 +315,7 @@ const ListingItem = ({ itemData }) => {
                     </p>
                   </div>
                 </div>
-                <div className='flex justify-start mx-auto md:mx-0 items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
+                <div className='flex justify-start mx-auto sm:mx-0 items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
                     src='/ListingCard/shoppingmode.svg'
                     alt=''
@@ -362,7 +362,7 @@ const ListingItem = ({ itemData }) => {
                     </p>
                   </div>
                 </div>
-                <div className='flex justify-start mx-auto md:mx-0 items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
+                <div className='flex justify-start mx-auto sm:mx-0 items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
                     src='/ListingCard/speed.svg'
                     alt=''

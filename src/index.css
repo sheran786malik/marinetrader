@@ -210,10 +210,9 @@ code {
   }
 }
 
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1099px) {
   .flex-wrap>div {
     width: calc(25% - 10px);
-    /* Four items per row */
   }
 
   .-ml {
