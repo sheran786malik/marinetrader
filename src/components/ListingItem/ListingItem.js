@@ -152,19 +152,19 @@ const ListingItem = ({ itemData }) => {
         } rounded-lg block mt-11`}
       >
         <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>
-          <div className='bg-center bg-no-repeat rounded-lg lg:h-[340px] lg:w-[437px] p-0 md:p-2'>
+          <div className='bg-center bg-no-repeat rounded-lg h-[324px] w-[350px] md:w-[715px] lg:w-[437px] p-0 md:p-2'>
             <Slider {...sliderSettings} className='list-slider'>
               {images?.map(({ image, id }) => {
                 return (
-                  <div className='w-[437px] md:[700px] lg:w-[437px]  relative h-[324px] overflow-hidden rounded-lg'>
-                    <img
-                      className='w-full  h-[324px] object-cover'
-                      key={id}
-                      src={image}
-                      alt=''
-                    />
-
-                    <div className='absolute top-0 left-0 '>
+                  <div className='relative' key={id}>
+                    <div className='w-[350px] h-[310px] md:w-[715px] lg:w-[437px] overflow-hidden rounded-lg'>
+                      <img
+                        className='w-full h-full max-w-full max-h-full object-cover'
+                        src={image}
+                        alt=''
+                      />
+                    </div>
+                    <div className='absolute top-0 left-0'>
                       <div
                         className={`w-[138px] h-[24px] text-nowrap py-1 px-1 ms-1 ${
                           subscription_plan_name === 'Broker plus' ||
@@ -188,47 +188,39 @@ const ListingItem = ({ itemData }) => {
                       </div>
                     </div>
 
-                    <div className='absolute bottom-0 right-10 md:right-5'>
+                    <div className='absolute bottom-0 right-13 md:right-0 mb-2 mr-2'>
                       <div className='flex sm:flex-row flex-col md:gap-1 sm:gap-0 w-full'>
                         <div className='items-center flex justify-between'>
                           <div className='flex items-center justify-center sm:gap-5 gap-4'>
-                            {/* finance_available */}
-                            {finance_available === 'yes' ? (
+                            
+                            {finance_available === 'yes' && (
                               <FaHandHoldingUsd
                                 data-tooltip-id={'my-tooltip-9'}
                                 size={24}
                                 fill='#FFFFFF'
                               />
-                            ) : (
-                              ''
                             )}
 
-                            {warranty === 'yes' ? (
+                            {warranty === 'yes' && (
                               <CiDeliveryTruck
                                 data-tooltip-id={'my-tooltip-10'}
                                 size={30}
                                 fill='#FFFFFF'
                               />
-                            ) : (
-                              ''
                             )}
-                            {water_test_facility === 'yes' ? (
+                            {water_test_facility === 'yes' && (
                               <BiDroplet
                                 data-tooltip-id={'my-tooltip-11'}
                                 size={20}
                                 fill='#FFFFFF'
                               />
-                            ) : (
-                              ''
                             )}
-                            {part_exchange_available === 'yes' ? (
+                            {part_exchange_available === 'yes' && (
                               <FaTools
                                 data-tooltip-id={'my-tooltip-12'}
                                 size={20}
                                 fill='#FFFFFF'
                               />
-                            ) : (
-                              ''
                             )}
                           </div>
                         </div>
@@ -238,16 +230,18 @@ const ListingItem = ({ itemData }) => {
                 );
               })}
             </Slider>
-            {advert_package?.name?.toLowerCase() == 'featured' ? (
+            {advert_package?.name?.toLowerCase() === 'featured' && (
               <img
                 src={featuredRevert}
                 className='w-[437px] h-[324px] object-cover rounded-lg absolute right-0 hidden'
                 alt='featured-image'
               />
-            ) : (
-              ''
             )}
           </div>
+
+
+
+
 
           <div className='flex flex-col justify-start items-center lg:items-start w-[100%] px-0  md:px-2 lg:ps-4 lg:p-0'>
             <div className='flex justify-between items-center w-full mt-0 md:mt-4 lg:mt-0'>
