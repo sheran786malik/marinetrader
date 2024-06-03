@@ -152,7 +152,7 @@ const ListingItem = ({ itemData }) => {
         } rounded-lg block mt-11`}
       >
         <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>
-          <div className='bg-center bg-no-repeat rounded-lg h-[324px] w-[350px] md:w-[715px] lg:w-[437px] p-0 md:p-2'>
+          <div className='bg-center bg-no-repeat rounded-lg h-[324px] w-[350px] md:w-[711px] lg:w-[437px] p-0 lg:p-2  overflow-hidden'>
             <Slider {...sliderSettings} className='list-slider'>
               {images?.map(({ image, id }) => {
                 return (
@@ -299,12 +299,12 @@ const ListingItem = ({ itemData }) => {
             </p>
 
             <div className='lg:w-[90%] ms-0 md:md-5 w-full'>
-              <div className='flex flex-wrap justify-start md:justify-between items-center w-full'>
+              <div className='flex flex-wrap justify-start lg:justify-between items-center w-full'>
                 <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
                     src='/ListingCard/manufacturer-svgrepo-com 1.svg'
                     alt=''
-                    className='w-[20px] h-[20px] hidden lg:block'
+                    className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[14px] font-medium'>
@@ -319,7 +319,7 @@ const ListingItem = ({ itemData }) => {
                   <img
                     src='/ListingCard/shoppingmode.svg'
                     alt=''
-                    className='w-[20px] h-[20px] hidden lg:block'
+                    className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5 w-full overflow-hidden'>
                     <p className='text-[#11133D] text-[14px] font-medium'>
@@ -336,7 +336,7 @@ const ListingItem = ({ itemData }) => {
                   <img
                     src='/ListingCard/Frame.svg'
                     alt=''
-                    className='w-[20px] h-[20px] hidden lg:block'
+                    className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[14px] font-medium'>
@@ -351,7 +351,7 @@ const ListingItem = ({ itemData }) => {
                   <img
                     src='/ListingCard/Frame (1).svg'
                     alt=''
-                    className='w-[20px] h-[20px] hidden lg:block'
+                    className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[14px] font-medium'>
@@ -366,7 +366,7 @@ const ListingItem = ({ itemData }) => {
                   <img
                     src='/ListingCard/speed.svg'
                     alt=''
-                    className='w-[20px] h-[20px] hidden lg:block'
+                    className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[14px] font-medium'>
@@ -381,7 +381,7 @@ const ListingItem = ({ itemData }) => {
                   <img
                     src='/ListingCard/palette.svg'
                     alt=''
-                    className='w-[20px] h-[20px] hidden lg:block'
+                    className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[14px] font-medium'>
