@@ -152,7 +152,7 @@ const ItemDetailPage = () => {
                 {advert.sub_title}
               </p>
             </div>
-            <div className='flex gap-1 xl:hidden'>
+            <div className='flex gap-1 xl:hidden items-center'>
               <p className='text-[#11133D] font-semibold sm:text-4xl text-2xl'>
                 {advert?.currency?.symbol}
                 {advert?.price}
