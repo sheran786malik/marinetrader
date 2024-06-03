@@ -187,7 +187,6 @@ code {
 }
 
 
-
 @media (min-width: 1250px) {
   .dashboard-page {
     transform: translateX(0) !important;
@@ -215,5 +214,16 @@ code {
   .flex-wrap>div {
     width: calc(25% - 10px);
     /* Four items per row */
+  }
+
+  .-ml {
+    margin-left: -40px;
+  }
+
+}
+
+@media (min-width: 390px) and (max-width: 768px) {
+  .ml {
+    margin-left: -5% !important;
   }
 }

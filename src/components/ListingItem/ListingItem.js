@@ -149,22 +149,22 @@ const ListingItem = ({ itemData }) => {
             : advert_package?.name?.toLowerCase() === 'premium'
             ? 'bg-[#f1fbfb] border-4 border-[#008080]'
             : 'bg-[#F9FBFE] border-4 border-[#F9FBFE]'
-        } rounded-lg block mt-11`}
+        } rounded-lg block mt-5 md:mt-10`}
       >
         <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>
-          <div className='bg-center bg-no-repeat rounded-lg h-[324px] w-[350px] md:w-[711px] lg:w-[437px] p-0 lg:p-2  overflow-hidden'>
+          <div className='bg-center bg-no-repeat rounded-lg h-[324px] md:w-[711px] lg:w-[437px] p-0 lg:p-2  overflow-hidden'>
             <Slider {...sliderSettings} className='list-slider'>
               {images?.map(({ image, id }) => {
                 return (
                   <div className='relative' key={id}>
-                    <div className='w-[350px] h-[310px] md:w-[715px] lg:w-[437px] overflow-hidden rounded-lg'>
+                    <div className='h-[310px] md:w-[715px] lg:w-[437px] overflow-hidden rounded-lg'>
                       <img
-                        className='w-full h-full max-w-full max-h-full object-cover'
+                        className='w-full h-full max-w-full max-h-full object-cover  lg:p-0 lg:rounded-none p-2 rounded-2xl'
                         src={image}
                         alt=''
                       />
                     </div>
-                    <div className='absolute top-0 left-0'>
+                    <div className='absolute top-3 left-2 lg:left-0 lg:top-1'>
                       <div
                         className={`w-[138px] h-[24px] text-nowrap py-1 px-1 ms-1 ${
                           subscription_plan_name === 'Broker plus' ||
@@ -188,7 +188,7 @@ const ListingItem = ({ itemData }) => {
                       </div>
                     </div>
 
-                    <div className='absolute bottom-0 right-13 md:right-0 mb-2 mr-2'>
+                    <div className='absolute bottom-2 right-2 lg:right-0 lg:bottom-0 mb-2 mr-2'>
                       <div className='flex sm:flex-row flex-col md:gap-1 sm:gap-0 w-full'>
                         <div className='items-center flex justify-between'>
                           <div className='flex items-center justify-center sm:gap-5 gap-4'>
@@ -239,9 +239,9 @@ const ListingItem = ({ itemData }) => {
           </div>
 
           <div className='flex flex-col  justify-start items-center lg:items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0'>
-            <div className='flex justify-between items-center w-full mt-0 md:mt-4 lg:mt-0'>
+            <div className='flex justify-between lg:items-center w-full mt-0 md:mt-4 lg:mt-0'>
               <div className=''>
-                <p className='text-[#11133D] lg:ms-5 ps:2 md:ps-0 text-[20px]'>
+                <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[20px]'>
                   {title}
                 </p>
               </div>
@@ -292,13 +292,13 @@ const ListingItem = ({ itemData }) => {
               </div>
             </div>
 
-            <p className='text-[#696E9D] ms:0 md:ms-2 lg:ms-5 text-[14px] my-0 lg:w-10/12 lg:mt-0 m-0 w-full overflow-hidden'>
+            <p className='text-[#696E9D] ms:0 md:ms-0 lg:ms-0 text-[14px] my-0 lg:w-10/12 lg:mt-0 m-0 w-full overflow-hidden'>
               {description && description.length > 100
                 ? `${description.slice(0, 100)}...`
                 : description}
             </p>
 
-            <div className='lg:w-[90%] ms-0 md:md-5 w-full'>
+            <div className='lg:w-[90%] ms-0 md:ms-0 w-full'>
               <div className='flex flex-wrap justify-start lg:justify-between items-center w-full'>
                 <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
@@ -315,7 +315,7 @@ const ListingItem = ({ itemData }) => {
                     </p>
                   </div>
                 </div>
-                <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
+                <div className='flex justify-start mx-auto md:mx-0 items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
                     src='/ListingCard/shoppingmode.svg'
                     alt=''
@@ -362,7 +362,7 @@ const ListingItem = ({ itemData }) => {
                     </p>
                   </div>
                 </div>
-                <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
+                <div className='flex justify-start mx-auto md:mx-0 items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
                     src='/ListingCard/speed.svg'
                     alt=''
@@ -395,7 +395,7 @@ const ListingItem = ({ itemData }) => {
               </div>
 
               {/* Tags */}
-              <div className='flex flex-wrap mt-3 gap-4'>
+              <div className='flex flex-wrap mt-3 gap-4 mb-2'>
                 {tags?.map(({ id, name }) => (
                   <span
                     key={id}
@@ -407,74 +407,72 @@ const ListingItem = ({ itemData }) => {
               </div>
             </div>
 
-            <hr className='bg-[#F1E5CA] border-[1px] w-[95%] mt-auto mx-auto' />
-            <div className='flex-col md:flex-row py-3 md:px-5 flex justify-between items-start w-full'>
-              <div>
-                <>
-                  {advert_package?.name?.toLowerCase() != 'featured' ? (
-                    ''
-                  ) : (
-                    <>
-                      <div
-                        className={`flex flex-col md:flex-row lg:flex-row justify-between items-center w-full  ${
-                          advert_package?.name?.toLowerCase() == 'featured'
-                            ? 'justify-between'
-                            : 'justify-end'
-                        }`}
-                      >
-                        <div className='flex justify-start items-center w-full lg:mb-0'>
-                          {seller_type !== 'private seller' ? (
-                            <>
-                              <div className='w-[71px] h-[71px]'>
-                                <img
-                                  src={
-                                    listItemUser.image_field ||
-                                    listItemUser.main_picture ||
-                                    listItemUser.userProfile
-                                  }
-                                  className='w-[71px] h-[71px] rounded-lg'
-                                  // className='w-full h-full object-cover rounded-lg'
-                                  // className=' lg:w-[38px] lg:h-[38px] w-[38px] h-[38px] object-cover rounded-lg'
-                                  alt='company logo'
-                                />
-                              </div>
-                            </>
-                          ) : (
-                            <FontAwesomeIcon
-                              icon={faUser}
-                              size='lg'
-                              color='lightblue'
-                              className='w-[71px] h-[71px]'
-                            />
-                          )}
-
-                          <div className='ml-4 mt-2'>
-                            <p className='font-medium text-nowrap'>
-                              {user_name}
-                              {/* <span></span> */}
-                            </p>
-                            <p className='text-sm text-gray-500 text-nowrap'>
-                              {seller_type}
-                            </p>
-                            <div className='flex items-center mt-1'>
+            <hr className='bg-[#F1E5CA] border-[1px] w-[100%] mt-auto mx-auto lg:pe-4' />
+            <div className='flex-col md:flex-row py-2 md:px-0 flex justify-between items-start md:w-full ml'>
+              <>
+                {advert_package?.name?.toLowerCase() != 'featured' ? (
+                  ''
+                ) : (
+                  <>
+                    <div
+                      className={`flex flex-col md:flex-row lg:flex-row justify-between items-center w-full  ${
+                        advert_package?.name?.toLowerCase() == 'featured'
+                          ? 'justify-between'
+                          : 'justify-end'
+                      }`}
+                    >
+                      <div className='flex justify-start items-center w-full lg:mb-0'>
+                        {seller_type !== 'private seller' ? (
+                          <>
+                            <div className='w-[71px] h-[71px]'>
                               <img
-                                src='/location_on.svg'
-                                alt='flag'
-                                className='w-5 h-5 mr-2'
+                                src={
+                                  listItemUser.image_field ||
+                                  listItemUser.main_picture ||
+                                  listItemUser.userProfile
+                                }
+                                className='w-[71px] h-[71px] rounded-lg'
+                                // className='w-full h-full object-cover rounded-lg'
+                                // className=' lg:w-[38px] lg:h-[38px] w-[38px] h-[38px] object-cover rounded-lg'
+                                alt='company logo'
                               />
-                              <p className='text-sm'>{city}</p>
                             </div>
+                          </>
+                        ) : (
+                          <FontAwesomeIcon
+                            icon={faUser}
+                            size='lg'
+                            color='lightblue'
+                            className='w-[71px] h-[71px]'
+                          />
+                        )}
+
+                        <div className='ml-4 mt-2'>
+                          <p className='font-medium text-nowrap'>
+                            {user_name}
+                            {/* <span></span> */}
+                          </p>
+                          <p className='text-sm text-gray-500 text-nowrap'>
+                            {seller_type}
+                          </p>
+                          <div className='flex items-center mt-1'>
+                            <img
+                              src='/location_on.svg'
+                              alt='flag'
+                              className='w-5 h-5 mr-2'
+                            />
+                            <p className='text-sm'>{city}</p>
                           </div>
                         </div>
                       </div>
-                    </>
-                  )}
-                </>
-              </div>
+                    </div>
+                  </>
+                )}
+              </>
 
-              <div className='flex flex-row mt-4 lg:mt-3 md:justify-between justify-center md:ms-0 items-center'>
+              <div className='flex flex-row mt-4 lg:mt-3 md:justify-between sm:-left-[1.5rem] md:lg: justify-center md:ms-0 items-center'>
                 <div
-                  className='bg-[#0D1A8B] py-2 md:py-3 px-3 lg:px-5 rounded-lg flex justify-center items-center mb-2 lg:mb-0 sm:w-[36%] md:w-[100%]'
+                  className='bg-[#0D1A8B] py-2 md:py-3 px-5 md:px-7 lg:px-6 rounded-lg flex justify-center items-center mb-2 lg:mb-0 sm:w-[36%] md:w-[100%]'
                   onClick={e => {
                     e.preventDefault();
                     window.location.href = `mailto:${email}`;
@@ -490,7 +488,7 @@ const ListingItem = ({ itemData }) => {
                   </p>
                 </div>
                 <div
-                  className='bg-[#0D1A8B] mx-4 lg:mx-5 sm:w-[36%] md:w-[100%] py-2 md:py-3 justify-center px-3 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0'
+                  className='bg-[#0D1A8B] mx-4 lg:mx-5 sm:w-[36%] md:px-7 md:w-[100%] py-2 md:py-3 justify-center px-5 lg:px-6 rounded-lg flex items-center mb-2 lg:mb-0'
                   onClick={e => {
                     e.preventDefault();
                     openModal(setIsOfferModalOpen);
@@ -506,7 +504,7 @@ const ListingItem = ({ itemData }) => {
                   </p>
                 </div>
                 <div
-                  className='bg-[#0D1A8B] py-2 md:py-3 px-3 me-5 sm:w-[36%] md:w-[100%] lg:px-5 justify-center rounded-lg flex mb-2 lg:mb-0 items-center'
+                  className='bg-[#0D1A8B] py-2 md:py-3 px-5 lg:me-5 md:px-7 sm:w-[36%] md:w-[100%] lg:px-6 justify-center rounded-lg flex mb-2 lg:mb-0 items-center'
                   onClick={e => {
                     e.preventDefault();
                     window.location.href = `tel:${calling_code + phone_no}`;
@@ -522,66 +520,6 @@ const ListingItem = ({ itemData }) => {
                   </p>
                 </div>
               </div>
-
-              {/* <div className='flex flex-wrap mt-4 lg:mt-3 md:justify-between justify-center items-center'>
-                <div
-                  className='bg-[#0D1A8B] py-2 px-2 sm:py-3 sm:px-4 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0 w-[30%] sm:w-[30%] md:w-auto m-1'
-                  onClick={e => {
-                    e.preventDefault();
-                    window.location.href = `mailto:${email}`;
-                  }}
-                >
-                  <img
-                    src='/Email.svg'
-                    alt='email icon'
-                    className='w-5 h-5 mr-2'
-                  />
-                  <p
-                    className='text-white text-xs sm:text-sm md:text-base me-2'
-                    id={`email_${id}`}
-                  >
-                    Email
-                  </p>
-                </div>
-                <div
-                  className='bg-[#0D1A8B] py-2 px-2 sm:py-3 sm:px-4 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0 w-[30%] sm:w-[30%] md:w-auto m-1'
-                  onClick={e => {
-                    e.preventDefault();
-                    openModal(setIsOfferModalOpen);
-                  }}
-                >
-                  <img
-                    src='/Offer.svg'
-                    alt='Offer icon'
-                    className='w-5 h-5 mr-2'
-                  />
-                  <p
-                    className='text-white text-xs sm:text-sm md:text-base me-2'
-                    id='my-tooltip-23'
-                  >
-                    Offer
-                  </p>
-                </div>
-                <div
-                  className='bg-[#0D1A8B] py-2 px-2 sm:py-3 sm:px-4 lg:px-5 rounded-lg flex items-center mb-2 lg:mb-0 w-[30%] sm:w-[30%] md:w-auto m-1'
-                  onClick={e => {
-                    e.preventDefault();
-                    window.location.href = `tel:${calling_code + phone_no}`;
-                  }}
-                >
-                  <img
-                    src='/Call.svg'
-                    alt='call icon'
-                    className='w-5 h-5 mr-2'
-                  />
-                  <p
-                    className='text-white text-xs sm:text-sm md:text-base me-2'
-                    id={`phone_no${id}`}
-                  >
-                    Call
-                  </p>
-                </div>
-              </div> */}
             </div>
           </div>
         </div>
