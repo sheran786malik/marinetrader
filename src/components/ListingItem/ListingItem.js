@@ -152,14 +152,14 @@ const ListingItem = ({ itemData }) => {
         } rounded-lg block mt-5 md:mt-10`}
       >
         <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>
-          <div className='bg-center bg-no-repeat rounded-lg h-[324px] md:w-full lg:w-[437px] p-0 lg:p-2  overflow-hidden'>
+          <div className='bg-center bg-no-repeat rounded-lg md:w-full lg:w-[437px] p-0 lg:p-2  overflow-hidden'>
             <Slider {...sliderSettings} className='list-slider'>
               {images?.map(({ image, id }) => {
                 return (
-                  <div className='relative' key={id}>
-                    <div className='h-[310px] md:w-full lg:w-[437px] overflow-hidden rounded-lg'>
+                  <div className='' key={id}>
+                    <div className='h-[220px] md:w-full lg:w-[437px] overflow-hidden rounded-lg'>
                       <img
-                        className='w-full h-full max-w-full max-h-full object-cover  lg:p-0 lg:rounded-none p-2 rounded-2xl'
+                        className='w-full h-full max-w-full max-h-full object-cover lg:p-0 lg:rounded-none p-2 rounded-2xl'
                         src={image}
                         alt=''
                       />
@@ -173,7 +173,7 @@ const ListingItem = ({ itemData }) => {
                             : 'hidden'
                         }`}
                       >
-                        <p className='bg-[#FFFFFF] flex text-[12px] rounded-[4px] py-1 font-medium'>
+                        <p className='bg-[#FFFFFF] flex text-[12px] rounded-[4px] py-1 font-small'>
                           <img
                             src='/verified.svg'
                             alt='verified'
@@ -241,7 +241,7 @@ const ListingItem = ({ itemData }) => {
           <div className='flex flex-col  justify-start items-center lg:items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0'>
             <div className='flex justify-between lg:items-center w-full mt-0 md:mt-4 lg:mt-0'>
               <div className=''>
-                <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[20px]'>
+                <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px]'>
                   {title}
                 </p>
               </div>
@@ -277,12 +277,12 @@ const ListingItem = ({ itemData }) => {
                       ).toFixed(2)}`}
                     </p>
                     <p
-                      className={`text-[15px] font-normal ${
+                      className={`text-[10px] font-normal ${
                         advert_package?.name?.toLowerCase() === 'featured'
-                          ? 'text-[#000] lg:text-[#FFFFFF]'
+                          ? 'text-[#696E9D] lg:text-[#FFFFFF]'
                           : advert_package?.name?.toLowerCase() === 'premium'
-                          ? 'text-[#000] lg:text-[#FFFFFF]'
-                          : 'text-[#000] lg:text-[#0D1A8B]'
+                          ? 'text-[#696E9D] lg:text-[#FFFFFF] '
+                          : 'text-[#696E9D] lg:text-[#0D1A8B]'
                       }`}
                     >
                       {tax?.value ? `Tax: ${tax.value}%` : 'Non Taxable'}
@@ -292,7 +292,7 @@ const ListingItem = ({ itemData }) => {
               </div>
             </div>
 
-            <p className='text-[#696E9D] ms:0 md:ms-0 lg:ms-0 text-[14px] my-0 lg:w-10/12 lg:mt-0 m-0 w-full overflow-hidden'>
+            <p className='text-[#696E9D] ms:0 md:ms-0 lg:ms-0 text-[10px] my-0 lg:w-10/12 lg:mt-0 m-0 w-full overflow-hidden'>
               {description && description.length > 100
                 ? `${description.slice(0, 100)}...`
                 : description}
@@ -307,10 +307,10 @@ const ListingItem = ({ itemData }) => {
                     className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
-                    <p className='text-[#11133D] text-[14px] font-medium'>
+                    <p className='text-[#11133D] text-[10px] font-medium'>
                       Make
                     </p>
-                    <p className='text-[#696E9D] text-[14px] font-normal '>
+                    <p className='text-[#696E9D] text-[10px] font-normal '>
                       {make?.name}
                     </p>
                   </div>
@@ -322,12 +322,12 @@ const ListingItem = ({ itemData }) => {
                     className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5 w-full overflow-hidden'>
-                    <p className='text-[#11133D] text-[14px] font-medium'>
+                    <p className='text-[#11133D] text-[10px] font-medium'>
                       Model
                     </p>
-                    <p className='text-[#696E9D] text-[14px] font-normal overflow-hidden overflow-ellipsis'>
+                    <p className='text-[#696E9D] text-[10px] font-normal overflow-hidden overflow-ellipsis'>
                       {model?.name && model.name.length > 7
-                        ? `${model.name.slice(0, 7)}...`
+                        ? `${model.name.slice(0, 5)}...`
                         : model?.name}
                     </p>
                   </div>
@@ -339,10 +339,10 @@ const ListingItem = ({ itemData }) => {
                     className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
-                    <p className='text-[#11133D] text-[14px] font-medium'>
+                    <p className='text-[#11133D] text-[10px] font-medium'>
                       Condition
                     </p>
-                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                    <p className='text-[#696E9D] text-[10px] font-normal'>
                       {condition?.name}
                     </p>
                   </div>
@@ -354,10 +354,10 @@ const ListingItem = ({ itemData }) => {
                     className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
-                    <p className='text-[#11133D] text-[14px] font-medium'>
+                    <p className='text-[#11133D] text-[10px] font-medium'>
                       Year
                     </p>
-                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                    <p className='text-[#696E9D] text-[10px] font-normal'>
                       {year}
                     </p>
                   </div>
@@ -369,10 +369,10 @@ const ListingItem = ({ itemData }) => {
                     className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
-                    <p className='text-[#11133D] text-[14px] font-medium'>
+                    <p className='text-[#11133D] text-[10px] font-medium'>
                       Hours
                     </p>
-                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                    <p className='text-[#696E9D] text-[10px] font-normal'>
                       {hours}
                     </p>
                   </div>
@@ -384,10 +384,10 @@ const ListingItem = ({ itemData }) => {
                     className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
-                    <p className='text-[#11133D] text-[14px] font-medium'>
+                    <p className='text-[#11133D] text-[10px] font-medium'>
                       Colour
                     </p>
-                    <p className='text-[#696E9D] text-[14px] font-normal'>
+                    <p className='text-[#696E9D] text-[10px] font-normal'>
                       {color}
                     </p>
                   </div>
@@ -448,20 +448,20 @@ const ListingItem = ({ itemData }) => {
                         )}
 
                         <div className='ml-4 mt-2'>
-                          <p className='font-medium text-nowrap'>
+                          <p className='text-[12px] text-nowrap'>
                             {user_name}
                             {/* <span></span> */}
                           </p>
-                          <p className='text-sm text-gray-500 text-nowrap'>
+                          <p className='text-[12px] text-gray-500 text-nowrap'>
                             {seller_type}
                           </p>
                           <div className='flex items-center mt-1'>
                             <img
                               src='/location_on.svg'
                               alt='flag'
-                              className='w-5 h-5 mr-2'
+                              className='w-5 h-5 '
                             />
-                            <p className='text-sm'>{city}</p>
+                            <p className=' text-[10px]'>{city}</p>
                           </div>
                         </div>
                       </div>
