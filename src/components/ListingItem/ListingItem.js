@@ -241,7 +241,7 @@ const ListingItem = ({ itemData }) => {
           <div className='flex flex-col  justify-start items-center lg:items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0'>
             <div className='flex justify-between lg:items-center w-full mt-0 md:mt-4 lg:mt-0'>
               <div className=''>
-                <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px]'>
+                <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]'>
                   {title}
                 </p>
               </div>
@@ -307,10 +307,10 @@ const ListingItem = ({ itemData }) => {
                     className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
-                    <p className='text-[#11133D] text-[10px] font-medium'>
+                    <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                       Make
                     </p>
-                    <p className='text-[#696E9D] text-[10px] font-normal '>
+                    <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal '>
                       {make?.name}
                     </p>
                   </div>
@@ -322,10 +322,10 @@ const ListingItem = ({ itemData }) => {
                     className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5 w-full overflow-hidden'>
-                    <p className='text-[#11133D] text-[10px] font-medium'>
+                    <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                       Model
                     </p>
-                    <p className='text-[#696E9D] text-[10px] font-normal overflow-hidden overflow-ellipsis'>
+                    <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal overflow-hidden overflow-ellipsis'>
                       {model?.name && model.name.length > 7
                         ? `${model.name.slice(0, 5)}...`
                         : model?.name}
@@ -339,10 +339,10 @@ const ListingItem = ({ itemData }) => {
                     className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
-                    <p className='text-[#11133D] text-[10px] font-medium'>
+                    <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                       Condition
                     </p>
-                    <p className='text-[#696E9D] text-[10px] font-normal'>
+                    <p className='text-[#696E9D] text-[10px]  lg:text-[15px] font-normal'>
                       {condition?.name}
                     </p>
                   </div>
@@ -354,10 +354,10 @@ const ListingItem = ({ itemData }) => {
                     className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
-                    <p className='text-[#11133D] text-[10px] font-medium'>
+                    <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                       Year
                     </p>
-                    <p className='text-[#696E9D] text-[10px] font-normal'>
+                    <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal'>
                       {year}
                     </p>
                   </div>
@@ -369,10 +369,10 @@ const ListingItem = ({ itemData }) => {
                     className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
-                    <p className='text-[#11133D] text-[10px] font-medium'>
+                    <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                       Hours
                     </p>
-                    <p className='text-[#696E9D] text-[10px] font-normal'>
+                    <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal'>
                       {hours}
                     </p>
                   </div>
@@ -384,10 +384,10 @@ const ListingItem = ({ itemData }) => {
                     className='w-[20px] h-[20px] hidden md:block'
                   />
                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
-                    <p className='text-[#11133D] text-[10px] font-medium'>
+                    <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                       Colour
                     </p>
-                    <p className='text-[#696E9D] text-[10px] font-normal'>
+                    <p className='text-[#696E9D]  text-[10px]lg:text-[15px] font-normal'>
                       {color}
                     </p>
                   </div>

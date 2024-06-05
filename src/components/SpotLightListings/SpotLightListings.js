@@ -36,6 +36,7 @@ const SpotLightListings = ({
   const [countries, setCountries] = useState([]);
   // const { user } = Object(advert);
   const { city, country } = Object(user);
+  console.log(city,country, user)
   const initialValues = {
     advert: id,
   };
