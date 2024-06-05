@@ -387,7 +387,7 @@ const ListingItem = ({ itemData }) => {
                     <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                       Colour
                     </p>
-                    <p className='text-[#696E9D]  text-[10px]lg:text-[15px] font-normal'>
+                    <p className='text-[#696E9D]  text-[10px] lg:text-[15px] font-normal'>
                       {color}
                     </p>
                   </div>
