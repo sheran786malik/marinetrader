@@ -62,6 +62,7 @@ const ListPage = () => {
 
   return (
     <BuyerLayout showCategoryList={true}>
+    {/* // <BuyerLayout> */}
       <div className='2xl:px-24 sm:px-10 px-4'>
         <SearchFilter
           setCategoryName={setCategoryName}
@@ -76,10 +77,10 @@ const ListPage = () => {
         <div className='flex items-center justify-between mb-8'>
           <p className='md:text-2xl text-xl text-[#11133D] font-semibold capitalize'>
             {/* {selectedCategory?.name || "All"} For Sale */}
-            {`${categoryName || 'All'} For Sale`}
+            {/* {`${categoryName || 'All'} For Sale`} */}
           </p>
 
-          <div className='relative inline-block mr-7'>
+          <div className='relative inline-block mr-1'>
             <CustomDropdownMenu
               buttonToOpenMenu={
                 <>

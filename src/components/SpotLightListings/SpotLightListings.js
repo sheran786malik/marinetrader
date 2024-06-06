@@ -34,9 +34,12 @@ const SpotLightListings = ({
   console.log('advert', subscription_plan_name);
   const { selectedCategory } = useContext(AuthContext);
   const [countries, setCountries] = useState([]);
+
   const { city, country, user_name, image_field, main_picture } = Object(user);
   console.log('Log USer', user, title);
   console.log('main_picture:', main_picture);
+  // const { user } = Object(advert);
+  console.log(city,country, user)
   const initialValues = {
     advert: id,
   };
@@ -108,11 +111,11 @@ const SpotLightListings = ({
           </div>
 
           <div
-            className='bg-[#FFFFFF] rounded-lg h-[83px] w-[90%] mx-auto -mt-8 lg:-mt-12 px-3 shadow-md'
+            className='bg-[#FFFFFF] rounded-lg h-[80px] w-[90%] mx-auto -mt-8 lg:-mt-12 px-3 shadow-md'
             style={{ border: '1px solid #E0DEEE' }}
           >
             <div className='text-center'>
-              <p className='font-semibold text-lg text-[#11133D]'>
+              <p className='font-semibold text[-10px]  text-[#11133D]'>
                 {title && title.length > 15
                   ? `${title.slice(0, 15)}
                 ...`
@@ -120,7 +123,7 @@ const SpotLightListings = ({
               </p>
             </div>
             <div className='flex justify-between items-center mt-2'>
-              <div className='w-[36px] h-[36px]'>
+              <div className='w-[35px] h-[35px]'>
                 {user.seller_type !== 'private seller' ? (
                   <img
                     src={image_field || main_picture || userProfile}
@@ -137,7 +140,11 @@ const SpotLightListings = ({
               </div>
               <div className='flex items-center'>
                 <img src='/location_on.svg' alt='location' className='mr-1' />
-                {city}
+                <p className="text-ellipsis overflow-hidden whitespace-nowrap">
+                {city.length > 10
+                      ? `${city.split(' ')[0]} ${city.split(' ').pop()}`
+                      : city}
+                </p>
               </div>
             </div>
           </div>

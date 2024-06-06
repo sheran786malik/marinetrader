@@ -245,7 +245,7 @@ const Header = ({ menuState, setMenuState }) => {
                 to='/register'
                 className='bg-[#0D1A8B] text-white text-sm sm:text-base  rounded-md py-2 px-5'
               >
-                Sign Up
+                Sell A Boat +
               </Link>
             </div>
           )}
