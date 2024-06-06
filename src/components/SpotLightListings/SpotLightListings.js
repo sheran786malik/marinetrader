@@ -39,7 +39,7 @@ const SpotLightListings = ({
   console.log('Log USer', user, title);
   console.log('main_picture:', main_picture);
   // const { user } = Object(advert);
-  console.log(city,country, user)
+  console.log(city, country, user);
   const initialValues = {
     advert: id,
   };
@@ -140,10 +140,10 @@ const SpotLightListings = ({
               </div>
               <div className='flex items-center'>
                 <img src='/location_on.svg' alt='location' className='mr-1' />
-                <p className="text-ellipsis overflow-hidden whitespace-nowrap">
-                {city.length > 10
-                      ? `${city.split(' ')[0]} ${city.split(' ').pop()}`
-                      : city}
+                <p className='text-ellipsis overflow-hidden whitespace-nowrap'>
+                  {city.length > 10
+                    ? `${city.split(' ')[0]} ${city.split(' ').pop()}`
+                    : city}
                 </p>
               </div>
             </div>

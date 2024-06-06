@@ -408,7 +408,7 @@ const ListingItem = ({ itemData }) => {
             </div>
 
             <hr className='bg-[#F1E5CA] border-[1px] w-[100%] mt-auto mx-auto lg:pe-4' />
-            <div className='flex-col md:flex-row py-2 md:px-0 flex justify-between items-start md:w-full ml'>
+            <div className='flex-col md:flex-row py-2 md:px-0 flex justify-between items-start md:w-full'>
               <>
                 {advert_package?.name?.toLowerCase() != 'featured' ? (
                   ''
