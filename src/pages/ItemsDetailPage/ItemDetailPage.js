@@ -47,7 +47,7 @@ const ItemDetailPage = () => {
   }, [refresh]);
 
   const { category, condition, price_type, make, model, year } = Object(advert);
-
+  console.log('Advert', Object.advert);
   if (!advert) {
     navigate(`/${country?.toLowerCase()}/list`);
   }
@@ -63,6 +63,7 @@ const ItemDetailPage = () => {
         }
       );
       setSimilarListings(data.data);
+      console.log('Data', data);
     } catch (error) {
       console.log(error);
     }
@@ -73,6 +74,7 @@ const ItemDetailPage = () => {
   }, [category]);
 
   const sliceListings = similarListings?.slice(0, 4);
+  console.log('SimilarListings', similarListings);
 
   const tabs = [
     {
@@ -222,16 +224,17 @@ const ItemDetailPage = () => {
                     id,
                     title,
                     price,
+                    user,
                     category_id,
                     images,
                     advert_package_id,
+                    advert_package,
                     company_logo,
-                    // user,
                     country,
                   }) => (
                     <SpotLightListings
                       advert={advert}
-                      user={advert.user}
+                      user={user}
                       make={make}
                       model={model}
                       category={category}
@@ -249,6 +252,7 @@ const ItemDetailPage = () => {
                           ? +advert_package_id - 4
                           : +advert_package_id - 1
                       }
+                      advert_package={advert_package}
                       setRefresh={setRefresh}
                     />
                   )

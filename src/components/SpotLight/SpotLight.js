@@ -1,6 +1,6 @@
 import axios from 'axios';
 import React, { useContext, useEffect, useState } from 'react';
-import { SERVER_BASE_URL } from '../..';
+import { SERVER_BASE_URL, advertPackages } from '../..';
 import { AuthContext } from '../../Context/AuthContext';
 import LoadingWrapper from '../../utils/LoadingWrapper';
 import HomeHeading from '../HomeHeading';
@@ -13,7 +13,7 @@ const SpotLight = () => {
   const [categorySpotlights, setCategorySpotlights] = useState([]);
   const [refresh, setRefresh] = useState(false);
   const [spotlightType, setSpotlightType] = useState('home');
-
+  console.log('HomeSpotlight', homeSpotlights);
   const getSpotlight = async (country, setData, url) => {
     try {
       const { data } = await axios.get(
@@ -44,7 +44,7 @@ const SpotLight = () => {
   }, [selectedCategory]);
   const cities = homeSpotlights.map(({ user }) => user.city);
   console.log('cities:', cities);
-
+  console.log('Spotlight', advertPackages);
   return (
     <div className='mt-24 relative min-h-[40vh]'>
       {/* {spotlightType == "category" ? (

@@ -5,6 +5,7 @@ import { GetCountries } from 'react-country-state-city/dist/cjs';
 import { FaArrowRight } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { AuthContext } from '../../Context/AuthContext';
+import { userProfile } from '../../assets';
 
 const SpotLightListings = ({
   id,
@@ -18,7 +19,6 @@ const SpotLightListings = ({
   advert,
   thumbnail,
   category_id,
-  // country,
   company_logo,
   subscription_plan_name,
   image,
@@ -34,8 +34,9 @@ const SpotLightListings = ({
   console.log('advert', subscription_plan_name);
   const { selectedCategory } = useContext(AuthContext);
   const [countries, setCountries] = useState([]);
-  // const { user } = Object(advert);
-  const { city, country } = Object(user);
+  const { city, country, user_name, image_field, main_picture } = Object(user);
+  console.log('Log USer', user, title);
+  console.log('main_picture:', main_picture);
   const initialValues = {
     advert: id,
   };
@@ -50,10 +51,10 @@ const SpotLightListings = ({
     return country;
   }
 
-  console.log('user:', user);
-  console.log('City:', cities);
-  console.log('Country:', country);
-  console.log('Country Name:', getCountry(country)?.name);
+  // console.log('user:', user);
+  // console.log('City:', cities);
+  // console.log('Country:', country);
+  // console.log('Country Name:', getCountry(country)?.name);
 
   return (
     <Link
@@ -122,9 +123,7 @@ const SpotLightListings = ({
               <div className='w-[36px] h-[36px]'>
                 {user.seller_type !== 'private seller' ? (
                   <img
-                    src={
-                      user.image_field || user.main_picture || user.userProfile
-                    }
+                    src={image_field || main_picture || userProfile}
                     className='border-[1px] max-w-[100px] w-full h-full object-cover bg-white rounded-lg'
                   />
                 ) : (
