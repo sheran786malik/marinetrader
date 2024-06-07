@@ -299,7 +299,7 @@ const ListingItem = ({ itemData }) => {
             </p>
 
             <div className='lg:w-[90%] ms-0 md:ms-0 w-full'>
-              <div className='flex flex-wrap justify-start lg:justify-between items-center w-full'>
+              <div className='flex flex-wwrap justify-start lg:justify-between items-center w-full'>
                 <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
                     src='/ListingCard/manufacturer-svgrepo-com 1.svg'
