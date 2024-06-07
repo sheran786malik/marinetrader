@@ -330,7 +330,7 @@ const SearchFilter = ({
     let newString = queryString + '&category=' + (selectedCategory?.id || '');
     const searchUrl = `${SERVER_BASE_URL}?${queryString}${newString}`;
 
-    console.log(searchUrl);
+    console.log('Search Url', searchUrl);
 
     try {
       const { data } = await axios.get(searchUrl);
@@ -359,7 +359,7 @@ const SearchFilter = ({
           <div
             className={`flex justify-between items-center w-full  ${
               isBorderVisible ? 'mb-3 border-b-2 border-b-[#EBECEC]' : ''
-            } px-2 pt-5 pb-2`}
+            } px-2  pb-2`}
           >
             <p className='text-[#11133D] text-base'>Filter</p>
             <img

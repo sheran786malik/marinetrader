@@ -9,11 +9,11 @@ const OfferSectionHeader = ({ advert, phone_no, email, calling_code }) => {
   return (
     <div className='flex items-center justify-between sm:py-6 sm:px-7 py-4 px-3 border-b-2'>
       <div className='relative'>
-        <p className='text-[#11133D] font-semibold sm:text-4xl text-2xl'>
+        <p className='text-[#11133D] font-semibold text-2xl'>
           {advert?.currency?.symbol}
           {advert?.price}
         </p>
-        <p className='text-[#696E9D] text-sm mt-2'>
+        <p className='text-[#696E9D] text-sm '>
           {advert?.tax?.value ? `Tax: ${advert.tax.value}%` : 'Non Taxable'}
         </p>
         <p className='absolute top-3 md:top-0 -right-12'>
