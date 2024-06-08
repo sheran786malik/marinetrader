@@ -132,12 +132,14 @@ const Subscription = () => {
           <CategoryList
        className="flex flex-wrap justify-center md:justify-between md:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white sm:px-4 pl-1 mt-3 sm:mb-6 border-2 rounded-lg border-[#D9DFF5] items-center
        "
-            activeCategory={`${
-              showAllActiveSubscriptions
-                ? "py-3"
-                : "border-b-4 border-[#0D1A8B] py-3"
-            } `}
-            unActiveCategory="py-3"
+            // activeCategory={`${
+            //   showAllActiveSubscriptions
+            //     ? "py-3"
+            //     : "border-b-4 border-[#0D1A8B] py-3"
+            // } `}
+            // unActiveCategory="py-3"
+              activeCategory='w-[90px] h-[90px] mt-2 bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+          unActiveCategory='w-[90px] h-[90px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
             onCategoryChange={() => {
               setShowAllActiveSubscription(false);
             }}

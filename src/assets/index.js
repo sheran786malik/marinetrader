@@ -21,7 +21,7 @@ import diamondImage from './diamond.png';
 import error from './error.png';
 import featuredImage from './featured-image.png';
 import featuredRevert from './featured-revert.png';
-import fishingIcon from './fishing.svg';
+import fishingIcon from './smallcraft.svg';
 import flagUsa from './flag-usa.png';
 import blueBg from './get-pro.png';
 import greenNotification from './green-notification.png';

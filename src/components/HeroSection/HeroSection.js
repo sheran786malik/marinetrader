@@ -69,7 +69,8 @@ const HeroSection = () => {
           Find Your Perfect {selectedCategory?.name || 'Watercraft'} Today!
         </p>
       </div>
-      <div className='lg:absolute right-20 top-[17%] lg:w-5/12 w-full lg:px-0 sm:px-10 px-4 lg:py-0 sm:py-10 pb-10 pt-0'>
+      <div className='lg:absolute right-20 top-[17%] 
+      lg:w-5/12 w-full lg:px-0 sm:px-10 px-4 lg:py-0 sm:py-10 pb-10 pt-0'>
         <CategoryDropdown
           onSubmit={handleFormSubmit}
           category={selectedCategory?.name}
