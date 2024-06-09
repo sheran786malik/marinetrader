@@ -185,7 +185,7 @@ const CategoryList = ({
     let strokeColor =
       isSelected && selectedCategory != null ? '#FFFFFF' : '#0D1A8B';
 
-    if (isSelected && category === 'jetski') {
+    if (isSelected && category === '') {
       strokeColor = '#FFFFFF';
     }
 
