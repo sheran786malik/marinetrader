@@ -113,7 +113,7 @@ const ItemDetailPage = () => {
       className='xl:-translate-x-0 -translate-x-1/2'
     >
       <BuyerLayout showCategoryList={false}>
-        <div className='2xl:px-24 sm:px-10 px-4'>
+        <div className='2xl:px-24 sm:px-10 px-4 '>
           <Link
             to='/list'
             className='text-[#696E9D] text-sm flex gap-3 items-center mt-4'
@@ -215,7 +215,7 @@ const ItemDetailPage = () => {
           </div>
           <div className='mt-28'>
             <HomeHeading heading='More Like This' />
-            <div className=' mt-5 grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-10'>
+            <div className=' mt-5 grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-10 '>
               {sliceListings?.length == 0 ? (
                 <p>No Related Listings Found</p>
               ) : (

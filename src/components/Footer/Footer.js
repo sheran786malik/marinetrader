@@ -11,7 +11,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#11133D] text-white mt-28">
+    <footer className="bg-[#11133D] text-white">
       <div className="smallLg:px-24 px-5 mx-auto flex lg:flex-row flex-col smallLg:py-20 py-10 gap-4 justify-between">
         {/* Column 1 */}
         <div className="w-full lg:w-1/4 mb-4 sm:mb-0 text-left">

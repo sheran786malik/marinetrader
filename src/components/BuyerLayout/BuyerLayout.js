@@ -86,6 +86,7 @@ const BuyerLayout = ({ children }) => {
       />
       <LoadingWrapper loading={loading} className="top-0 -translate-x-1/2">
         {children}
+      
         <Footer />
       </LoadingWrapper>
     </>

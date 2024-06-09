@@ -39,6 +39,27 @@ const HomePage = () => {
         />
       </div>
       <SpotLight />
+
+      <div className='bg-[#F7FAFF] py-8 mt-20'>
+        <div className='container mx-auto'>
+          <div className='flex flex-col items-center text-center space-y-4'>
+            <p className='md:text-[46px] text-[25px] font-bold text-[#11133D]'>
+              Selling Your Boat is as Easy as
+            </p>
+            <p className='md:text-[15px] text-[10px]   text-center text[#696E9D]'>
+              Follow these simple steps to list your boat and connect with
+              potential buyers
+              <br /> quickly and efficiently.
+            </p>
+          </div>
+          <div className='flex justify-center items-center md:my-20 my-10'>
+            <img
+              src='/Group 1171275609.svg'
+              className='w-full md:w-md lg:w-full xl:w-full'
+            />
+          </div>
+        </div>
+      </div>
     </BuyerLayout>
   );
 };
