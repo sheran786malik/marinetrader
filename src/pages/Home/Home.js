@@ -52,20 +52,20 @@ const HomePage = () => {
           </div>
         </div>
 
-        <div className='flex justify-between items-center w-[50%] mt-10'>
-          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center'>
+        <div className='flex flex-wrap justify-start lg:justify-between items-center w-full lg:w-1/2 mt-10'>
+          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center m-2'>
             <img src='/Toyta.png' />
           </div>
-          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center'>
+          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center m-2'>
             <img src='/bmw.png' />
-          </div>{' '}
-          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center'>
+          </div>
+          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center m-2'>
             <img src='/honda.png' />
-          </div>{' '}
-          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center'>
+          </div>
+          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center m-2'>
             <img src='/xon.png' />
-          </div>{' '}
-          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center'>
+          </div>
+          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center m-2'>
             <img src='mercdies.png' />
           </div>
         </div>
