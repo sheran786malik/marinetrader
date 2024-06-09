@@ -3,7 +3,8 @@ import base1 from './Base-1.png';
 import base2 from './Base-2.png';
 import base from './Base.png';
 import featuredSearchResult from './Feature.png';
-import notificationIcon from './Notifications.png';
+import notificationIcon from './Notifications.svg';
+// import notificationIcon from './Notifications.png';
 import premiumSearchResult from './Premium.png';
 import standardSearchResult from './Standard.png';
 import adminAlertsIcon from './admin-alerts.png';
@@ -21,7 +22,6 @@ import diamondImage from './diamond.png';
 import error from './error.png';
 import featuredImage from './featured-image.png';
 import featuredRevert from './featured-revert.png';
-import fishingIcon from './smallcraft.svg';
 import flagUsa from './flag-usa.png';
 import blueBg from './get-pro.png';
 import greenNotification from './green-notification.png';
@@ -45,7 +45,10 @@ import ribbon from './ribbon.png';
 import sailboatIcon from './sailboat.svg';
 import selected from './selected.png';
 import sliderImage from './slider-image.png';
-import smallcraftIcon from './smallcraft.svg';
+import {
+  default as fishingIcon,
+  default as smallcraftIcon,
+} from './smallcraft.svg';
 import sortIcon from './sort-icon.png';
 import speakerIcon from './speaker.png';
 import stackIcon from './stack-icon.png';

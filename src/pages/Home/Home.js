@@ -26,7 +26,7 @@ const HomePage = () => {
   return (
     <BuyerLayout>
       <HeroSection />
-      <div className='category-menu overflow-x-auto sm:block hidden my-5'>
+      <div className='category-menu overflow-x-auto sm:block hidden mt-8'>
         <CategoryList
           className='flex flex-nowrap justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 sm:px-10 px-2 mt-3 sm:mb-6 smallLg:w-auto w-[900px]'
           activeCategory='w-[90px] h-[90px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
@@ -38,8 +38,41 @@ const HomePage = () => {
           categories={categories}
         />
       </div>
+
+      {/* Brands Section */}
+      <div className='2xl:px-24 sm:px-10 px-6 mt-10'>
+        <div className='flex justify-between items-center '>
+          <div>
+            <p className='text-[#11133D] text-[26px] font-semibold'>Brands</p>
+          </div>
+          <div>
+            <p className='text-[#0D1A8B] border-b	border-[#0D1A8B]'>
+              View All Brands
+            </p>
+          </div>
+        </div>
+
+        <div className='flex justify-between items-center w-[50%] mt-10'>
+          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center'>
+            <img src='/Toyta.png' />
+          </div>
+          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center'>
+            <img src='/bmw.png' />
+          </div>{' '}
+          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center'>
+            <img src='/honda.png' />
+          </div>{' '}
+          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center'>
+            <img src='/xon.png' />
+          </div>{' '}
+          <div className='w-[90px] h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center'>
+            <img src='mercdies.png' />
+          </div>
+        </div>
+      </div>
       <SpotLight />
 
+      {/* Boat Section */}
       <div className='bg-[#F7FAFF] py-8 mt-20'>
         <div className='container mx-auto'>
           <div className='flex flex-col items-center text-center space-y-4'>

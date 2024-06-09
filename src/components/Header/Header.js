@@ -1,19 +1,9 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { FaCog } from 'react-icons/fa';
 import Skeleton from 'react-loading-skeleton';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { AuthContext } from '../../Context/AuthContext.js';
-import {
-  adminAlertsIcon,
-  bars,
-  logo,
-  notificationIcon,
-  offerIcon,
-} from '../../assets';
-import {
-  closeModal,
-  openModal,
-} from '../../utils/ModalOpeningClosingFunctions.js';
+import { adminAlertsIcon, bars, logo, notificationIcon } from '../../assets';
+import { closeModal } from '../../utils/ModalOpeningClosingFunctions.js';
 import { fetchOptions } from '../../utils/fetch/fetchData.js';
 import { isUserLoggedIn } from '../../utils/isLoggedIn.js';
 import CustomDropdownMenu from '../CustomDropdownMenu.js';
@@ -23,6 +13,7 @@ import CountriesDropdown from './CountriesDropdown.js';
 
 const Header = ({ menuState, setMenuState }) => {
   const { country } = useContext(AuthContext);
+  console.log('Auth', AuthContext);
   const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const isLogged = isUserLoggedIn();
@@ -53,6 +44,7 @@ const Header = ({ menuState, setMenuState }) => {
 
   const { user_name, seller_type, image_field, company_logo } = Object(user);
 
+  console.log('User', user);
   const toggleLanguageDropdown = () => {
     setLanguageDropdownOpen(!languageDropdownOpen);
   };
@@ -79,6 +71,8 @@ const Header = ({ menuState, setMenuState }) => {
 
   useEffect(() => {
     fetchOptions('notification', data => {
+      console.log('Notifications fetched:', data);
+
       // Sort notifications based on created_at timestamp
       const sortedNotifications = data
         ?.sort((a, b) => new Date(b?.created_at) - new Date(a?.created_at))
@@ -168,13 +162,13 @@ const Header = ({ menuState, setMenuState }) => {
         )}
 
         <div
-          className={`flex ${
-            isLogged ? 'items-baseline' : 'items-center'
+          className={`flex justify-center ${
+            isLogged ? '' : 'items-center'
           } relative`}
         >
           {/* Language Dropdown */}
           {IsHomePage() ? (
-            <div className='relative inline-block sm:mr-7 mr-4'>
+            <div className='relative inline-block sm:mr-7 mr-4 '>
               <CustomDropdownMenu
                 buttonToOpenMenu={
                   <>
@@ -203,12 +197,27 @@ const Header = ({ menuState, setMenuState }) => {
           {/* Bell and Notification Icons */}
           {isLogged ? (
             <div className='flex items-center space-x-4 mr-7'>
-              <Link to='/offers'>
+              {/* <Link to='/offers'>
                 <img src={offerIcon} className='sm:w-10 w-8' />
+              </Link> */}
+              <div className='flex items-center justify-center mx-5'>
+                <p className='text-[#0D1A8B] font-medium leading-none'>
+                  Offers
+                </p>
+                <p className='w-[24px] h-[18px] border rounded-full mt-0 ml-1 text-[10px] text-[#FFFFFF] bg-[#FF4A6B] flex justify-center items-center leading-none'>
+                  8
+                </p>
+              </div>
+              <Link
+                to='/register'
+                className='bg-[#0D1A8B] text-white text-sm sm:text-base hidden lg:block rounded-md py-2 px-5'
+              >
+                + Add New Advert
               </Link>
               <Link to='/notifications'>
-                <img src={notificationIcon} className='sm:w-10 w-8' />
+                <img src={notificationIcon} className='sm:w-10 w-8 mx-5' />
               </Link>
+
               {notifications?.length > 0 && (
                 <Link to='/adminAlerts'>
                   <div
@@ -223,12 +232,13 @@ const Header = ({ menuState, setMenuState }) => {
                 </Link>
               )}
               {isLogged ? (
-                <FaCog
-                  className='cursor-pointer'
-                  onClick={() => openModal(setIsFeedbackModalOpen)}
-                  size={24}
-                  color='#0D1A8B'
-                />
+                // <FaCog
+                //   className='cursor-pointer'
+                //   onClick={() => openModal(setIsFeedbackModalOpen)}
+                //   size={24}
+                //   color='#0D1A8B'
+                // />
+                <></>
               ) : (
                 ''
               )}
@@ -252,7 +262,7 @@ const Header = ({ menuState, setMenuState }) => {
 
           {/* User Picture and Menu */}
           {isLogged ? (
-            <div className='relative inline-block'>
+            <div className='relative inline-block '>
               <Link
                 to='/userProfile'
                 onClick={toggleUserMenu}
@@ -272,17 +282,17 @@ const Header = ({ menuState, setMenuState }) => {
                     />
                   )}
 
-                  <div className='hidden sm:block'>
+                  {/* <div className='hidden sm:block'>
                     <p className='text-[#151D48] items-center font-semibold text-left flex gap-2'>
                       <span className='min-w-20'>
                         {user_name || <Skeleton />}
                       </span>
-                      {/* <FaChevronDown size={12} /> */}
+                      <FaChevronDown size={12} /> 
                     </p>
                     <span className='text-[#737791] text-sm capitalize'>
                       {seller_type || <Skeleton />}
                     </span>
-                  </div>
+                  </div> */}
                 </div>
               </Link>
             </div>

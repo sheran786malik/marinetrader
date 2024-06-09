@@ -45,8 +45,14 @@ const SpotLight = () => {
   const cities = homeSpotlights.map(({ user }) => user.city);
   console.log('cities:', cities);
   console.log('Spotlight', advertPackages);
+  // SHow more button Logic
+  const [showAll, setShowAll] = useState(false);
+
+  const handleShowMore = () => {
+    setShowAll(true);
+  };
   return (
-    <div className='mt-24 relative min-h-[40vh]'>
+    <div className='mt-16 relative min-h-[40vh]'>
       {/* {spotlightType == "category" ? (
         <HomeHeading
           heading="In The Spotlight"
@@ -133,53 +139,60 @@ const SpotLight = () => {
         ) : (
           <>
             <div className='2xl:px-24 sm:px-10 px-6 mt-5 grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-10'>
-              {homeSpotlights.map(
-                ({
-                  id,
-                  title,
-                  price,
-                  category_id,
-                  images,
-                  advert_package_id,
-                  advert_package,
-                  make,
-                  model,
-                  user,
-                  subscription_plan_name,
-                  city,
-                  category,
-                  year,
-                  country,
-                  company_logo,
-                }) => (
-                  <SpotLightListings
-                    make={make}
-                    model={model}
-                    year={year}
-                    category={category}
-                    key={id}
-                    subscription_plan_name={subscription_plan_name}
-                    id={id}
-                    cities={cities}
-                    title={title}
-                    category_id={category_id}
-                    price={price}
-                    country={country}
-                    user={user}
-                    company_logo={company_logo}
-                    image={images[0]?.image}
-                    advertID={advert_package_id}
-                    setRefresh={setRefresh}
-                    advert_package={advert_package}
-                  />
-                )
-              )}
+              {homeSpotlights
+                .slice(0, showAll ? homeSpotlights.length : 10)
+                .map(
+                  ({
+                    id,
+                    title,
+                    price,
+                    category_id,
+                    images,
+                    advert_package_id,
+                    advert_package,
+                    make,
+                    model,
+                    user,
+                    subscription_plan_name,
+                    city,
+                    category,
+                    year,
+                    country,
+                    company_logo,
+                  }) => (
+                    <SpotLightListings
+                      make={make}
+                      model={model}
+                      year={year}
+                      category={category}
+                      key={id}
+                      subscription_plan_name={subscription_plan_name}
+                      id={id}
+                      cities={cities}
+                      title={title}
+                      category_id={category_id}
+                      price={price}
+                      country={country}
+                      user={user}
+                      company_logo={company_logo}
+                      image={images[0]?.image}
+                      advertID={advert_package_id}
+                      setRefresh={setRefresh}
+                      advert_package={advert_package}
+                    />
+                  )
+                )}
             </div>
-            {/* <div className="text-center">
-              <button className="text-[#8891B2] hover:bg-[#78809e] hover:text-white hover:border-white border-2 border-[#8891B2] py-3 px-5 rounded-lg mt-16">
-                Show More
-              </button>
-            </div> */}
+            {!showAll && homeSpotlights.length > 10 && (
+              <div className='text-center'>
+                <button
+                  onClick={handleShowMore}
+                  className='text-[#8891B2] hover:bg-[#78809e] hover:text-white hover:border-white border-2 border-[#8891B2] py-3 px-5 rounded-lg mt-16'
+                >
+                  Show More
+                </button>
+              </div>
+            )}
           </>
         )}
       </LoadingWrapper>
