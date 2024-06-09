@@ -143,7 +143,7 @@ const CategoryList = ({
   categories,
 }) => {
   const [selectedCategories, setSelectedCategories] = useState(
-    defaultSelectedCategory || ['jetski']
+    defaultSelectedCategory || []
   );
   // const [selectedCategories, setSelectedCategories] = useState(
   //   defaultSelectedCategory ||
@@ -206,7 +206,7 @@ const CategoryList = ({
 
   useEffect(() => {
     if (selectedCategory == null) {
-      setSelectedCategories(['jetski']);
+      setSelectedCategories([]);
     } else {
       const arr = [selectedCategory?.name.toLowerCase().replace(/\s+/g, '-')];
       setSelectedCategories(arr);

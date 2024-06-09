@@ -10,12 +10,16 @@ import ListingItem from '../../components/ListingItem/ListingItem';
 import SearchFilter from '../../components/ListingItem/SearchFilter';
 import SortingOptionsMenu from '../../components/SortingOptionsMenu';
 import LoadingWrapper from '../../utils/LoadingWrapper';
+import CategoryList from '../../components/categoryList/CategoryList.js';
+
 import {
   handleSortByDate,
   handleSortByPrice,
 } from '../../utils/SortingFunctions';
 
 const ListPage = () => {
+  const { categories } = useContext(AuthContext);
+
   const { selectedCategory } = useContext(AuthContext);
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
@@ -61,9 +65,23 @@ const ListPage = () => {
   console.log(searchedListings);
 
   return (
-    <BuyerLayout showCategoryList={true}>
-    {/* // <BuyerLayout> */}
+    <BuyerLayout
+    // showCategoryList={true}
+    >
+      {/* // <BuyerLayout> */}
       <div className='2xl:px-24 sm:px-10 px-4'>
+      <div className='category-menu overflow-x-auto sm:block hidden my-5'>
+          <CategoryList
+            className='flex flex-nowrap justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 sm:px-10 px-2 mt-3 sm:mb-6 smallLg:w-auto w-[900px]'
+            activeCategory='w-[90px] h-[90px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+            unActiveCategory='w-[90px] h-[90px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+            onCategoryChange={category => {
+              console.log(category);
+            }}
+            onCategoryClick={() => {}}
+            categories={categories}
+          />
+        </div>
         <SearchFilter
           setCategoryName={setCategoryName}
           setSearchedListings={setSearchedListings}
@@ -74,6 +92,7 @@ const ListPage = () => {
           type={type}
           year={year}
         />
+      
         <div className='flex items-center justify-between mb-8'>
           <p className='md:text-2xl text-xl text-[#11133D] font-semibold capitalize'>
             {/* {selectedCategory?.name || "All"} For Sale */}
