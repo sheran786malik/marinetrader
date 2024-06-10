@@ -288,7 +288,7 @@ const SearchFilter = ({
   const { selectedCategory, conditions, makes, types, dispatch, categories } =
     useContext(AuthContext);
 
-  const fetchModalsByMake = async () => {
+    const fetchModalsByMake = async () => {
     console.log(refresh);
     console.log('Before Fetching');
     console.log(fetchModalsByMake);
@@ -297,6 +297,7 @@ const SearchFilter = ({
         `${SERVER_BASE_URL}/models?make_id=${refresh}&category_id=${selectedCategory?.id}`
       );
       setModals(data.data);
+      console.log('Search Filter Api', data);
     } catch (error) {
       console.log(error);
     }
@@ -342,6 +343,7 @@ const SearchFilter = ({
       setSpinner(false);
     }
   };
+  
   console.log('Start');
   console.log(selectedCategory);
   const [isContentVisible, setIsContentVisible] = useState(false);

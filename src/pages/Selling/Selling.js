@@ -1,20 +1,20 @@
-import React, { useContext, useEffect, useState } from "react";
-import ListingTable from "../../components/Tables/ListingTable";
-import Heading from "../../components/Heading";
-import { FaArrowLeft } from "react-icons/fa";
-import { Link } from "react-router-dom";
-import { sellingHeader } from "../../utils/DummyData";
-import Layout from "../../components/Layout/Layout";
-import CategoryList from "../../components/categoryList/CategoryList";
-import AdSubscription from "../AdSubscription/AdSubscription";
-import { getAdvert } from "../../utils/fetch/fetchData";
-import LoadingWrapper from "../../utils/LoadingWrapper";
-import { AuthContext } from "../../Context/AuthContext";
+import React, { useContext, useEffect, useState } from 'react';
+import { FaArrowLeft } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
+import { AuthContext } from '../../Context/AuthContext';
+import Heading from '../../components/Heading';
+import Layout from '../../components/Layout/Layout';
+import ListingTable from '../../components/Tables/ListingTable';
+import CategoryList from '../../components/categoryList/CategoryList';
+import { sellingHeader } from '../../utils/DummyData';
+import LoadingWrapper from '../../utils/LoadingWrapper';
 import {
   filterSellingByStatus,
   handleSortByDate,
   handleSortByPrice,
-} from "../../utils/SortingFunctions";
+} from '../../utils/SortingFunctions';
+import { getAdvert } from '../../utils/fetch/fetchData';
+import AdSubscription from '../AdSubscription/AdSubscription';
 
 export default function Selling() {
   const [loading, setLoading] = useState(true);
@@ -29,19 +29,19 @@ export default function Selling() {
   // }, []);
 
   useEffect(() => {
-    getAdvert((adverts) => {
+    getAdvert(adverts => {
       // Filter out completed adverts and store them in originalAdverts
       setOriginalAdverts(
-        adverts.filter((advert) => advert.advert_status !== "completed")
+        adverts.filter(advert => advert.advert_status !== 'completed')
       );
       setLoading(false);
     });
   }, []);
 
-  const handleDelete = (idToDelete) => {
-    setOriginalAdverts((prevAds) => {
+  const handleDelete = idToDelete => {
+    setOriginalAdverts(prevAds => {
       const indexToDelete = prevAds.findIndex(
-        (advert) => advert.id === idToDelete
+        advert => advert.id === idToDelete
       );
       if (indexToDelete !== -1) {
         return prevAds.toSpliced(indexToDelete, 1);
@@ -52,7 +52,7 @@ export default function Selling() {
 
   useEffect(() => {
     dispatch({
-      type: "SELECTED_CATEGORY",
+      type: 'SELECTED_CATEGORY',
       payload: null,
     });
   }, []);
@@ -61,7 +61,7 @@ export default function Selling() {
     setFilteredAdverts(originalAdverts); // Initialize filteredAdverts with original data
   }, [originalAdverts]);
 
-  const handleFilterByStatus = (selectedStatus) => {
+  const handleFilterByStatus = selectedStatus => {
     filterSellingByStatus(selectedStatus, originalAdverts, setFilteredAdverts);
   };
 
@@ -70,41 +70,41 @@ export default function Selling() {
       <Layout>
         <LoadingWrapper
           loading={loading}
-          className="top-0 xl:-translate-x-0 -translate-x-1/2"
+          className='top-0 xl:-translate-x-0 -translate-x-1/2'
         >
-          <div className="flex items-center justify-between">
+          <div className='flex items-center justify-between'>
             <Heading
-              content={hasListing ? "Selling" : "Create a New Listing"}
+              content={hasListing ? 'Selling' : 'Create a New Listing'}
             />
             {hasListing ? (
-              ""
+              ''
             ) : (
               <Link
                 onClick={() => {
                   setHasListing(true);
                   dispatch({
-                    type: "SELECTED_CATEGORY",
+                    type: 'SELECTED_CATEGORY',
                     payload: null,
                   });
                 }}
-                className=" text-[#0D1A8B] flex items-center gap-2 font-medium underline"
+                className=' text-[#0D1A8B] flex items-center gap-2 font-medium underline'
               >
                 <FaArrowLeft size={15} />
-                <span className="sm:block hidden">Back To Listings</span>
+                <span className='sm:block hidden'>Back To Listings</span>
               </Link>
             )}
           </div>
-          <p className="font-semibold text-[#11133D] mt-5">
-            {hasListing ? "Select a category to start" : ""}
+          <p className='font-semibold text-[#11133D] mt-5'>
+            {hasListing ? 'Select a category to start' : ''}
           </p>
-          <div className="category-menu flex flex-wrap">
+          <div className='category-menu flex flex-wrap'>
             <CategoryList
-              className="flex flex-wrap justify-center md:justify-between md:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white sm:px-4 pl-1 mt-3 sm:mb-6 border-2 rounded-lg border-[#D9DFF5] items-center"
+              className='flex flex-wrap justify-center pt-5 md:justify-between md:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white sm:px-4 pl-1 mt-3 sm:mb-6 border-2 rounded-lg border-[#D9DFF5] items-center'
               // activeCategory="border-b-4 border-[#0D1A8B] py-4"
               // unActiveCategory="py-4"
-                activeCategory='w-[90px] h-[90px] mt-2 bg-[#0D1A8B] border rounded-full flex justify-center items-center'
-          unActiveCategory='w-[90px] h-[90px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
-              onCategoryChange={(category) => {
+              activeCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px]  mt-2 bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+              unActiveCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+              onCategoryChange={category => {
                 console.log(category);
                 setHasListing(false);
               }}
@@ -115,12 +115,12 @@ export default function Selling() {
           {hasListing ? (
             <>
               {originalAdverts.length !== 0 ? (
-                <div className="pb-56">
+                <div className='pb-56'>
                   <ListingTable
-                    tableFor="Your Listings"
+                    tableFor='Your Listings'
                     hasSort={true}
                     hasPadding={true}
-                    isStatusSorting={"selling"}
+                    isStatusSorting={'selling'}
                     sellingListing={true}
                     tableHeader={sellingHeader}
                     sellingData={filteredAdverts}
@@ -132,14 +132,14 @@ export default function Selling() {
                   />
                 </div>
               ) : (
-                <p className="flex items-center h-[50vh] justify-center text-sm md:text-lg text-center">
+                <p className='flex items-center h-[50vh] justify-center text-sm md:text-lg text-center'>
                   You are currently running 0 Ads, choose a category to start
                   selling!
                 </p>
               )}
             </>
           ) : (
-            <div className={hasListing ? "" : "mt-7"}>
+            <div className={hasListing ? '' : 'mt-7'}>
               <AdSubscription />
             </div>
           )}

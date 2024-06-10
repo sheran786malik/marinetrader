@@ -1,4 +1,5 @@
 import appErrorImage from '../assets/banners/error-image.webp';
+import ActiveNotificationIcon from './ActiveNotification.svg';
 import base1 from './Base-1.png';
 import base2 from './Base-2.png';
 import base from './Base.png';
@@ -67,6 +68,7 @@ import warningIcon from './warningIcon.png';
 import whiteLogo from './white-logo.png';
 
 export {
+  ActiveNotificationIcon,
   adminAlertsIcon,
   adsImage,
   appErrorImage,

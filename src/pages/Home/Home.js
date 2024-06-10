@@ -32,8 +32,8 @@ const HomePage = () => {
       >
         <CategoryList
           className='flex flex-nowrap justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 sm:px-10 px-2 mt-3 sm:mb-6 smallLg:w-auto w-[900px]'
-          activeCategory='w-[90px] h-[90px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
-          unActiveCategory='w-[90px] h-[90px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+          activeCategory='w-[85px] h-[85px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+          unActiveCategory='w-[85px] h-[85px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
           onCategoryChange={category => {
             console.log(category);
           }}
@@ -43,7 +43,8 @@ const HomePage = () => {
       </div>
 
       {/* Brands Section */}
-      <div className='2xl:px-24 sm:px-10 px-6 mt-10'>
+
+      {/* <div className='2xl:px-24 sm:px-10 px-6 mt-10'>
         <div className='flex justify-between items-center '>
           <div>
             <p className='text-[#11133D] text-[26px] font-semibold'>Brands</p>
@@ -72,7 +73,8 @@ const HomePage = () => {
             <img src='mercdies.png' />
           </div>
         </div>
-      </div>
+      </div> */}
+
       <SpotLight />
 
       {/* Boat Section */}
@@ -91,9 +93,21 @@ const HomePage = () => {
           <div className='flex justify-center items-center md:my-20 my-10'>
             <img
               src='/Group 1171275609.svg'
-              className='w-full md:w-md lg:w-full xl:w-full'
+              className='w-full md:w-md lg:w-full xl:w-full hidden md:block'
+            />
+            <img
+              src='/Mobile Design.svg'
+              className='w-full md:w-md lg:w-full xl:w-full block md:hidden'
             />
           </div>
+
+          {/* <div className='flex justify-between items-center'>
+            <div>
+              <img src='Arc 2.png' />
+            </div>
+            <div></div>
+            <div></div>
+          </div> */}
         </div>
       </div>
     </BuyerLayout>

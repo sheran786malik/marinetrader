@@ -9,8 +9,8 @@ import CustomDropdownMenu from '../../components/CustomDropdownMenu';
 import ListingItem from '../../components/ListingItem/ListingItem';
 import SearchFilter from '../../components/ListingItem/SearchFilter';
 import SortingOptionsMenu from '../../components/SortingOptionsMenu';
-import LoadingWrapper from '../../utils/LoadingWrapper';
 import CategoryList from '../../components/categoryList/CategoryList.js';
+import LoadingWrapper from '../../utils/LoadingWrapper';
 
 import {
   handleSortByDate,
@@ -50,6 +50,7 @@ const ListPage = () => {
 
         const { data } = await axios.get(url);
         setSearchedListings(data.data);
+        console.log('SearchFilter22', data);
         setLoading(false);
       } catch (error) {
         console.log(error);
@@ -62,24 +63,24 @@ const ListPage = () => {
   const [categoryName, setCategoryName] = useState('');
   const [sortType, setSortType] = useState('Sort By');
 
-  console.log(searchedListings);
+  console.log('SearchFilter', searchedListings);
 
   return (
     <BuyerLayout
     // showCategoryList={true}
     >
-        <div className='category-menu overflow-x-auto sm:block hidden my-5'>
-          <CategoryList
-            className='flex flex-nowrap justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 sm:px-10 px-2 mt-3 sm:mb-6 smallLg:w-auto w-[900px]'
-            activeCategory='w-[90px] h-[90px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
-            unActiveCategory='w-[90px] h-[90px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
-            onCategoryChange={category => {
-              console.log(category);
-            }}
-            onCategoryClick={() => {}}
-            categories={categories}
-          />
-        </div>
+      <div className='category-menu overflow-x-auto  block my-5'>
+        <CategoryList
+          className='flex flex-nowrap justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 sm:px-10 px-2 mt-3 sm:mb-6 smallLg:w-auto w-[900px]'
+          activeCategory='w-[90px] h-[90px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+          unActiveCategory='w-[90px] h-[90px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+          onCategoryChange={category => {
+            console.log(category);
+          }}
+          onCategoryClick={() => {}}
+          categories={categories}
+        />
+      </div>
       {/* // <BuyerLayout> */}
       <div className='2xl:px-24 sm:px-10 px-4'>
         <SearchFilter

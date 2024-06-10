@@ -2,7 +2,13 @@ import React, { useContext, useEffect, useState } from 'react';
 import Skeleton from 'react-loading-skeleton';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { AuthContext } from '../../Context/AuthContext.js';
-import { adminAlertsIcon, bars, logo, notificationIcon } from '../../assets';
+import {
+  ActiveNotificationIcon,
+  adminAlertsIcon,
+  bars,
+  logo,
+  notificationIcon,
+} from '../../assets';
 import { closeModal } from '../../utils/ModalOpeningClosingFunctions.js';
 import { fetchOptions } from '../../utils/fetch/fetchData.js';
 import { isUserLoggedIn } from '../../utils/isLoggedIn.js';
@@ -67,6 +73,7 @@ const Header = ({ menuState, setMenuState }) => {
     return paths.includes(location.pathname);
   };
 
+  const [adminNotifications, setAdminNotifications] = useState([]);
   const [notifications, setNotifications] = useState([]);
 
   useEffect(() => {
@@ -74,10 +81,14 @@ const Header = ({ menuState, setMenuState }) => {
       console.log('Notifications fetched:', data);
 
       // Sort notifications based on created_at timestamp
-      const sortedNotifications = data
+      const sorterAdminNotifications = data
         ?.sort((a, b) => new Date(b?.created_at) - new Date(a?.created_at))
         .filter(item => item?.type?.name == 'admin_alert');
-      setNotifications(sortedNotifications);
+      setAdminNotifications(sorterAdminNotifications);
+      const notifications = data
+        ?.sort((a, b) => new Date(b?.created_at) - new Date(a?.created_at))
+        .filter(item => item?.type?.name !== 'admin_alert');
+      setNotifications(notifications);
     });
   }, []);
 
@@ -209,16 +220,23 @@ const Header = ({ menuState, setMenuState }) => {
                 </p>
               </div>
               <Link
-                to='/register'
+                to='/selling'
                 className='bg-[#0D1A8B] text-white text-sm sm:text-base hidden lg:block rounded-md py-2 px-5'
               >
                 + Add New Advert
               </Link>
               <Link to='/notifications'>
-                <img src={notificationIcon} className='sm:w-10 w-8 mx-5' />
+                <img
+                  src={
+                    notifications?.length == 0
+                      ? notificationIcon
+                      : ActiveNotificationIcon
+                  }
+                  className='sm:w-10 w-8 mx-5'
+                />
               </Link>
 
-              {notifications?.length > 0 && (
+              {adminNotifications?.length > 0 && (
                 <Link to='/adminAlerts'>
                   <div
                     className='p-2'
