@@ -19,6 +19,7 @@ import {
   openModal,
 } from '../../utils/ModalOpeningClosingFunctions';
 import { faL } from '@fortawesome/free-solid-svg-icons';
+import GoogleTranslate from '../Header/GoogleTranslate'
 
 const VerticalMenu = ({ menuState, setMenuState }) => {
   const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
@@ -79,6 +80,8 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
             {' '}
             <img src={logo} className='w-28' />
           </Link>
+         
+          
         </div>
         <nav>
           <ul>
@@ -157,14 +160,14 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
               <FaSignOutAlt className='mr-3' size={18} /> Sign Out
             </li>
           </ul>
+       
         </nav>
         <div className='mt-14 text-white relative flex justify-center'>
-          <img src={blueBg} className='rounded-3xl' />
-          <div className='absolute flex flex-col items-center top-1/2 -translate-y-1/2'>
-            <img src={phoneIcon} className='w-10 mb-3' />
-            <p>{phone_no}</p>
-            <img src={msgIcon} className='w-10 my-3' />
-            <a href={`mailto:${email}`}>{email}</a>
+       
+          
+          <div className='items-center top-1/2 -translate-y-1/2'>
+           
+          <GoogleTranslate/>
           </div>
         </div>
       </div>

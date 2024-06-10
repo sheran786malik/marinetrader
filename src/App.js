@@ -121,6 +121,9 @@ function App() {
   }, []);
 
   useEffect(() => {
+
+    
+
     const storedCountry = JSON.parse(localStorage.getItem('selectedCountry'));
     dispatch({
       type: 'SELECTED_COUNTRY',
