@@ -212,11 +212,14 @@ const Header = ({ menuState, setMenuState }) => {
                 <img src={offerIcon} className='sm:w-10 w-8' />
               </Link> */}
               <div className='flex items-center justify-center mx-5'>
-                <p className='text-[#0D1A8B] font-medium leading-none'>
+              <Link to='/offers'>
+              <p className='text-[#0D1A8B] font-medium leading-none'>
                   Offers
                 </p>
+              </Link>
+               
                 <p className='w-[24px] h-[18px] border rounded-full mt-0 ml-1 text-[10px] text-[#FFFFFF] bg-[#FF4A6B] flex justify-center items-center leading-none'>
-                  8
+                  1
                 </p>
               </div>
               <Link
