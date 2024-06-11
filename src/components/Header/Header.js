@@ -1,14 +1,16 @@
 import React, { useContext, useEffect, useState } from 'react';
 import Skeleton from 'react-loading-skeleton';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { SERVER_BASE_URL } from '../..';
 import { AuthContext } from '../../Context/AuthContext.js';
-import {
-  ActiveNotificationIcon,
-  adminAlertsIcon,
-  bars,
-  logo,
-  notificationIcon,
-} from '../../assets';
+import
+  {
+    ActiveNotificationIcon,
+    adminAlertsIcon,
+    bars,
+    logo,
+    notificationIcon,
+  } from '../../assets';
 import { closeModal } from '../../utils/ModalOpeningClosingFunctions.js';
 import { fetchOptions } from '../../utils/fetch/fetchData.js';
 import { isUserLoggedIn } from '../../utils/isLoggedIn.js';
@@ -16,7 +18,6 @@ import CustomDropdownMenu from '../CustomDropdownMenu.js';
 import FeedbackModal from '../Feedback/FeedbackModal.js';
 import Modal from '../Modal.js';
 import CountriesDropdown from './CountriesDropdown.js';
-
 const Header = ({ menuState, setMenuState }) => {
   const { country } = useContext(AuthContext);
   console.log('Auth', AuthContext);
@@ -29,7 +30,10 @@ const Header = ({ menuState, setMenuState }) => {
   );
   const { user, dispatch } = useContext(AuthContext);
   const [searchParams, setSearchParams] = useSearchParams();
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
 
+  const [error, setError] = useState(null);
   useEffect(() => {
     if (country) {
       setCountryCode(country.countryCode);
@@ -48,6 +52,44 @@ const Header = ({ menuState, setMenuState }) => {
 
   // }, [country])
 
+  useEffect(() => {
+    const fetchOffers = async () => {
+      try {
+        const token = localStorage.getItem('token');
+        if (!token) {
+          throw new Error('No token found');
+        }
+
+        const response = await fetch(`${SERVER_BASE_URL}/offer`, {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+        });
+
+        console.log('Response status:', response.status); // Log the status code
+        console.log('Response:', response);
+
+        if (!response.ok) {
+          const responseText = await response.text();
+          console.error('Failed to fetch offers data:', responseText);
+          throw new Error('Failed to fetch offers data');
+        }
+
+        const result = await response.json();
+        setData(result.data);
+        console.log('Offers API data:', result);
+      } catch (error) {
+        setError(error.message);
+        console.error('Fetch error:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchOffers();
+  }, []);
   const { user_name, seller_type, image_field, company_logo } = Object(user);
 
   console.log('User', user);
@@ -211,16 +253,39 @@ const Header = ({ menuState, setMenuState }) => {
               {/* <Link to='/offers'>
                 <img src={offerIcon} className='sm:w-10 w-8' />
               </Link> */}
-              <div className='flex items-center justify-center mx-5'>
-              <Link to='/offers'>
-              <p className='text-[#0D1A8B] font-medium leading-none'>
-                  Offers
-                </p>
-              </Link>
-               
+              {/* <div className='flex items-center justify-center mx-5'>
+                <Link to='/offers'>
+                  <p className='text-[#0D1A8B] font-medium leading-none'>
+                    Offers
+                  </p>
+                </Link>
+
                 <p className='w-[24px] h-[18px] border rounded-full mt-0 ml-1 text-[10px] text-[#FFFFFF] bg-[#FF4A6B] flex justify-center items-center leading-none'>
-                  1
+                {data ? data.length : 0}
                 </p>
+                
+              </div> */}
+              <div>
+                <div className='flex items-center justify-center mx-5'>
+                  <Link to='/offers'>
+                    <p className='text-[#0D1A8B] font-medium leading-none'>
+                      Offers
+                    </p>
+                  </Link>
+
+                  <p className='w-[24px] h-[18px] border rounded-full mt-0 ml-1 text-[10px] text-[#FFFFFF] bg-[#FF4A6B] flex justify-center items-center leading-none'>
+                    {data ? data.length : 0}
+                  </p>
+                </div>
+                {/* {data && data.length > 0 ? (
+                  data.map((offer, index) => (
+                    <div key={index}>
+                      <p>{offer.title}</p>
+                    </div>
+                  ))
+                ) : (
+                  <p>No offers available</p>
+                )} */}
               </div>
               <Link
                 to='/selling'

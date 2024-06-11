@@ -103,7 +103,8 @@ const SpotLight = () => {
       setSpotlightType('category');
     }
   }, [selectedCategory]);
-  const cities = homeSpotlights.map(({ user }) => user.city);
+
+  const cities = homeSpotlights.map(({ user }) => user?.city);
 
   console.log('cities:', cities);
   console.log('categories name', advertPackages);
