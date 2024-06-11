@@ -3,14 +3,13 @@ import Skeleton from 'react-loading-skeleton';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { SERVER_BASE_URL } from '../..';
 import { AuthContext } from '../../Context/AuthContext.js';
-import
-  {
-    ActiveNotificationIcon,
-    adminAlertsIcon,
-    bars,
-    logo,
-    notificationIcon,
-  } from '../../assets';
+import {
+  ActiveNotificationIcon,
+  adminAlertsIcon,
+  bars,
+  logo,
+  notificationIcon,
+} from '../../assets';
 import { closeModal } from '../../utils/ModalOpeningClosingFunctions.js';
 import { fetchOptions } from '../../utils/fetch/fetchData.js';
 import { isUserLoggedIn } from '../../utils/isLoggedIn.js';
@@ -19,14 +18,19 @@ import FeedbackModal from '../Feedback/FeedbackModal.js';
 import Modal from '../Modal.js';
 import CountriesDropdown from './CountriesDropdown.js';
 const Header = ({ menuState, setMenuState }) => {
+  const { selectedCategory } = useContext(AuthContext);
   const { country } = useContext(AuthContext);
+  const { spotlightCountries } = useContext(AuthContext);
+  console.log('Hello Log');
+  console.log('SpotLight Countries', spotlightCountries);
   console.log('Auth', AuthContext);
   const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const isLogged = isUserLoggedIn();
   const [homePageMenu, setHomePageMenu] = useState(false);
+
   const [countryCode, setCountryCode] = useState(
-    country ? country?.countryCode : 'UK'
+    JSON.parse(localStorage.getItem('selectedCountry'))?.countryCode || 'GB'
   );
   const { user, dispatch } = useContext(AuthContext);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -34,14 +38,36 @@ const Header = ({ menuState, setMenuState }) => {
   const [loading, setLoading] = useState(true);
 
   const [error, setError] = useState(null);
+
   useEffect(() => {
     if (country) {
       setCountryCode(country.countryCode);
     }
   }, [country]);
+
+  // useEffect(() => {
+  //   if (!localStorage.getItem('localcountry')) {
+  //     requestGeolocationPermission();
+  //   }
+  // }, []);
+
   useEffect(() => {
-    console.log(countryCode, 'countryCode');
-    if (countryCode) setSearchParams({ country: countryCode?.toLowerCase() });
+    if (!localStorage.getItem('selectedCountry')) {
+      requestGeolocationPermission();
+    } else {
+      let choosenCountry = JSON.parse(localStorage.getItem('selectedCountry'));
+      setCountryCode(choosenCountry?.countryCode ?? 'GB');
+    }
+  }, []);
+
+  useEffect(() => {
+    if (countryCode) {
+      localStorage.setItem(
+        'selectedCountry',
+        `{"countryName":"","countryCode":"${countryCode}"}`
+      );
+      setSearchParams({ country: countryCode.toLowerCase() });
+    }
   }, [countryCode]);
 
   // useEffect(() => {
@@ -133,6 +159,114 @@ const Header = ({ menuState, setMenuState }) => {
       setNotifications(notifications);
     });
   }, []);
+
+  const [coordinates, setCoordinates] = useState(null);
+  useEffect(() => {
+    if (!localStorage.getItem('selectedCountry')) {
+      requestGeolocationPermission();
+    }
+  }, []);
+
+  function requestGeolocationPermission() {
+    if (navigator.permissions) {
+      navigator.permissions
+        .query({ name: 'geolocation' })
+        .then(function (permissionStatus) {
+          if (permissionStatus.state === 'granted') {
+            getCurrentPosition();
+          } else if (permissionStatus.state === 'prompt') {
+            navigator.geolocation.getCurrentPosition(
+              getCurrentPosition,
+              showError
+            );
+          } else {
+            setCoordinates('Geolocation permission denied.');
+            setLoading(false);
+          }
+        });
+    } else if (navigator.geolocation) {
+      getCurrentPosition();
+    } else {
+      setCoordinates('Geolocation is not supported by this browser.');
+      setLoading(false);
+    }
+  }
+
+  function getCurrentPosition() {
+    navigator.geolocation.getCurrentPosition(
+      (function (s) {
+        return function (position) {
+          showPosition(position, s);
+        };
+      })(spotlightCountries),
+      showError
+    );
+  }
+
+  function showPosition(position, spotlightCountries) {
+    console.log('arryspot', spotlightCountries);
+    const latitude = position.coords.latitude;
+    const longitude = position.coords.longitude;
+
+    const url = `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`;
+
+    // Immediately set loading to true when function starts
+    // setLoading(true);
+
+    // Sending a GET request to the Nominatim API
+    fetch(url, spotlightCountries)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Failed to fetch address');
+        }
+        return response.json();
+      })
+      .then(data => {
+        // Extracting the address from the response
+        const country_code = data?.address?.country_code?.toUpperCase() ?? 'GB';
+
+        // Check if the country code exists in the spotlight countries list
+        const newSpotlightArray = spotlightCountries.map(e =>
+          e.country_code.toUpperCase()
+        );
+        const countryCodenew = newSpotlightArray.includes(country_code)
+          ? country_code
+          : 'GB';
+
+        // Setting the coordinates and address to state
+
+        setCountryCode(country_code);
+
+        setLoading(false);
+      })
+      .catch(error => {
+        console.error('Error', error);
+
+        // Handling any errors
+        setCoordinates('Error fetching address.');
+        setLoading(false);
+      });
+  }
+
+  function showError(error) {
+    switch (error.code) {
+      case error.PERMISSION_DENIED:
+        setCoordinates('User denied the request for Geolocation.');
+        break;
+      case error.POSITION_UNAVAILABLE:
+        setCoordinates('Location information is unavailable.');
+        break;
+      case error.TIMEOUT:
+        setCoordinates('The request to get user location timed out.');
+        break;
+      case error.UNKNOWN_ERROR:
+        setCoordinates('An unknown error occurred.');
+        break;
+      default:
+        setCoordinates('An error occurred.');
+    }
+    setLoading(false);
+  }
 
   return (
     <>
@@ -341,7 +475,7 @@ const Header = ({ menuState, setMenuState }) => {
                 to='/register'
                 className='bg-[#0D1A8B] text-white text-sm sm:text-base  rounded-md py-2 px-5'
               >
-                Sell A Boat +
+                Sell A {selectedCategory?.name || 'Boat +'}
               </Link>
             </div>
           )}
