@@ -167,7 +167,7 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
           
           <div className='items-center top-1/2 -translate-y-1/2'>
            
-          <GoogleTranslate/>
+          {/* <GoogleTranslate/> */}
           </div>
         </div>
       </div>
