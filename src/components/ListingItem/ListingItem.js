@@ -29,7 +29,7 @@ import MakeOfferForm from '../ItemDetailsPage/MakeOfferForm';
 import Modal from '../Modal';
 
 const ListingItem = ({ itemData }) => {
-  console.log('itemmmmmmm', itemData);
+
   const sliderSettings = {
     infinite: false,
     speed: 500,

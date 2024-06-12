@@ -70,7 +70,7 @@ const ListPage = () => {
     // showCategoryList={true}
     >
       <div className='category-menu overflow-x-auto  block my-5'>
-        <CategoryList
+        {/* <CategoryList
           className='flex flex-nowrap justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 sm:px-10 px-2 mt-3 sm:mb-6 smallLg:w-auto w-[900px]'
           activeCategory='w-[90px] h-[90px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
           unActiveCategory='w-[90px] h-[90px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
@@ -79,7 +79,18 @@ const ListPage = () => {
           }}
           onCategoryClick={() => {}}
           categories={categories}
-        />
+        /> */}
+
+<CategoryList
+    className='flex flex-nowrap justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 sm:px-10 px-2 mt-3 sm:mb-6 smallLg:w-auto w-[900px]'
+    activeCategory='w-[90px] h-[90px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+    unActiveCategory='w-[90px] h-[90px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+    onCategoryChange={category => {
+      console.log(category);
+    }}
+    onCategoryClick={() => {}}
+    categories={categories}
+  />
       </div>
       {/* // <BuyerLayout> */}
       <div className='2xl:px-24 sm:px-10 px-4'>
