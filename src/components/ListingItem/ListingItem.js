@@ -161,8 +161,8 @@ const ListingItem = ({ itemData }) => {
           advert_package?.name?.toLowerCase() === 'featured'
             ? 'bg-[#f1fbfb] border-4 border-[#05cfd0]'
             : advert_package?.name?.toLowerCase() === 'premium'
-            ? 'bg-[#fff]'
-            : 'bg-[#fff] '
+            ? 'bg-[#fff] border-1 border-[#000]'
+            : 'bg-[#fff] border-1 border-[#000]'
         } rounded-lg block mt-5 md:mt-10`}
       >
         <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>
@@ -171,7 +171,9 @@ const ListingItem = ({ itemData }) => {
               {images?.map(({ image, id }) => {
                 return (
                   <div className='' key={id}>
-                    <div className='h-[220px] md:w-full lg:w-[437px] overflow-hidden rounded-lg'>
+                    {/* <div className='h-[220px] md:w-full lg:w-[437px] overflow-hidden rounded-lg'> */}
+                    <div className='h-[220px] md:w-full  overflow-hidden rounded-lg'>
+                    
                       <img
                         className='w-full h-full max-w-full max-h-full object-cover lg:p-0 lg:rounded-none p-2 rounded-2xl'
                         src={image}
