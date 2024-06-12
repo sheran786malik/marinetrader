@@ -407,9 +407,11 @@ const Header = ({ menuState, setMenuState }) => {
                     </p>
                   </Link>
 
-                  <p className='w-[24px] h-[18px] border rounded-full mt-0 ml-1 text-[10px] text-[#FFFFFF] bg-[#FF4A6B] flex justify-center items-center leading-none'>
-                    {data ? data.length : 0}
-                  </p>
+                  {data?.length > 0 && (
+                    <p className='w-[24px] h-[18px] border rounded-full mt-0 ml-1 text-[10px] text-[#FFFFFF] bg-[#FF4A6B] flex justify-center items-center leading-none'>
+                      {data.length}
+                    </p>
+                  )}
                 </div>
                 {/* {data && data.length > 0 ? (
                   data.map((offer, index) => (
