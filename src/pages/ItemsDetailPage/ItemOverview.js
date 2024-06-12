@@ -15,7 +15,15 @@ const ItemOverview = ({ advert }) => {
     color,
     tags,
     description,
+    engine
+    ///get info from here
   } = Object(advert);
+  console.log("Advert" +JSON.stringify(advert))
+  // console.log("advert details are " +JSON.stringify(advert))
+
+
+ //Do a ternary operator here that returns certain info for bigger boats and certain for smaller boats
+
   return (
     <div>
       {/* <p className="text-[#11133D] font-semibold sm:text-2xl text-xl">
@@ -33,7 +41,7 @@ const ItemOverview = ({ advert }) => {
         </p>
         <div className="mt-3 grid md:grid-cols-2 gap-x-6 gap-y-6">
           <div className="flex justify-between items-center">
-            <p className="text-[#8891B2] sm:text-base text-sm">Boat Type</p>
+            <p className="text-[#8891B2] sm:text-base text-sm">Watercraft Type</p>
             <p className="text-[#11133D] font-semibold capitalize sm:text-base text-sm">
               {category?.slug}
             </p>
@@ -48,18 +56,19 @@ const ItemOverview = ({ advert }) => {
           </div>
           <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-              Jet Ski Sit Modal
+             Model
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {model?.name}
             </p>
           </div>
-          <div className="flex justify-between items-center">
-            <p className="text-[#8891B2] sm:text-base text-sm">Yamaha Engine</p>
+       
+          {/* <div className="flex justify-between items-center">
+            <p className="text-[#8891B2] sm:text-base text-sm">Engine</p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
-              1800cc Svho
+              {engine?.name}
             </p>
-          </div>
+          </div> */}
           <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">Seat Type</p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">

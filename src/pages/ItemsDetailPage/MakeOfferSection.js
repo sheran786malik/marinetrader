@@ -104,7 +104,7 @@ const MakeOfferSection = ({ advert }) => {
         </div>
 
         <Tooltip id='my-tooltip-5' place='bottom' content='Finance' />
-        <Tooltip id='my-tooltip-6' place='bottom' content='Warrenty' />
+        <Tooltip id='my-tooltip-6' place='bottom' content='Warranty' />
         <Tooltip
           id='my-tooltip-7'
           place='bottom'

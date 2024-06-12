@@ -213,7 +213,7 @@ const ItemDetailPage = () => {
               ''
             )}
           </div>
-          <div className='mt-28'>
+          <div className='mt-28 mb-10'>
             <HomeHeading heading='More Like This' />
             <div className=' mt-5 grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-10 '>
               {sliceListings?.length == 0 ? (
