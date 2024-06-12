@@ -1,34 +1,40 @@
-import React, { useContext, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import React, { useContext, useEffect, useState } from 'react';
 import {
-  FaHome,
-  FaStore,
   FaAddressBook,
-  FaNewspaper,
   FaCalendarAlt,
   FaClipboardList,
   FaEnvelope,
+  FaHome,
+  FaNewspaper,
   FaSignOutAlt,
+  FaStore,
 } from 'react-icons/fa';
-import { blueBg, logo, msgIcon, phoneIcon } from '../../assets';
+import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom';
 import { AuthContext } from '../../Context/AuthContext';
-import Modal from '../Modal';
-import SignOutModal from '../SignOutModal';
+
+import { logo } from '../../assets';
 import {
   closeModal,
   openModal,
 } from '../../utils/ModalOpeningClosingFunctions';
-import { faL } from '@fortawesome/free-solid-svg-icons';
-import GoogleTranslate from '../Header/GoogleTranslate'
-
+import CustomDropdownMenu from '../CustomDropdownMenu.js';
+import CountriesDropdown from '../Header/CountriesDropdown.js';
+import Modal from '../Modal';
+import SignOutModal from '../SignOutModal';
 const VerticalMenu = ({ menuState, setMenuState }) => {
+  const { country } = useContext(AuthContext);
   const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
-
+  const { spotlightCountries } = useContext(AuthContext);
+  const [searchParams, setSearchParams] = useSearchParams();
   const { dispatch, user } = useContext(AuthContext);
+  const [loading, setLoading] = useState(true);
   const toggleMenu = () => {
     setMenuState(!menuState);
   };
 
+  const [countryCode, setCountryCode] = useState(
+    JSON.parse(localStorage.getItem('selectedCountry'))?.countryCode || 'GB'
+  );
   const paths = [
     '/',
     '/:id/list',
@@ -37,6 +43,123 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
     '/itemDetails',
     '/:id',
   ];
+  useEffect(() => {
+    if (countryCode) {
+      localStorage.setItem(
+        'selectedCountry',
+        `{"countryName":"","countryCode":"${countryCode}"}`
+      );
+      setSearchParams({ country: countryCode.toLowerCase() });
+    }
+  }, [countryCode]);
+
+  const [coordinates, setCoordinates] = useState(null);
+  useEffect(() => {
+    if (!localStorage.getItem('selectedCountry')) {
+      requestGeolocationPermission();
+    }
+  }, []);
+
+  function requestGeolocationPermission() {
+    if (navigator.permissions) {
+      navigator.permissions
+        .query({ name: 'geolocation' })
+        .then(function (permissionStatus) {
+          if (permissionStatus.state === 'granted') {
+            getCurrentPosition();
+          } else if (permissionStatus.state === 'prompt') {
+            navigator.geolocation.getCurrentPosition(
+              getCurrentPosition,
+              showError
+            );
+          } else {
+            setCoordinates('Geolocation permission denied.');
+            setLoading(false);
+          }
+        });
+    } else if (navigator.geolocation) {
+      getCurrentPosition();
+    } else {
+      setCoordinates('Geolocation is not supported by this browser.');
+      setLoading(false);
+    }
+  }
+
+  function getCurrentPosition() {
+    navigator.geolocation.getCurrentPosition(
+      (function (s) {
+        return function (position) {
+          showPosition(position, s);
+        };
+      })(spotlightCountries),
+      showError
+    );
+  }
+
+  function showPosition(position, spotlightCountries) {
+    console.log('arryspot', spotlightCountries);
+    const latitude = position.coords.latitude;
+    const longitude = position.coords.longitude;
+
+    const url = `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`;
+
+    // Immediately set loading to true when function starts
+    // setLoading(true);
+
+    // Sending a GET request to the Nominatim API
+    fetch(url, spotlightCountries)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('Failed to fetch address');
+        }
+        return response.json();
+      })
+      .then(data => {
+        // Extracting the address from the response
+        const country_code = data?.address?.country_code?.toUpperCase() ?? 'GB';
+
+        // Check if the country code exists in the spotlight countries list
+        const newSpotlightArray = spotlightCountries.map(e =>
+          e.country_code.toUpperCase()
+        );
+        const countryCodenew = newSpotlightArray.includes(country_code)
+          ? country_code
+          : 'GB';
+
+        // Setting the coordinates and address to state
+
+        setCountryCode(country_code);
+
+        setLoading(false);
+      })
+      .catch(error => {
+        console.error('Error', error);
+
+        // Handling any errors
+        setCoordinates('Error fetching address.');
+        setLoading(false);
+      });
+  }
+
+  function showError(error) {
+    switch (error.code) {
+      case error.PERMISSION_DENIED:
+        setCoordinates('User denied the request for Geolocation.');
+        break;
+      case error.POSITION_UNAVAILABLE:
+        setCoordinates('Location information is unavailable.');
+        break;
+      case error.TIMEOUT:
+        setCoordinates('The request to get user location timed out.');
+        break;
+      case error.UNKNOWN_ERROR:
+        setCoordinates('An unknown error occurred.');
+        break;
+      default:
+        setCoordinates('An error occurred.');
+    }
+    setLoading(false);
+  }
 
   const IsHomePage = () => {
     const location = useLocation();
@@ -80,8 +203,6 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
             {' '}
             <img src={logo} className='w-28' />
           </Link>
-         
-          
         </div>
         <nav>
           <ul>
@@ -129,7 +250,7 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
                 <FaCalendarAlt className='mr-3' size={18} />
                 Events
               </NavLink>
-            </li>
+            </li>{' '}
             {seller_type != 'private seller' ? (
               <li className='mb-4'>
                 <NavLink
@@ -143,7 +264,6 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
             ) : (
               ''
             )}
-
             <li className='mb-4'>
               <NavLink
                 to='/contact'
@@ -159,15 +279,54 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
             >
               <FaSignOutAlt className='mr-3' size={18} /> Sign Out
             </li>
+            {/* <li className='mb-4'>
+            
+              <CustomDropdownMenu
+                buttonToOpenMenu={
+                  <>
+                    <img
+                      className='w-10 ms-5 mt-5 h-10 object-contain block'
+                      src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${
+                        countryCode || 'GB'
+                      }.svg`}
+                    />
+                  </>
+                }
+                children={
+                  <CountriesDropdown
+                    setCountryCode={setCountryCode}
+                    dispatch={dispatch}
+                  />
+                }
+              />
+            </li> */}
+            <li className='mb-4  rounded-lg mt-10 p-4 flex items-center'>
+              <CustomDropdownMenu
+                buttonToOpenMenu={
+                  <div className='flex items-center mb-10'>
+                    <img
+                      className='w-10 h-10  object-contain mr-3'
+                      src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${
+                        countryCode || 'GB'
+                      }.svg`}
+                      alt={`Flag for ${countryCode}`}
+                    />
+                    <span className='text-lg text-[#8891B2] rounded-xl'>Select Country</span>
+                  </div>
+                }
+                children={
+                  <CountriesDropdown
+                    setCountryCode={setCountryCode}
+                    dispatch={dispatch}
+                  />
+                }
+              />
+            </li>
           </ul>
-       
         </nav>
         <div className='mt-14 text-white relative flex justify-center'>
-       
-          
           <div className='items-center top-1/2 -translate-y-1/2'>
-           
-          {/* <GoogleTranslate/> */}
+            {/* <GoogleTranslate/> */}
           </div>
         </div>
       </div>

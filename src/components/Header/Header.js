@@ -13,10 +13,8 @@ import {
 import { closeModal } from '../../utils/ModalOpeningClosingFunctions.js';
 import { fetchOptions } from '../../utils/fetch/fetchData.js';
 import { isUserLoggedIn } from '../../utils/isLoggedIn.js';
-import CustomDropdownMenu from '../CustomDropdownMenu.js';
 import FeedbackModal from '../Feedback/FeedbackModal.js';
 import Modal from '../Modal.js';
-import CountriesDropdown from './CountriesDropdown.js';
 const Header = ({ menuState, setMenuState }) => {
   const { selectedCategory } = useContext(AuthContext);
   const { country } = useContext(AuthContext);
@@ -44,12 +42,6 @@ const Header = ({ menuState, setMenuState }) => {
       setCountryCode(country.countryCode);
     }
   }, [country]);
-
-  // useEffect(() => {
-  //   if (!localStorage.getItem('localcountry')) {
-  //     requestGeolocationPermission();
-  //   }
-  // }, []);
 
   useEffect(() => {
     if (!localStorage.getItem('selectedCountry')) {
@@ -441,13 +433,13 @@ const Header = ({ menuState, setMenuState }) => {
               {adminNotifications?.length > 0 && (
                 <Link to='/adminAlerts'>
                   <div
-                    className='p-2'
+                    className='sm:w-10 w-8 p-1'
                     style={{
                       backgroundColor: 'rgba(0,0,200,0.1)',
                       borderRadius: 7,
                     }}
                   >
-                    <img src={adminAlertsIcon} className='sm:w-6 w-4' />
+                    <img src={adminAlertsIcon} className='sm:w-10 w-8' />
                   </div>
                 </Link>
               )}
