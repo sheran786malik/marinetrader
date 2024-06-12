@@ -8,7 +8,7 @@ import notificationIcon from './Notifications.svg';
 // import notificationIcon from './Notifications.png';
 import premiumSearchResult from './Premium.png';
 import standardSearchResult from './Standard.png';
-import adminAlertsIcon from './admin-alerts.png';
+import adminAlertsIcon from '../assets/icons/megaphone.svg';
 import adsImage from './ads.png';
 import bars from './bars.png';
 import boatBg from './boat-bg.png';

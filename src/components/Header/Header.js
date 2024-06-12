@@ -399,9 +399,11 @@ const Header = ({ menuState, setMenuState }) => {
                     </p>
                   </Link>
 
-                  <p className='w-[24px] h-[18px] border rounded-full mt-0 ml-1 text-[10px] text-[#FFFFFF] bg-[#FF4A6B] flex justify-center items-center leading-none'>
-                    {data ? data.length : 0}
-                  </p>
+                  {data?.length > 0 && (
+                    <p className='w-[24px] h-[18px] border rounded-full mt-0 ml-1 text-[10px] text-[#FFFFFF] bg-[#FF4A6B] flex justify-center items-center leading-none'>
+                      {data.length}
+                    </p>
+                  )}
                 </div>
                 {/* {data && data.length > 0 ? (
                   data.map((offer, index) => (
@@ -417,7 +419,7 @@ const Header = ({ menuState, setMenuState }) => {
                 to='/selling'
                 className='bg-[#0D1A8B] text-white text-sm sm:text-base hidden lg:block rounded-md py-2 px-5'
               >
-                + Add New Advert
+                Advertise a {selectedCategory?.name || 'Watercraft+'}
               </Link>
               <Link to='/notifications'>
                 <img
@@ -435,7 +437,7 @@ const Header = ({ menuState, setMenuState }) => {
                   <div
                     className='sm:w-10 w-8 p-1'
                     style={{
-                      backgroundColor: 'rgba(0,0,200,0.1)',
+                      backgroundColor: '',
                       borderRadius: 7,
                     }}
                   >
@@ -467,7 +469,7 @@ const Header = ({ menuState, setMenuState }) => {
                 to='/register'
                 className='bg-[#0D1A8B] text-white text-sm sm:text-base  rounded-md py-2 px-5'
               >
-                Sell A {selectedCategory?.name || 'Boat +'}
+                Advertise a {selectedCategory?.name || 'Watercraft+'}
               </Link>
             </div>
           )}

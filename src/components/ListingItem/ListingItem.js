@@ -161,8 +161,8 @@ const ListingItem = ({ itemData }) => {
           advert_package?.name?.toLowerCase() === 'featured'
             ? 'bg-[#f1fbfb] border-4 border-[#05cfd0]'
             : advert_package?.name?.toLowerCase() === 'premium'
-            ? 'bg-[#fff] border-1 border-[#000]'
-            : 'bg-[#fff] border-1 border-[#000]'
+            ? 'bg-[#fff] border-2  box-shadow: [shadow-offset-x] [shadow-offset-y] [blur-radius] [spread-radius] [color]'
+            : 'bg-[#fff] border-2  box-shadow: [shadow-offset-x] [shadow-offset-y] [blur-radius] [spread-radius] [color]'
         } rounded-lg block mt-5 md:mt-10`}
       >
         <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>

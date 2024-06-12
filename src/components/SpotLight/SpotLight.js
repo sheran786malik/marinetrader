@@ -163,32 +163,33 @@ const SpotLight = () => {
                       Brands
                     </p>
                   </div>
-                  <div>
+                  {/* <div>
                     <p className='text-[#0D1A8B] border-b hidden	border-[#0D1A8B]'>
                       View All Brands
                     </p>
-                  </div>
+                  </div> */}
                 </div>
 
-                <div className='flex justify-start items-start sm:overflow-x-auto overflow-x-scroll my-10'>
-                  {ConmakeName.map((makeItem, index) => (
-                    <div key={index} className='flex justify-start items-start'>
-                      <Link
-                        to={handleFormSubmit({
-                          make: makeItem.id,
-                          model: makeItem.model,
-                          type: makeItem.type,
-                          condition: makeItem.condition,
-                          year: makeItem.year,
-                        })}
-                        className='w-[70px] h-[70px] md:w-[90px] md:h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center m-2'
-                      >
-                        <p className='font-semibold text-[#11133D] md:text-base text-nowrap truncate text-ellipsis overflow-hidden'>
-                          {makeItem.name}
-                        </p>
-                      </Link>
-                    </div>
-                  ))}
+                {/* <div className='flex justify-start items-start sm:overflow-x-auto overflow-x-scroll my-10'> */}
+                <div className='flex justify-start items-start sm:overflow-x-auto my-10'>
+                {ConmakeName.slice(0, 15).map((makeItem, index) => (
+  <div key={index} className='flex justify-start items-start'>
+    <Link
+      to={handleFormSubmit({
+        make: makeItem.id,
+        model: makeItem.model,
+        type: makeItem.type,
+        condition: makeItem.condition,
+        year: makeItem.year,
+      })}
+      className='w-[70px] h-[70px] md:w-[90px] md:h-[90px] rounded-full bg-[#E0DEEE] flex justify-center items-center m-2'
+    >
+      <p className='font-semibold text-[#11133D] md:text-base text-nowrap truncate text-ellipsis overflow-hidden'>
+        {makeItem.name}
+      </p>
+    </Link>
+  </div>
+))}
                 </div>
               </>
             )}
