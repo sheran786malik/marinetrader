@@ -137,6 +137,20 @@ const ListingItem = ({ itemData }) => {
   // };
   return (
     <>
+      {/* <Link
+        key={id}
+        to={`/listings/${category?.slug}/${make?.name}-${model?.name.replace(
+          /\s+/g,
+          '-'
+        )}-${year}/${id}`}
+        className={`${
+          advert_package?.name?.toLowerCase() === 'featured'
+            ? 'bg-[#f1fbfb] border-4 border-[#008080]'
+            : advert_package?.name?.toLowerCase() === 'premium'
+            ? 'bg-[#f1fbfb] border-4 border-[#008080]'
+            : 'bg-[#F9FBFE] border-4 border-[#F9FBFE]'
+        } rounded-lg block mt-5 md:mt-10`}
+      > */}
       <Link
         key={id}
         to={`/listings/${category?.slug}/${make?.name}-${model?.name.replace(
@@ -145,10 +159,10 @@ const ListingItem = ({ itemData }) => {
         )}-${year}/${id}`}
         className={`${
           advert_package?.name?.toLowerCase() === 'featured'
-            ? 'bg-[#FEF9EE] border-4 border-[#FFB800]'
+            ? 'bg-[#f1fbfb] border-4 border-[#05cfd0]'
             : advert_package?.name?.toLowerCase() === 'premium'
-            ? 'bg-[#f1fbfb] border-4 border-[#008080]'
-            : 'bg-[#F9FBFE] border-4 border-[#F9FBFE]'
+            ? 'bg-[#fff]'
+            : 'bg-[#fff] '
         } rounded-lg block mt-5 md:mt-10`}
       >
         <div className='flex flex-col lg:flex-row rounded-lg w-[100%]'>
@@ -229,7 +243,7 @@ const ListingItem = ({ itemData }) => {
                 );
               })}
             </Slider>
-            {advert_package?.name?.toLowerCase() === 'featured' && (
+            {advert_package?.name?.toLowerCase() === 'featured'   && (
               <img
                 src={featuredRevert}
                 className='w-[437px] h-[324px] object-cover rounded-lg absolute right-0 hidden'
@@ -256,9 +270,9 @@ const ListingItem = ({ itemData }) => {
                     className={`lg:py-2 ps:2 md:ps-0 lg:px-8 lg:rounded-bl-[35px] lg:rounded-tl-[0px]
                     ${
                       advert_package?.name?.toLowerCase() === 'featured'
-                        ? 'lg:bg-[#FFB800]'
+                        ? 'lg:bg-[#05cfd0]'
                         : advert_package?.name?.toLowerCase() === 'premium'
-                        ? 'lg:bg-[#008080]'
+                        ? 'lg:bg-[#00000]'
                         : 'bg-transparent'
                     }`}
                   >
@@ -410,7 +424,7 @@ const ListingItem = ({ itemData }) => {
             <hr className='bg-[#F1E5CA] border-[1px] w-[100%] mt-auto mx-auto lg:pe-4' />
             <div className='flex-col md:flex-row py-2 md:px-0 flex justify-between items-start md:w-full'>
               <>
-                {advert_package?.name?.toLowerCase() != 'featured' ? (
+                {advert_package?.name?.toLowerCase() != 'featured' && advert_package?.name?.toLowerCase() != 'premium' ? (
                   ''
                 ) : (
                   <>
