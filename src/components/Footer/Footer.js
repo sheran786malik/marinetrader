@@ -15,6 +15,9 @@ const Footer = () => {
   const [countryCode, setCountryCode] = useState(
     JSON.parse(localStorage.getItem('selectedCountry'))?.countryCode || 'GB'
   );
+  const [countryName, setCountryName] = useState(
+    JSON.parse(localStorage.getItem('selectedCountry'))?.countryName || 'United Kingdom'
+  );
   const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -95,6 +98,7 @@ const Footer = () => {
       .then(data => {
         // Extracting the address from the response
         const country_code = data?.address?.country_code?.toUpperCase() ?? 'GB';
+        const country_name = data?.address?.country ?? 'United Kingdom';
 
         // Check if the country code exists in the spotlight countries list
         const newSpotlightArray = spotlightCountries.map(e =>
@@ -107,6 +111,7 @@ const Footer = () => {
         // Setting the coordinates and address to state
 
         setCountryCode(country_code);
+        setCountryName(country_name);
 
         setLoading(false);
       })
@@ -246,7 +251,7 @@ const Footer = () => {
                         alt={`Flag for ${countryCode}`}
                       />
                       <span className='text-lg text-[#8891B2] rounded-xl'>
-                        Select Country
+                      {countryName}
                       </span>
                     </div>
                   }
