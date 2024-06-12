@@ -47,9 +47,11 @@ import sailboatIcon from './sailboat.svg';
 import selected from './selected.png';
 import sliderImage from './slider-image.png';
 import {
-  default as fishingIcon,
   default as smallcraftIcon,
 } from './smallcraft.svg';
+import {
+  default as fishingIcon,
+} from './fishing.svg';
 import sortIcon from './sort-icon.png';
 import speakerIcon from './speaker.png';
 import stackIcon from './stack-icon.png';
