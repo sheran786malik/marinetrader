@@ -425,7 +425,7 @@ const Header = ({ menuState, setMenuState }) => {
                 to='/selling'
                 className='bg-[#0D1A8B] text-white text-sm sm:text-base hidden lg:block rounded-md py-2 px-5'
               >
-                + Add New Advert
+                Advertise a {selectedCategory?.name || 'Watercraft+'}
               </Link>
               <Link to='/notifications'>
                 <img
@@ -443,7 +443,7 @@ const Header = ({ menuState, setMenuState }) => {
                   <div
                     className='p-2'
                     style={{
-                      backgroundColor: 'rgba(0,0,200,0.1)',
+                      backgroundColor: '',
                       borderRadius: 7,
                     }}
                   >
@@ -475,7 +475,7 @@ const Header = ({ menuState, setMenuState }) => {
                 to='/register'
                 className='bg-[#0D1A8B] text-white text-sm sm:text-base  rounded-md py-2 px-5'
               >
-                Sell A {selectedCategory?.name || 'Boat +'}
+                Advertise a {selectedCategory?.name || 'Watercraft+'}
               </Link>
             </div>
           )}

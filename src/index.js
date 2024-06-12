@@ -22,13 +22,13 @@ export const categoriesList = [
   "Non Motor",
 ];
 
-export const smallBoats = ["jetski", "non-motor", "rib", "small-craft"];
+export const smallBoats = ["Jetski", "Non-Motor", "Rib", "Small Craft"];
 export const bigBoats = [
-  "fishing",
-  "boat-home",
-  "sail-boat",
-  "yacht",
-  "commercial",
+  "Fishing",
+  "Booat hHome",
+  "Sail Boat",
+  "Yacht",
+  "Commercial",
 ];
 
 export const advertPackages = ["Basic", "Standard", "Premium", "Featured"];
