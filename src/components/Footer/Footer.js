@@ -204,7 +204,7 @@ const Footer = () => {
                         alt={`Flag for ${countryCode}`}
                       />
                       <span className='text-lg text-[#FFFFFF] rounded-xl'>
-                        {countryName}
+                        {countryCode}
                       </span>
                     </div>
                   }
