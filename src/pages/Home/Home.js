@@ -106,7 +106,7 @@ const HomePage = () => {
         <div className='container mx-auto'>
           <div className='flex flex-col items-center text-center space-y-4'>
             <p className='md:text-[46px] text-[25px] font-bold text-[#11133D]'>
-              Selling Your Boat is as Easy as
+              Selling Your Watercraft is as Easy as
             </p>
             <p className='md:text-[15px] text-[10px]   text-center text[#696E9D]'>
               Follow these simple steps to list your boat and connect with

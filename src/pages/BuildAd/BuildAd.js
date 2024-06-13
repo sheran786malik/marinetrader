@@ -55,6 +55,7 @@ const BuildAd = () => {
     deleted_video,
     user,
   } = useContext(AuthContext);
+  console.log("Category is",selectedCategory)
 
   const { seller_type } = Object(user);
 

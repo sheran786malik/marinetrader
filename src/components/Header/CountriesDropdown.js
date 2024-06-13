@@ -28,7 +28,8 @@ const CountriesDropdown = ({ setCountryCode, dispatch }) => {
     'https://purecatamphetamine.github.io/country-flag-icons/3x2/';
 
   return (
-    <div className='absolute z-[100] max-h-80 overflow-y-auto bg-white custom-shadow rounded-lg px-2 pt-2 min-w-48 sm:right-0'>
+    // <div className='absolute z-50 max-h-80 overflow-y-auto bg-white shadow-lg rounded-lg px-4 py-2 min-w-xs sm:right-0 lg:right-0'>
+    <div className='absolute'>
       {spotlightCountries.map(({ name, country_code }) => (
         <div
           key={name}
