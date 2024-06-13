@@ -574,7 +574,7 @@ const PaymentSummary = ({
         </div>
         <div className="border-[#E8E8E8] border-y-2 py-3 mt-7">
           <div className=" flex items-center justify-between mt-2">
-            <p className="text-[#696E9D]">SubTotal:</p>
+            <p className="text-[#696E9D]">Subtotal:</p>
             <p className="text-[#11133D] font-semibold">{`${
               currency?.symbol
             }${Number(
