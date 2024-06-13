@@ -19,6 +19,7 @@ import {
   SERVER_BASE_URL,
   advertPackages,
   bigBoats,
+  bigBoatsSlug,
   categoriesList,
 } from "../..";
 import { useFormikContext } from "formik";
@@ -28,7 +29,7 @@ import axios from "axios";
 const ItemDescriptionStep2 = ({ isEditMode }) => {
   const { selectedCategory, conditions, makes, types, dispatch, refresh } =
     useContext(AuthContext);
-
+console.log("selectedCategoryslug",selectedCategory);
   const [showDetails, setShowDetails] = useState(true);
   const [showDimensions, setShowDimensions] = useState(true);
   const [showPerformance, setShowPerformance] = useState(true);
@@ -428,8 +429,8 @@ const ItemDescriptionStep2 = ({ isEditMode }) => {
             }
           />
         </div>
-        {bigBoats.includes(
-          selectedCategory?.name?.toLowerCase().replace(/\s+/g, "-")
+        {bigBoatsSlug.includes(
+          selectedCategory?.slug
         ) ? (
           <>
             <div className="flex sm:flex-row flex-col  gap-4">
@@ -663,8 +664,8 @@ const ItemDescriptionStep2 = ({ isEditMode }) => {
           ""
         )}
 
-        {bigBoats.includes(
-          selectedCategory?.name?.toLowerCase().replace(/\s+/g, "-")
+        {bigBoatsSlug.includes(
+          selectedCategory?.slug
         ) ? (
           ""
         ) : (
@@ -721,8 +722,8 @@ const ItemDescriptionStep2 = ({ isEditMode }) => {
             />
           </div>
         )}
-        {bigBoats.includes(
-          selectedCategory?.name?.toLowerCase().replace(/\s+/g, "-")
+        {bigBoatsSlug.includes(
+          selectedCategory?.slug
         ) ? (
           ""
         ) : (
@@ -782,8 +783,8 @@ const ItemDescriptionStep2 = ({ isEditMode }) => {
             />
           </div>
         )}
-        {bigBoats.includes(
-          selectedCategory?.name?.toLowerCase().replace(/\s+/g, "-")
+        {bigBoatsSlug.includes(
+          selectedCategory?.slug
         ) ? (
           ""
         ) : (
@@ -843,8 +844,8 @@ const ItemDescriptionStep2 = ({ isEditMode }) => {
             />
           </div>
         )}
-        {bigBoats.includes(
-          selectedCategory?.name?.toLowerCase().replace(/\s+/g, "-")
+        {bigBoatsSlug.includes(
+          selectedCategory?.slug
         ) ? (
           <>
             <div className="flex sm:flex-row flex-col  gap-4">
@@ -932,8 +933,8 @@ const ItemDescriptionStep2 = ({ isEditMode }) => {
           ""
         )}
       </div>
-      {bigBoats.includes(
-        selectedCategory?.name?.toLowerCase().replace(/\s+/g, "-")
+      {bigBoatsSlug.includes(
+        selectedCategory?.slug
       ) ? (
         <>
           <ContentToggle
@@ -1155,8 +1156,8 @@ const ItemDescriptionStep2 = ({ isEditMode }) => {
       ) : (
         ""
       )}
-      {bigBoats.includes(
-        selectedCategory?.name?.toLowerCase().replace(/\s+/g, "-")
+      {bigBoatsSlug.includes(
+        selectedCategory?.slug
       ) ? (
         <>
           <ContentToggle

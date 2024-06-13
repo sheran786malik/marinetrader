@@ -149,6 +149,8 @@ const CategoryList = ({
   //   defaultSelectedCategory ||
   //     (propCategories.length > 0 ? [propCategories[initialCategory]] : [])
   // );
+
+  console.log('selectedCategoriesslug', setSelectedCategories);
   const categoryIcons = {
     jetski: jetskiIcon,
     'boat-home': boatHomeIcon,
@@ -173,10 +175,25 @@ const CategoryList = ({
     const selectedCategoryId = categories.find(
       cat => cat.slug === category
     )?.id;
-    onCategoryClick({ name: category, id: selectedCategoryId });
+    const selectedCategorySlug = categories.find(
+      cat => cat.slug === category
+    )?.slug;
+
+    console.log('5142dsd', categories);
+
+    console.log('selectedCategoryId', selectedCategoryId);
+    onCategoryClick({
+      name: category,
+      id: selectedCategoryId,
+      slug: selectedCategorySlug,
+    });
     dispatch({
       type: 'SELECTED_CATEGORY',
-      payload: { name: category, id: selectedCategoryId },
+      payload: {
+        name: category,
+        id: selectedCategoryId,
+        slug: selectedCategorySlug,
+      },
     });
   };
 
@@ -210,6 +227,7 @@ const CategoryList = ({
     } else {
       const arr = [selectedCategory?.name.toLowerCase().replace(/\s+/g, '-')];
       setSelectedCategories(arr);
+      console.log('5142dsd', selectedCategory);
     }
   }, [selectedCategory]);
 

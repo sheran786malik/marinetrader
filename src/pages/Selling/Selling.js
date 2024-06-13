@@ -105,7 +105,7 @@ export default function Selling() {
               activeCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px]  mt-2 bg-[#0D1A8B] border rounded-full flex justify-center items-center'
               unActiveCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
               onCategoryChange={category => {
-                console.log(category);
+                console.log("sliug",category);
                 setHasListing(false);
               }}
               onCategoryClick={() => {}}
