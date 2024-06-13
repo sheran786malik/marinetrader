@@ -570,7 +570,7 @@ const BuildAd = () => {
                       onClick={() => {
                         handleSubmit(values);
                       }}
-                      disabled={spinner}
+                      // disabled={spinner}
                       className={`bg-[#0D1A8B] hover:bg-[#0a1dbd] text-white p-3 rounded-md inline-block text-center sm:w-28 w-full  ${
                         isValid
                           ? "opacity-100"

@@ -149,7 +149,7 @@ const Footer = () => {
     <footer className='bg-[#11133D] text-white'>
       <div className='smallLg:px-24 px-5 mx-auto flex lg:flex-row flex-col smallLg:py-20 py-10 gap-4 justify-between'>
         {/* Column 1 */}
-        <div className='w-full lg:w-1/4 mb-4 sm:mb-0 text-left'>
+        <div className='w-full lg:w-1/2 mb-4 sm:mb-0 text-left'>
           <img src={whiteLogo} alt='Logo' className='mb-4 w-32' />
           <p className='text-sm leading-loose'>
             MarineTrader is a website designed for boat sellers to list and
@@ -163,43 +163,26 @@ const Footer = () => {
           <h4 className='text-lg font-semibold mb-6'>Quick Links</h4>
           <ul className='list-none'>
             <li>
-              <Link>Home</Link>
-            </li>
-            <li className='mt-4'>
-              <Link>About</Link>
-            </li>
-            <li className='mt-4'>
-              <Link>Service</Link>
-            </li>
-            <li className='mt-4'>
-              <Link>Contact</Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* Column 3 */}
-        <div className='w-full sm:w-1/2 md:w-1/4 lg:w-1/12 mb-4 sm:mb-0'>
-          <h4 className='text-lg font-semibold mb-6'>Coming soon</h4>
-          <ul className='list-none'>
-            <li>
-              <Link>Watercraft</Link>
+              <Link>Selling</Link>
             </li>
             <li className='mt-4'>
               <Link>Directory</Link>
             </li>
             <li className='mt-4'>
-              <Link>Events</Link>
+              <Link>News</Link>
             </li>
             <li className='mt-4'>
-              <Link>News</Link>
+              <Link>Events</Link>
             </li>
           </ul>
         </div>
 
+      
+
         {/* Column 4 */}
       </div>
       <div className='flex md:flex-row flex-col md:items-center justify-between smallLg:px-24 px-5 py-7 border-t-[1px] border-white'>
-        <p className='md:order-[0] order-1'>© 2023 Copyright Marine Trader</p>
+        <p className='md:order-[0] order-1'>© 2024 Copyright Marine Trader</p>
         <div className='md:flex-row flex flex-col items-center gap-5 md:justify-normal justify-between md:mb-0 mb-7'>
           <div className='flex md:flex-row  gap-3 pt-2'>
             <Link>Privacy</Link>
