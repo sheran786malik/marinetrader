@@ -303,15 +303,15 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
             <li className='mb-4  rounded-lg mt-10 p-4 flex items-center'>
               <CustomDropdownMenu
                 buttonToOpenMenu={
-                  <div className='flex items-center mb-10'>
+                  <div className='flex items-center mb-10 '>
                     <img
-                      className='w-10 h-10  object-contain mr-3'
+                      className='w-10 h-10 object-cover mr-3'
                       src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${
                         countryCode || 'GB'
                       }.svg`}
                       alt={`Flag for ${countryCode}`}
                     />
-                    <span className='text-lg text-[#8891B2] rounded-xl'>Select Country</span>
+                    <span className='text-lg text-[#8891B2] rounded-xl'>{countryCode}</span>
                   </div>
                 }
                 children={

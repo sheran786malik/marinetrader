@@ -27,16 +27,21 @@ const HomePage = () => {
   return (
     <BuyerLayout>
       {selectedCategory && (
+          <div
+          // className='category-menu overflow-x-auto sm:block hidden mt-8'
+          className='category-menu block sm:overflow-x-auto overflow-x-scroll'
+        >
         <CategoryList
-          className='flex flex-nowrap justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 sm:px-10 px-2 mt-3 sm:mb-6 smallLg:w-auto w-[900px]'
-          activeCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
-          unActiveCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
-          onCategoryChange={category => {
+           className='flex flex-nowrap lg:flex overflow-x-scroll justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 px-2 mt-3 smallLg:w-auto w-[900px]'
+           activeCategory='md:w-[90px] md:h-[90px] w-[70px] h-[70px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+           unActiveCategory='md:w-[70px] md:h-[70px] w-[60px] h-[60px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+            onCategoryChange={category => {
             console.log(category);
           }}
           onCategoryClick={() => {}}
           categories={categories}
         />
+        </div>
       )}
       <>
       
@@ -49,15 +54,15 @@ const HomePage = () => {
             className='category-menu block sm:overflow-x-auto overflow-x-scroll mt-8'
           >
             <CategoryList
-              className='flex flex-nowrap justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 sm:px-10 px-2 mt-3 sm:mb-6 smallLg:w-auto w-[900px]'
-              activeCategory='w-[85px] h-[85px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
-              unActiveCategory='w-[85px] h-[85px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
-              onCategoryChange={category => {
-                console.log(category);
-              }}
-              onCategoryClick={() => {}}
-              categories={categories}
-            />
+           className='flex flex-nowrap lg:flex overflow-x-scroll justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 px-2 mt-3 smallLg:w-auto w-[900px]'
+           activeCategory='md:w-[90px] md:h-[90px] w-[70px] h-[70px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+           unActiveCategory='md:w-[70px] md:h-[70px] w-[60px] h-[60px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+            onCategoryChange={category => {
+            console.log(category);
+          }}
+          onCategoryClick={() => {}}
+          categories={categories}
+        />
           </div>
         </>
       )}
@@ -101,7 +106,7 @@ const HomePage = () => {
         <div className='container mx-auto'>
           <div className='flex flex-col items-center text-center space-y-4'>
             <p className='md:text-[46px] text-[25px] font-bold text-[#11133D]'>
-              Selling Your Boat is as Easy as
+              Selling Your Watercraft is as Easy as
             </p>
             <p className='md:text-[15px] text-[10px]   text-center text[#696E9D]'>
               Follow these simple steps to list your boat and connect with

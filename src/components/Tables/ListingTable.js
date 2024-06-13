@@ -434,9 +434,9 @@ const ListingTable = ({
                         </div>
                         <p className="text-[#8891B2] font-medium mt-4">
                           {" "}
-                          Ad Expires Date:{" "}
+                          Category:{" "}
                           <span className="text-[#696E9D] font-semibold">
-                            {expire_date}
+                            {category?.name}
                           </span>
                         </p>
                         {/* <td className="py-4 px-4">{packageName}</td> */}
