@@ -27,16 +27,21 @@ const HomePage = () => {
   return (
     <BuyerLayout>
       {selectedCategory && (
+          <div
+          // className='category-menu overflow-x-auto sm:block hidden mt-8'
+          className='category-menu block sm:overflow-x-auto overflow-x-scroll'
+        >
         <CategoryList
-          className='flex flex-nowrap justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 sm:px-10 px-2 mt-3 sm:mb-6 smallLg:w-auto w-[900px]'
-          activeCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
-          unActiveCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+          className='flex flex-nowrap sm:overflow-x-auto overflow-x-scroll justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 sm:px-10 px-2 mt-3 sm:mb-6 smallLg:w-auto w-[900px]'
+          activeCategory='md:w-[40px] md:h-[40px] w-[70px] h-[70px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+          unActiveCategory='md:w-[30px] md:h-[30px] w-[60px] h-[60px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
           onCategoryChange={category => {
             console.log(category);
           }}
           onCategoryClick={() => {}}
           categories={categories}
         />
+        </div>
       )}
       <>
       
