@@ -1,6 +1,7 @@
 import React from "react";
 import Skeleton from "react-loading-skeleton";
 import { Link } from "react-router-dom";
+import { notificationIcon } from "../../assets";
 
 const PackageMessage = ({
   image,
@@ -13,6 +14,7 @@ const PackageMessage = ({
   linkClass,
   onClick,
 }) => {
+  console.log(content)
   return (
     <div className={className}>
       <div className="flex items-center gap-3">
