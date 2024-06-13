@@ -119,21 +119,33 @@ const ContactUs = () => {
                       </>
                     )}
                   </div>
-                  <div className='mt-6'>
+                  <div className='mt-1'>
                     <p className=' font-semibold'>Enquiry Information</p>
                     <p className=' text-sm font-semibold mt-7'>
                       Select Category
                     </p>
-                    <div className='category-menu overflow-x-auto '>
+                   
+{/* 
+                    <CategoryList
+           className='flex flex-nowrap lg:flex overflow-x-scroll justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 px-2 mt-3 smallLg:w-auto w-[900px]'
+           activeCategory='md:w-[90px] md:h-[90px] w-[70px] h-[70px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+           unActiveCategory='md:w-[70px] md:h-[70px] w-[60px] h-[60px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+            onCategoryChange={category => {
+            console.log(category);
+          }}
+          onCategoryClick={() => {}}
+          categories={categories}
+        /> */}
+
+<div className='category-menu overflow-x-auto '>
                       <CategoryList
                         initialCategory={-1}
-                        className='lg:grid lg:px-0 sm:px-4 pr-4  2xl:grid-cols-5 lg:grid-cols-4 flex justify-between flex-wrap  sm:py-2 place-items-center mt-5 gap-x-6 gap-y-4 smallLg:w-auto w-[900px]  bg-white border-2 rounded-lg border-[#D9DFF5]
-              '
-                        // activeCategory="border-b-4 border-[#0D1A8B] py-3"
-                        // unActiveCategory="py-3"
-                        activeCategory='w-[90px] h-[90px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
-                        unActiveCategory='w-[90px] h-[90px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
-                        onCategoryChange={category => {
+                        className='flex flex-wrap justify-center pt-5 md:justify-between md:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white sm:px-4 pl-1 mt-3 sm:mb-6 border-2 rounded-lg border-[#D9DFF5] items-center'
+                        // activeCategory="border-b-4 border-[#0D1A8B] py-4"
+                        // unActiveCategory="py-4"
+                        activeCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px]  mt-2 bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+                        unActiveCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+                             onCategoryChange={category => {
                           setFieldValue('category', selectedCategory?.id);
                         }}
                         onCategoryClick={() => {}}
@@ -152,7 +164,7 @@ const ContactUs = () => {
                       </p>
                     </label>
                     <p className=' text-sm font-semibold mt-7'>
-                      Please Select the Inquiry Type
+                      Please Select the Enquiry Type
                     </p>
                     <div className='grid md:grid-cols-3 grid-cols-1 gap-4 text-sm mt-4'>
                       {inquiryTypes.map(({ name, id }) => {

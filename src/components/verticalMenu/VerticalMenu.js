@@ -224,7 +224,7 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
                 Selling
               </NavLink>
             </li>
-            <li className='mb-4'>
+            {/* <li className='mb-4'>
               <NavLink
                 to='/directory'
                 className='flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200'
@@ -232,8 +232,8 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
                 <FaAddressBook className='mr-3' size={18} />
                 Directory
               </NavLink>
-            </li>
-            <li className='mb-4'>
+            </li> */}
+            {/* <li className='mb-4'>
               <NavLink
                 to='/news'
                 className='flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200'
@@ -241,8 +241,8 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
                 <FaNewspaper className='mr-3' size={18} />
                 News
               </NavLink>
-            </li>
-            <li className='mb-4'>
+            </li> */}
+            {/* <li className='mb-4'>
               <NavLink
                 to='/events'
                 className='flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200'
@@ -250,7 +250,7 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
                 <FaCalendarAlt className='mr-3' size={18} />
                 Events
               </NavLink>
-            </li>{' '}
+            </li>{' '} */}
             {seller_type != 'private seller' ? (
               <li className='mb-4'>
                 <NavLink
