@@ -32,10 +32,10 @@ const HomePage = () => {
           className='category-menu block sm:overflow-x-auto overflow-x-scroll'
         >
         <CategoryList
-          className='flex flex-nowrap sm:overflow-x-auto overflow-x-scroll justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 sm:px-10 px-2 mt-3 sm:mb-6 smallLg:w-auto w-[900px]'
-          activeCategory='md:w-[40px] md:h-[40px] w-[70px] h-[70px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
-          unActiveCategory='md:w-[30px] md:h-[30px] w-[60px] h-[60px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
-          onCategoryChange={category => {
+           className='flex flex-nowrap lg:flex overflow-x-scroll justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 px-2 mt-3 smallLg:w-auto w-[900px]'
+           activeCategory='md:w-[90px] md:h-[90px] w-[70px] h-[70px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+           unActiveCategory='md:w-[70px] md:h-[70px] w-[60px] h-[60px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+            onCategoryChange={category => {
             console.log(category);
           }}
           onCategoryClick={() => {}}
@@ -54,15 +54,15 @@ const HomePage = () => {
             className='category-menu block sm:overflow-x-auto overflow-x-scroll mt-8'
           >
             <CategoryList
-              className='flex flex-nowrap justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 sm:px-10 px-2 mt-3 sm:mb-6 smallLg:w-auto w-[900px]'
-              activeCategory='w-[85px] h-[85px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
-              unActiveCategory='w-[85px] h-[85px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
-              onCategoryChange={category => {
-                console.log(category);
-              }}
-              onCategoryClick={() => {}}
-              categories={categories}
-            />
+           className='flex flex-nowrap lg:flex overflow-x-scroll justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 px-2 mt-3 smallLg:w-auto w-[900px]'
+           activeCategory='md:w-[90px] md:h-[90px] w-[70px] h-[70px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+           unActiveCategory='md:w-[70px] md:h-[70px] w-[60px] h-[60px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+            onCategoryChange={category => {
+            console.log(category);
+          }}
+          onCategoryClick={() => {}}
+          categories={categories}
+        />
           </div>
         </>
       )}

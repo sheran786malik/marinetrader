@@ -3,7 +3,7 @@ module.exports = {
   content: ["./src/**/*.{html,js}"],
   theme: {
     screens: {
-      extraSm: "400px",
+      extraSm: "300px",
       sm: "640px",
       md: "768px",
       smallLg: "900px",
