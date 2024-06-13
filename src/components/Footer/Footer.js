@@ -3,8 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { AuthContext } from '../../Context/AuthContext.js';
 import { whiteLogo } from '../../assets';
 import { isUserLoggedIn } from '../../utils/isLoggedIn.js';
-import CustomDropdownMenu from '../CustomDropdownMenu.js';
-import CountriesDropdown from '../Header/CountriesDropdown.js';
+import CustomFooterDropdownMenu from '../CustomFooterDropdownMenu.js';
+import FooterCountriesDropdown from '../Header/FooterCountriesDropdown.js';
 const Footer = () => {
   const [loading, setLoading] = useState(true);
   const { user, dispatch } = useContext(AuthContext);
@@ -16,7 +16,8 @@ const Footer = () => {
     JSON.parse(localStorage.getItem('selectedCountry'))?.countryCode || 'GB'
   );
   const [countryName, setCountryName] = useState(
-    JSON.parse(localStorage.getItem('selectedCountry'))?.countryName || 'United Kingdom'
+    JSON.parse(localStorage.getItem('selectedCountry'))?.countryName ||
+      'United Kingdom'
   );
   const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -199,48 +200,17 @@ const Footer = () => {
       </div>
       <div className='flex md:flex-row flex-col md:items-center justify-between smallLg:px-24 px-5 py-7 border-t-[1px] border-white'>
         <p className='md:order-[0] order-1'>© 2023 Copyright Marine Trader</p>
-        <div className='flex items-center gap-5 md:justify-normal justify-between md:mb-0 mb-7'>
+        <div className='md:flex-row flex flex-col items-center gap-5 md:justify-normal justify-between md:mb-0 mb-7'>
           <div className='flex md:flex-row  gap-3 pt-2'>
             <Link>Privacy</Link>
             <Link>Terms Of Services</Link>
           </div>
-          <div className='relative inline-block mr-7'>
-            {/* <div className="flex items-center gap-7 ">
-              <button
-                onClick={toggleLanguageDropdown}
-                className="flex items-center space-x-2 focus:outline-none"
-              >
-                <FaGlobe size={20} color="#fff" />
-                <FaChevronDown size={12} color="#696E9D" />
-              </button>
-              <button
-                onClick={toggleLanguageDropdown}
-                className="flex items-center space-x-2 focus:outline-none"
-              >
-                <img src={flagUsa} className="w-6" />
-                <FaChevronDown size={12} color="#696E9D" />
-              </button>
-            </div> */}
-
-            {/* {languageDropdownOpen && (
-              <div className="absolute w-max mt-2 -top-28 -left-20 bg-white text-black border rounded shadow-lg">
-                <button className="py-2 px-3 flex items-center">
-                  {" "}
-                  <img src={flagUsa} className="w-6 mr-3" />
-                  English
-                </button>
-                <button className="py-2 px-3 flex items-center">
-                  {" "}
-                  <img src={flagUsa} className="w-6 mr-3" />
-                  French
-                </button>
-              </div>
-            )} */}
+          <div className='relative md:my-0 my-10 inline-block mr-7'>
             {isLogged ? (
               <></>
             ) : (
               <div className='h-[30px] w-[200px] md:my-0'>
-                <CustomDropdownMenu
+                <CustomFooterDropdownMenu
                   buttonToOpenMenu={
                     <div className='flex items-center'>
                       <img
@@ -250,13 +220,13 @@ const Footer = () => {
                         }.svg`}
                         alt={`Flag for ${countryCode}`}
                       />
-                      <span className='text-lg text-[#8891B2] rounded-xl'>
-                      {countryName}
+                      <span className='text-lg text-[#FFFFFF] rounded-xl'>
+                        {countryName}
                       </span>
                     </div>
                   }
                   children={
-                    <CountriesDropdown
+                    <FooterCountriesDropdown
                       setCountryCode={setCountryCode}
                       dispatch={dispatch}
                     />
