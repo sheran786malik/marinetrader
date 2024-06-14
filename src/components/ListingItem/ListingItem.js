@@ -9,27 +9,28 @@ import axios from 'axios';
 import { GetCountries } from 'react-country-state-city/dist/cjs';
 import { BiDroplet } from 'react-icons/bi';
 import { CiDeliveryTruck } from 'react-icons/ci';
-import {
-  FaChevronLeft,
-  FaChevronRight,
-  FaHandHoldingUsd,
-  FaTools,
-} from 'react-icons/fa';
+import
+  {
+    FaChevronLeft,
+    FaChevronRight,
+    FaHandHoldingUsd,
+    FaTools,
+  } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { SERVER_BASE_URL } from '../..';
 import { AuthContext } from '../../Context/AuthContext';
 import { featuredRevert } from '../../assets';
-import {
-  closeModal,
-  openModal,
-} from '../../utils/ModalOpeningClosingFunctions';
+import
+  {
+    closeModal,
+    openModal,
+  } from '../../utils/ModalOpeningClosingFunctions';
 import { makeOfferValidationSchema } from '../../utils/ValidationSchema';
 import MakeOfferForm from '../ItemDetailsPage/MakeOfferForm';
 import Modal from '../Modal';
 
 const ListingItem = ({ itemData }) => {
-
   const sliderSettings = {
     infinite: false,
     speed: 500,
@@ -173,7 +174,6 @@ const ListingItem = ({ itemData }) => {
                   <div className='' key={id}>
                     {/* <div className='h-[220px] md:w-full lg:w-[437px] overflow-hidden rounded-lg'> */}
                     <div className='h-[220px] md:w-full  overflow-hidden rounded-lg'>
-                    
                       <img
                         className='w-full h-full max-w-full max-h-full object-cover lg:p-0 lg:rounded-none p-2 rounded-2xl'
                         src={image}
@@ -245,7 +245,7 @@ const ListingItem = ({ itemData }) => {
                 );
               })}
             </Slider>
-            {advert_package?.name?.toLowerCase() === 'featured'   && (
+            {advert_package?.name?.toLowerCase() === 'featured' && (
               <img
                 src={featuredRevert}
                 className='w-[437px] h-[324px] object-cover rounded-lg absolute right-0 hidden'
@@ -279,7 +279,7 @@ const ListingItem = ({ itemData }) => {
                     }`}
                   >
                     <p
-                      className={`text-[20px] font-normal ${
+                      className={`text-[20px] font-normal flex flex-col justify-start items-sart ${
                         advert_package?.name?.toLowerCase() === 'featured'
                           ? 'text-[#000] lg:text-[#FFFFFF]'
                           : advert_package?.name?.toLowerCase() === 'premium'
@@ -291,8 +291,19 @@ const ListingItem = ({ itemData }) => {
                         Number(price) *
                           currencyRates[currency?.currency_code] || price
                       ).toFixed(2)}`}
+                      <span
+                        className={`text-[10px] -mt-2 -ms-7 mb-4 font-normal ${
+                          advert_package?.name?.toLowerCase() === 'featured'
+                            ? 'text-[#696E9D] lg:text-[#FFFFFF]'
+                            : advert_package?.name?.toLowerCase() === 'premium'
+                            ? 'text-[#696E9D] lg:text-[#FFFFFF] '
+                            : 'text-[#696E9D] lg:text-[#0D1A8B]'
+                        }`}
+                      >
+                        {tax?.value ? `Tax: ${tax.value}%` : 'Non Taxable'}
+                      </span>
                     </p>
-                    <p
+                    {/* <p
                       className={`text-[10px] font-normal ${
                         advert_package?.name?.toLowerCase() === 'featured'
                           ? 'text-[#696E9D] lg:text-[#FFFFFF]'
@@ -301,8 +312,7 @@ const ListingItem = ({ itemData }) => {
                           : 'text-[#696E9D] lg:text-[#0D1A8B]'
                       }`}
                     >
-                      {tax?.value ? `Tax: ${tax.value}%` : 'Non Taxable'}
-                    </p>
+                    </p> */}
                   </button>
                 )}
               </div>
@@ -363,7 +373,7 @@ const ListingItem = ({ itemData }) => {
                     </p>
                   </div>
                 </div>
-                <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
+                <div className='flex justify-start ms-3 md:ms-0 items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
                     src='/ListingCard/Frame (1).svg'
                     alt=''
@@ -426,7 +436,8 @@ const ListingItem = ({ itemData }) => {
             <hr className='bg-[#F1E5CA] border-[1px] w-[100%] mt-auto mx-auto lg:pe-4' />
             <div className='flex-col md:flex-row py-2 md:px-0 flex justify-between items-start md:w-full'>
               <>
-                {advert_package?.name?.toLowerCase() != 'featured' && advert_package?.name?.toLowerCase() != 'premium' ? (
+                {advert_package?.name?.toLowerCase() != 'featured' &&
+                advert_package?.name?.toLowerCase() != 'premium' ? (
                   ''
                 ) : (
                   <>

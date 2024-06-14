@@ -147,12 +147,12 @@ const ItemDetailPage = () => {
 
           <div className='w-[95%]  flex justify-between items-center'>
             <div>
-              <p className='text-2xl font-semibold text-[#11133D]'>
+              <p className='text-lg md:text-2xl font-semibold text-[#11133D]'>
                 {advert.title}
               </p>{' '}
-              <p className='text-xs font-semibold text-[#696E9D]'>
-                {advert.sub_title}
-              </p>
+              <p className='text-xs md:block hidden -me-8 md:-me-0 font-semibold text-[#696E9D]'>
+              {advert.sub_title}
+            </p>
             </div>
             <div className='flex gap-1 xl:hidden items-center'>
               <p className='text-[#11133D] font-semibold sm:text-4xl text-2xl'>
@@ -164,7 +164,7 @@ const ItemDetailPage = () => {
                   ? `Tax: ${advert.tax.value}%`
                   : 'Non Taxable'}
               </p> */}
-              <p className='top-0 -right-12'>
+              <p className='top-0 -right-12 md:-right-0'>
                 {advert?.trailers == 'yes' ? (
                   <GiSailboat color='#1CBF73' size={35} />
                 ) : advert?.trailers == 'no' ? (
@@ -175,7 +175,12 @@ const ItemDetailPage = () => {
               </p>
             </div>
           </div>
-
+          <div className='w-11/12 text-end '>
+            {' '}
+            <p className='text-xs md:hidden block -me-8 md:-me-0 font-semibold text-[#696E9D]'>
+              {advert.sub_title}
+            </p>
+          </div>
           {price_type == '1' ? (
             <div className='sm:hidden block'>
               <OfferSectionHeader advert={advert} />
