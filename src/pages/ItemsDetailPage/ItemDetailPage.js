@@ -147,37 +147,37 @@ const ItemDetailPage = () => {
 
           <div className='w-[95%]  flex justify-between items-center'>
             <div>
-              <p className='text-lg md:text-2xl font-semibold text-[#11133D]'>
+              <p className='text-lg -mt-5 md:-mt-0 md:text-2xl font-semibold text-[#11133D]'>
                 {advert.title}
               </p>{' '}
-              <p className='text-xs md:block hidden -me-8 md:-me-0 font-semibold text-[#696E9D]'>
-              {advert.sub_title}
-            </p>
+              <p className='text-xs md:block hidden  -me-8 md:-me-0 font-semibold text-[#696E9D]'>
+                {advert.sub_title}
+              </p>
             </div>
-            <div className='flex gap-1 xl:hidden items-center'>
-              <p className='text-[#11133D] font-semibold sm:text-4xl text-2xl'>
+            <div className='flex flex-col justify-start xl:hidden items-start'>
+              <p className='text-[#11133D] flex font-semibold sm:text-4xl text-2xl'>
                 {advert?.currency?.symbol}
                 {advert?.price}
+                <span className='top-0 -right-12 md:-right-0'>
+                  {advert?.trailers == 'yes' ? (
+                    <GiSailboat color='#1CBF73' size={35} />
+                  ) : advert?.trailers == 'no' ? (
+                    <img src={noTrailer} className='w-10' />
+                  ) : (
+                    <GiSailboat color='#FFB800' size={35} />
+                  )}
+                </span>
               </p>
-              {/* <p className='text-[#696E9D] text-sm mt-2'>
+              <p className='text-[#696E9D] -mt-2 md:-mt-0 text-sm'>
                 {advert?.tax?.value
                   ? `Tax: ${advert.tax.value}%`
                   : 'Non Taxable'}
-              </p> */}
-              <p className='top-0 -right-12 md:-right-0'>
-                {advert?.trailers == 'yes' ? (
-                  <GiSailboat color='#1CBF73' size={35} />
-                ) : advert?.trailers == 'no' ? (
-                  <img src={noTrailer} className='w-10' />
-                ) : (
-                  <GiSailboat color='#FFB800' size={35} />
-                )}
               </p>
             </div>
           </div>
-          <div className='w-11/12 text-end '>
+          <div className='w-11/12 text-start '>
             {' '}
-            <p className='text-xs md:hidden block -me-8 md:-me-0 font-semibold text-[#696E9D]'>
+            <p className='text-xs md:hidden block -mt-5 md:-mt-0 -me-8 md:-me-0 font-semibold text-[#696E9D]'>
               {advert.sub_title}
             </p>
           </div>
