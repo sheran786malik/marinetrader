@@ -11,12 +11,11 @@ import SearchFilter from '../../components/ListingItem/SearchFilter';
 import SortingOptionsMenu from '../../components/SortingOptionsMenu';
 import CategoryList from '../../components/categoryList/CategoryList.js';
 import LoadingWrapper from '../../utils/LoadingWrapper';
-
-
-import {
-  handleSortByDate,
-  handleSortByPrice,
-} from '../../utils/SortingFunctions';
+import
+  {
+    handleSortByDate,
+    handleSortByPrice,
+  } from '../../utils/SortingFunctions';
 
 const ListPage = () => {
   const { categories } = useContext(AuthContext);

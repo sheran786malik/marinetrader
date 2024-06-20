@@ -9,23 +9,21 @@ import axios from 'axios';
 import { GetCountries } from 'react-country-state-city/dist/cjs';
 import { BiDroplet } from 'react-icons/bi';
 import { CiDeliveryTruck } from 'react-icons/ci';
-import
-  {
-    FaChevronLeft,
-    FaChevronRight,
-    FaHandHoldingUsd,
-    FaTools,
-  } from 'react-icons/fa';
+import {
+  FaChevronLeft,
+  FaChevronRight,
+  FaHandHoldingUsd,
+  FaTools,
+} from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { SERVER_BASE_URL } from '../..';
 import { AuthContext } from '../../Context/AuthContext';
 import { featuredRevert } from '../../assets';
-import
-  {
-    closeModal,
-    openModal,
-  } from '../../utils/ModalOpeningClosingFunctions';
+import {
+  closeModal,
+  openModal,
+} from '../../utils/ModalOpeningClosingFunctions';
 import { makeOfferValidationSchema } from '../../utils/ValidationSchema';
 import MakeOfferForm from '../ItemDetailsPage/MakeOfferForm';
 import Modal from '../Modal';
@@ -550,6 +548,7 @@ const ListingItem = ({ itemData }) => {
             </div>
           </div>
         </div>
+        
       </Link>
 
       <Modal

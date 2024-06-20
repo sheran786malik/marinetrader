@@ -5,7 +5,8 @@ import Dashboard from '../pages/Dashboard/Dashboard';
 import Directory from '../pages/Directory/Directory';
 import Events from '../pages/Events/Events';
 import Home from '../pages/Home/Home';
-import ItemDetailPage from '../pages/ItemsDetailPage/ItemDetailPage';
+import AddReport from '../pages/ItemsDetailPage/AddReport.js';
+import ItemDetailPage from '../pages/ItemsDetailPage/ItemDetailPage.js';
 import ListPage from '../pages/ListPage/ListPage';
 import Login from '../pages/Login/Login';
 import News from '../pages/News/News';
@@ -35,6 +36,11 @@ export const routes = [
   {
     path: '/listings/:category/:title/:id',
     element: <ItemDetailPage />,
+    isAuthRequired: false,
+  },
+  {
+    path: '/AddReport',
+    element: <AddReport />,
     isAuthRequired: false,
   },
   {
