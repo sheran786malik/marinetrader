@@ -15,13 +15,15 @@ import SwiperSlider from './SwiperSlider';
 
 import axios from 'axios';
 import { GiSailboat } from 'react-icons/gi';
+import Slider from 'react-slick';
 import { Tooltip } from 'react-tooltip';
 import { SERVER_BASE_URL } from '../..';
 import { AuthContext } from '../../Context/AuthContext';
-import { noTrailer } from '../../assets';
+import { noTrailer, userProfile } from '../../assets';
 import HomeHeading from '../../components/HomeHeading';
 import SpotLightListings from '../../components/SpotLightListings/SpotLightListings';
 import LoadingWrapper from '../../utils/LoadingWrapper';
+import { convertTimestampToMonthYear } from '../../utils/TimeStampConverter';
 import { getOneAdvert } from '../../utils/fetch/fetchData';
 import MakeOfferSection from './MakeOfferSection';
 import OfferSectionHeader from './OfferSectionHeader';
@@ -220,6 +222,53 @@ const ItemDetailPage = () => {
   const handleDetailedReasonChange = e => {
     setDetailedReason(e.target.value);
   };
+
+  // ModalCard Data
+  const [nav1, setNav1] = useState(null);
+  const [slider1, setSlider1] = useState(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    setNav1(slider1);
+  }, [slider1]);
+
+  const settings = {
+    speed: 1000,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    infinite: false,
+    onReInit: () => setCurrentSlide(slider1?.innerSlider.state.currentSlide),
+    autoplaySpeed: 1000,
+    Arrow: false,
+    lazyLoad: true,
+    asNavFor: '.slider-nav',
+    // nextArrow: <FaChevronRight color='#fff' />,
+    // prevArrow: <FaChevronLeft color='#fff' />,
+  };
+  const thumbSetting = {
+    speed: 1000,
+    slidesToShow: 6,
+    slidesToScroll: 1,
+    infinite: false,
+  };
+  const [spinner, setSpinner] = useState(false);
+  const [showFacilities, setShowFacilities] = useState(true);
+  const [countries, setCountries] = useState([]);
+
+  const {
+    currency_id,
+    user,
+    finance_available,
+    warranty,
+    water_test_facility,
+    part_exchange_available,
+  } = Object(advert);
+  const { image_field, created_at, user_name, city, main_picture } =
+    Object(user);
+  function getCountry(countryName) {
+    const country = countries.find(country => country?.id == countryName);
+    return country;
+  }
   return (
     <LoadingWrapper
       loading={loading}
@@ -393,94 +442,147 @@ const ItemDetailPage = () => {
           {showModal ? (
             <>
               <div className='justify-center items-center flex my-10 overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none'>
-                <div className='relative w-full my-10 mx-auto max-w-3xl md:max-w-lg'>
+                <div className='relative w-full my-10 mx-auto max-w-3xl'>
                   <br />
                   <div className='bg-white rounded-lg shadow-lg overflow-hidden'>
                     {/* Modal Header */}
 
                     {/* Modal Body */}
                     <br />
-                    <div className='p-4 mt-56'>
-                      <div>
-                        {/* {searchedListings.length == 0 ? (
-                          <div>No Listing Found</div>
-                        ) : (
-                          searchedListings?.map((listing, index) => {
-                            return (
-                              <ListingItem key={index} itemData={listing} />
-                            );
-                          })
-                        )} */}
+                    <br />
+                    <br />
+                    <br />
+                    <div className='p-4'>
+                      <br />
+                      <br />
+                      <br />
+                      <div className='flex flex-col lg:flex-row rounded-lg w-[100%]  border p-2'>
+                        <div className='bg-center bg-no-repeat rounded-lg w-full lg:w-[300px] overflow-hidden'>
+                          <Slider
+                            className='main-slider'
+                            {...settings}
+                            asNavFor={nav1}
+                            ref={slider => setSlider1(slider)}
+                          >
+                            {advert?.images?.map((item, idx) => (
+                              <div key={item.id}>
+                                <img
+                                  className='w-full  object-cover'
+                                  src={item.image}
+                                  alt={item.alt}
+                                />
+                              </div>
+                            ))}
+                          </Slider>
+                        </div>
+                        <div className='flex flex-col  justify-start items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0'>
+                          <div className='flex justify-between lg:items-center w-full mt-0 md:mt-4 lg:mt-0'>
+                            <div className='flex justify-between items-center w-full'>
+                              <div>
+                                <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]'>
+                                  {advert.title}
+                                </p>
+                              </div>
+
+                              <div className='flex items-center'>
+                                <p className='mt-3'>
+                                  {advert?.currency?.symbol}
+                                  {advert?.price}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className='lg:w-[90%] ms-0 md:ms-0 w-full'>
+                            <div className='flex flex-wwrap justify-start lg:justify-between items-center w-full'>
+                              <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
+                                <img
+                                  src='/ListingCard/manufacturer-svgrepo-com 1.svg'
+                                  alt=''
+                                  className='w-[20px] h-[20px] hidden md:block'
+                                />
+                                <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
+                                  <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
+                                    Make
+                                  </p>
+                                  <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal '>
+                                    {make?.name}
+                                  </p>
+                                </div>
+                              </div>
+                              <div className='flex justify-start mx-auto sm:mx-0 items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
+                                <img
+                                  src='/ListingCard/shoppingmode.svg'
+                                  alt=''
+                                  className='w-[20px] h-[20px] hidden md:block'
+                                />
+                                <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5 w-full overflow-hidden'>
+                                  <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
+                                    Model
+                                  </p>
+                                  <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal overflow-hidden overflow-ellipsis'>
+                                    {model?.name && model.name.length > 7
+                                      ? `${model.name.slice(0, 5)}...`
+                                      : model?.name}
+                                  </p>
+                                </div>
+                              </div>
+                              <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
+                                <img
+                                  src='/ListingCard/Frame.svg'
+                                  alt=''
+                                  className='w-[20px] h-[20px] hidden md:block'
+                                />
+                                <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
+                                  <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
+                                    Condition
+                                  </p>
+                                  <p className='text-[#696E9D] text-[10px]  lg:text-[15px] font-normal'>
+                                    {condition?.name}
+                                  </p>
+                                </div>
+                              </div>
+                              <div className='flex justify-start ms-3 md:ms-0 items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
+                                <img
+                                  src='/ListingCard/Frame (1).svg'
+                                  alt=''
+                                  className='w-[20px] h-[20px] hidden md:block'
+                                />
+                                <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
+                                  <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
+                                    Year
+                                  </p>
+                                  <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal'>
+                                    {year}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <hr className='bg-[#F1E5CA] border-[1px] w-[100%] mt-2 mx-auto lg:pe-4' />
+
+                          <div className='flex gap-4 items-center '>
+                            <img
+                              src={image_field || main_picture || userProfile}
+                              className='rounded-lg w-[40px] h-[40px] object-cover'
+                            />
+                            <div>
+                              <p className='text-[#11133D] font-semibold'>
+                                {user_name}
+                              </p>
+                              <p className='text-sm text-[#696E9D]'>
+                                Member Since{' '}
+                                {convertTimestampToMonthYear(created_at)}
+                              </p>
+                              <p className='text-[#11133D] font-semibold text-sm'>
+                                {city}, {getCountry(country)?.name}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
                       </div>
 
                       <div className='mt-6'>
-                        {/* <form>
-                          <div className='mb-4'>
-                            <label
-                              htmlFor='report-category'
-                              className='block text-gray-700 mb-2'
-                            >
-                              Report category
-                            </label>
-                            <select
-                              id='report-category'
-                              name='report-category'
-                              className='w-full border border-gray-300 rounded-md p-2'
-                            >
-                              <option value='copyright'>
-                                Copyright and trademark
-                              </option>
-                              <option value='listing'>Listing practices</option>
-                              <option value='price-gouging'>
-                                Price gouging
-                              </option>
-                              <option value='restricted-items'>
-                                Prohibited and restricted items
-                              </option>
-                            </select>
-                          </div>
-                          <div className='mb-4'>
-                            <label
-                              htmlFor='report-reason'
-                              className='block text-gray-700 mb-2'
-                            >
-                              Reason for report
-                            </label>
-                            <select
-                              id='report-reason'
-                              name='report-reason'
-                              className='w-full border border-gray-300 rounded-md p-2'
-                            >
-                              <option value='intellectual-property'>
-                                eBay item infringes on intellectual property
-                                rights
-                              </option>
-                            </select>
-                          </div>{' '}
-                          <div className='mb-4'>
-                            <label
-                              htmlFor='report-reason'
-                              className='block text-gray-700 mb-2'
-                            >
-                              Detailed Reason
-                            </label>
-                            <select
-                              id='report-reason'
-                              name='report-reason'
-                              className='w-full border border-gray-300 rounded-md p-2'
-                            >
-                              <option value='intellectual-property'>
-                                Select From A Detailed Reporting Reason
-                              </option>
-                            </select>
-                          </div>
-                          <button
-                            type='submit'
-                            className='w-full bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600'
-                          >
-                            Continue
-                          </button>
-                        </form> */}
                         <form>
                           <div className='mb-4'>
                             <label
