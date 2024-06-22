@@ -27,6 +27,8 @@ import { convertTimestampToMonthYear } from '../../utils/TimeStampConverter';
 import { getOneAdvert } from '../../utils/fetch/fetchData';
 import MakeOfferSection from './MakeOfferSection';
 import OfferSectionHeader from './OfferSectionHeader';
+
+import Mark from '../../assets/mark.png'
 const optionsData = {
   category: {
     copyright: 'Copyright and trademark',
@@ -316,6 +318,13 @@ const ItemDetailPage = () => {
               <p className='text-xs md:block hidden  -me-8 md:-me-0 font-semibold text-[#696E9D]'>
                 {advert.sub_title}
               </p>
+              <button
+            className='  text-white active:bg-[#8389c2]  font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150'
+            type='button'
+            onClick={() => setShowModal(true)}
+          >
+            <img src={Mark} />
+          </button>
             </div>
             <div className='flex flex-col justify-start xl:hidden items-start'>
               <p className='text-[#11133D] flex font-semibold sm:text-4xl text-2xl'>
@@ -323,7 +332,9 @@ const ItemDetailPage = () => {
                 {advert?.price}
                 <span className='top-0 -right-12 md:-right-0'>
                   {advert?.trailers == 'yes' ? (
+
                     <GiSailboat color='#1CBF73' size={35} />
+                    
                   ) : advert?.trailers == 'no' ? (
                     <img src={noTrailer} className='w-10' />
                   ) : (
@@ -382,13 +393,7 @@ const ItemDetailPage = () => {
               ''
             )}
           </div>
-          <button
-            className='bg-[#0d1a8b]  text-white active:bg-[#8389c2]  font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150'
-            type='button'
-            onClick={() => setShowModal(true)}
-          >
-            Add Report
-          </button>
+          
 
           <div className='mt-28 mb-10'>
             <HomeHeading heading='More Like This' />
@@ -450,30 +455,33 @@ const ItemDetailPage = () => {
                     {/* Modal Body */}
                     <br />
                     <br />
-                    <br />
-                    <br />
                     <div className='p-4'>
+                    <HomeHeading heading='Report this ad' />
                       <br />
-                      <br />
-                      <br />
+                      
                       <div className='flex flex-col lg:flex-row rounded-lg w-[100%]  border p-2'>
+                       
                         <div className='bg-center bg-no-repeat rounded-lg w-full lg:w-[300px] overflow-hidden'>
                           <Slider
                             className='main-slider'
                             {...settings}
                             asNavFor={nav1}
                             ref={slider => setSlider1(slider)}
-                          >
+                          > <div className='h-[150px] md:w-full  overflow-hidden rounded-lg'>
+                         
                             {advert?.images?.map((item, idx) => (
                               <div key={item.id}>
                                 <img
-                                  className='w-full  object-cover'
+                                  className='w-full h-full object-cover'
                                   src={item.image}
                                   alt={item.alt}
                                 />
                               </div>
                             ))}
+                            
+                        </div>
                           </Slider>
+                          
                         </div>
                         <div className='flex flex-col  justify-start items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0'>
                           <div className='flex justify-between lg:items-center w-full mt-0 md:mt-4 lg:mt-0'>
@@ -483,6 +491,7 @@ const ItemDetailPage = () => {
                                   {advert.title}
                                 </p>
                               </div>
+                              
 
                               <div className='flex items-center'>
                                 <p className='mt-3'>
@@ -492,6 +501,7 @@ const ItemDetailPage = () => {
                               </div>
                             </div>
                           </div>
+                          
 
                           <div className='lg:w-[90%] ms-0 md:ms-0 w-full'>
                             <div className='flex flex-wwrap justify-start lg:justify-between items-center w-full'>
