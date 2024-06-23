@@ -3,7 +3,7 @@ import {
   FaArrowLeft,
   FaClipboardList,
   FaSearch,
-  FaVideo,
+  FaVideo
 } from 'react-icons/fa';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import BuyerLayout from '../../components/BuyerLayout/BuyerLayout';
@@ -12,9 +12,7 @@ import ItemOverview from './ItemOverview';
 import ItemVideos from './ItemVideos';
 import Specifications from './Specifications';
 import SwiperSlider from './SwiperSlider';
-
 import axios from 'axios';
-
 import Slider from 'react-slick';
 import { Tooltip } from 'react-tooltip';
 import { SERVER_BASE_URL } from '../..';
@@ -27,65 +25,10 @@ import { convertTimestampToMonthYear } from '../../utils/TimeStampConverter';
 import { getOneAdvert } from '../../utils/fetch/fetchData';
 import MakeOfferSection from './MakeOfferSection';
 import OfferSectionHeader from './OfferSectionHeader';
+import GreenTrailer from '../../assets/greenTrailer.png';
 
-import Mark from '../../assets/mark.png'
-import GreenTrailer from '../../assets/greenTrailer.png'
 
-const optionsData = {
-
-  category: {
-    copyright: 'Copyright and trademark',
-    listing: 'Listing practices',
-    priceGouging: 'Price gouging',
-    restrictedItems: 'Prohibited and restricted items',
-  },
-  reason: {
-    copyright: [
-      {
-        value: 'intellectual-property',
-        label: 'eBay item infringes on intellectual property rights',
-      },
-      { value: 'trademark-violation', label: 'Trademark violation' },
-    ],
-    listing: [
-      { value: 'misleading-listing', label: 'Misleading listing' },
-      { value: 'false-information', label: 'False information' },
-    ],
-    priceGouging: [
-      { value: 'unfair-pricing', label: 'Unfair pricing' },
-      { value: 'price-manipulation', label: 'Price manipulation' },
-    ],
-    restrictedItems: [
-      { value: 'prohibited-items', label: 'Prohibited items' },
-      { value: 'restricted-items', label: 'Restricted items' },
-    ],
-  },
-  detailedReason: {
-    'intellectual-property': [
-      { value: 'patent-issue', label: 'Patent issue' },
-      { value: 'copyright-issue', label: 'Copyright issue' },
-    ],
-    'trademark-violation': [
-      { value: 'brand-infringement', label: 'Brand infringement' },
-    ],
-    'misleading-listing': [
-      { value: 'false-description', label: 'False description' },
-      { value: 'hidden-details', label: 'Hidden details' },
-    ],
-    'false-information': [
-      { value: 'incorrect-specs', label: 'Incorrect specifications' },
-    ],
-    'unfair-pricing': [{ value: 'price-hike', label: 'Price hike' }],
-    'price-manipulation': [
-      { value: 'market-manipulation', label: 'Market manipulation' },
-    ],
-    'prohibited-items': [{ value: 'illegal-items', label: 'Illegal items' }],
-    'restricted-items': [
-      { value: 'hazardous-materials', label: 'Hazardous materials' },
-    ],
-  },
-};
-const ItemDetailPage = () => {
+export const ItemDetailPage = () => {
   const navigate = useNavigate();
   const [selectedTab, setSelectedTab] = useState('itemOverview');
   const [advert, setAdvert] = useState([]);
@@ -135,6 +78,61 @@ const ItemDetailPage = () => {
     fetchSimilarListings();
   }, [category]);
 
+   const optionsData = {
+
+    category: {
+      copyright: 'Copyright and trademark',
+      listing: 'Listing practices',
+      priceGouging: 'Price gouging',
+      restrictedItems: 'Prohibited and restricted items',
+    },
+    reason: {
+      copyright: [
+        {
+          value: 'intellectual-property',
+          label: 'eBay item infringes on intellectual property rights',
+        },
+        { value: 'trademark-violation', label: 'Trademark violation' },
+      ],
+      listing: [
+        { value: 'misleading-listing', label: 'Misleading listing' },
+        { value: 'false-information', label: 'False information' },
+      ],
+      priceGouging: [
+        { value: 'unfair-pricing', label: 'Unfair pricing' },
+        { value: 'price-manipulation', label: 'Price manipulation' },
+      ],
+      restrictedItems: [
+        { value: 'prohibited-items', label: 'Prohibited items' },
+        { value: 'restricted-items', label: 'Restricted items' },
+      ],
+    },
+    detailedReason: {
+      'intellectual-property': [
+        { value: 'patent-issue', label: 'Patent issue' },
+        { value: 'copyright-issue', label: 'Copyright issue' },
+      ],
+      'trademark-violation': [
+        { value: 'brand-infringement', label: 'Brand infringement' },
+      ],
+      'misleading-listing': [
+        { value: 'false-description', label: 'False description' },
+        { value: 'hidden-details', label: 'Hidden details' },
+      ],
+      'false-information': [
+        { value: 'incorrect-specs', label: 'Incorrect specifications' },
+      ],
+      'unfair-pricing': [{ value: 'price-hike', label: 'Price hike' }],
+      'price-manipulation': [
+        { value: 'market-manipulation', label: 'Market manipulation' },
+      ],
+      'prohibited-items': [{ value: 'illegal-items', label: 'Illegal items' }],
+      'restricted-items': [
+        { value: 'hazardous-materials', label: 'Hazardous materials' },
+      ],
+    },
+  };
+
   const sliceListings = similarListings?.slice(0, 4);
   console.log('SimilarListings', similarListings);
 
@@ -170,7 +168,6 @@ const ItemDetailPage = () => {
   console.log('advertNewData', advert);
   // console.log('listing', similarListings);
   // const [ishandleReport, setIsConfirmed] = useState(false);
-
   // const handleReport = () => {
   //   // Set the state to true to show the paragraph
   //   setIsConfirmed(true);
@@ -261,15 +258,9 @@ const ItemDetailPage = () => {
   const [countries, setCountries] = useState([]);
 
   const {
-    currency_id,
-    user,
-    finance_available,
-    warranty,
-    water_test_facility,
-    part_exchange_available,
+    currency_id, user, finance_available, warranty, water_test_facility, part_exchange_available,
   } = Object(advert);
-  const { image_field, created_at, user_name, city, main_picture } =
-    Object(user);
+  const { image_field, created_at, user_name, city, main_picture } = Object(user);
   function getCountry(countryName) {
     const country = countries.find(country => country?.id == countryName);
     return country;
@@ -305,8 +296,7 @@ const ItemDetailPage = () => {
           <Tooltip
             id='my-tooltip-3'
             place='bottom'
-            content='Add To Favourites'
-          />
+            content='Add To Favourites' />
           <button
             className='  text-black font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150'
             type='button'
@@ -316,49 +306,58 @@ const ItemDetailPage = () => {
           </button>
           <Tooltip id='my-tooltip-4' place='bottom' content='Share Now' />
           {/* <p className='text-sm font-semibold text-[#696E9D] mt-3'>
-            {condition?.name}
-          </p> */}
+              {condition?.name}
+            </p> */}
           <SwiperSlider advert={advert} />
 
-          <div className='w-[95%]  flex justify-between items-center'>
+          <div className='w-[100%] flex justify-between items-center'>
             <div>
-              <p className='text-lg -mt-5 md:-mt-0 md:text-2xl font-semibold text-[#11133D]'>
-                {advert.title}
+              <p className='text-lg mt-5 md:-mt-0 md:text-1xl  text-[#11133D]'>
+                {advert.title} | {year}<br></br>
+               <span className='font-semibold text-1xl'>{advert?.currency?.symbol}
+                {advert?.price} {advert?.tax?.value
+                  ? `Tax: ${advert.tax.value}%`
+                  : 'Non Taxable'}</span><br></br>
+                  <span className='text-sm extraSm:block lg:hidden '>{city}</span>
               </p>{' '}
-              <p className='text-xs md:block hidden  -me-8 md:-me-0 font-semibold text-[#696E9D]'>
-                {advert.sub_title}
-              </p>
+              <p className='text-xs md:block hidden -me-8 md:-me-0 font-semibold text-[#696E9D]'>
               
+              </p>
+              {/* <p className='text-xs md:block hidden  -me-8 md:-me-0 font-semibold text-[#696E9D]'>
+                {advert.sub_title}
+              </p> */}
+             
+
             </div>
             <div className='flex flex-col justify-start xl:hidden items-start'>
-              <p className='text-[#11133D] flex font-semibold sm:text-4xl text-2xl'>
+              {/* <p className='text-[#11133D] flex font-semibold sm:text-4xl text-2xl'>
                 {advert?.currency?.symbol}
                 {advert?.price}
                 <span className='top-0 -right-12 md:-right-0'>
                   {advert?.trailers == 'yes' ? (
 
-                  <img src={GreenTrailer} className='w-10' />
-                    
+                    <img src={GreenTrailer} className='w-10' />
+
                   ) : advert?.trailers == 'no' ? (
                     <img src={noTrailer} className='w-10' />
                   ) : (
                     <img src={noTrailer} className='w-10' />
                   )}
                 </span>
-              </p>
-              <p className='text-[#696E9D] -mt-2 md:-mt-0 text-sm'>
+              </p> */}
+              {/* <p className='text-[#696E9D] -mt-2 md:-mt-0 text-sm'>
                 {advert?.tax?.value
                   ? `Tax: ${advert.tax.value}%`
                   : 'Non Taxable'}
-              </p>
+              </p> */}
             </div>
           </div>
-          
+
           <div className='w-11/12 text-start '>
             {' '}
-            <p className='text-xs md:hidden block -mt-5 md:-mt-0 -me-8 md:-me-0 font-semibold text-[#696E9D]'>
+            {/* <p className='text-xs md:hidden block -mt-5 md:-mt-0 -me-8 md:-me-0 font-semibold text-[#696E9D]'>
               {advert.sub_title}
-            </p>
+            </p> */}
           </div>
           {price_type == '1' ? (
             <div className='sm:hidden block'>
@@ -369,17 +368,14 @@ const ItemDetailPage = () => {
           )}
           <div className='flex xl:flex-row flex-col gap-2 md:gap-6 mt-8 items-start '>
             <div
-              className={`${
-                price_type == 'enterInfo' ? 'xl:w-8/12' : 'w-full'
-              }  w-full overflow-x-hidden`}
+              className={`${price_type == 'enterInfo' ? 'xl:w-8/12' : 'w-full'}  w-full overflow-x-hidden`}
             >
               <div className='sm:overflow-x-hidden overflow-x-scroll tabs-div'>
                 <Tabs
                   tabs={tabs}
                   selectedTab={selectedTab}
                   handleTabClick={handleTabClick}
-                  className='sm:text-base text-sm sm:w-full'
-                />
+                  className='sm:text-base text-sm sm:w-full' />
               </div>
               <div className='tab-content xl:px-6 py-10'>
                 {selectedTab === 'itemOverview' && (
@@ -397,7 +393,7 @@ const ItemDetailPage = () => {
               ''
             )}
           </div>
-          
+
 
           <div className='mt-28 mb-10'>
             <HomeHeading heading='More Like This' />
@@ -407,16 +403,7 @@ const ItemDetailPage = () => {
               ) : (
                 sliceListings?.map(
                   ({
-                    id,
-                    title,
-                    price,
-                    user,
-                    category_id,
-                    images,
-                    advert_package_id,
-                    advert_package,
-                    company_logo,
-                    country,
+                    id, title, price, user, category_id, images, advert_package_id, advert_package, company_logo, country,
                   }) => (
                     <SpotLightListings
                       advert={advert}
@@ -433,14 +420,11 @@ const ItemDetailPage = () => {
                       image={images[0]?.image}
                       company_logo={company_logo}
                       country={country}
-                      advertID={
-                        +advert_package_id > 4
-                          ? +advert_package_id - 4
-                          : +advert_package_id - 1
-                      }
+                      advertID={+advert_package_id > 4
+                        ? +advert_package_id - 4
+                        : +advert_package_id - 1}
                       advert_package={advert_package}
-                      setRefresh={setRefresh}
-                    />
+                      setRefresh={setRefresh} />
                   )
                 )
               )}
@@ -460,11 +444,11 @@ const ItemDetailPage = () => {
                     <br />
                     <br />
                     <div className='p-4'>
-                    <HomeHeading heading='Report this ad' />
+                      <HomeHeading heading='Report this ad' />
                       <br />
-                      
+
                       <div className='flex flex-col lg:flex-row rounded-lg w-[100%]  border p-2'>
-                       
+
                         <div className='bg-center bg-no-repeat rounded-lg w-full lg:w-[300px] overflow-hidden'>
                           <Slider
                             className='main-slider'
@@ -472,30 +456,29 @@ const ItemDetailPage = () => {
                             asNavFor={nav1}
                             ref={slider => setSlider1(slider)}
                           > <div className='h-[150px] md:w-full  overflow-hidden rounded-lg'>
-                         
-                            {advert?.images?.map((item, idx) => (
-                              <div key={item.id}>
-                                <img
-                                  className='w-full h-full object-cover'
-                                  src={item.image}
-                                  alt={item.alt}
-                                />
-                              </div>
-                            ))}
-                            
-                        </div>
+
+                              {advert?.images?.map((item, idx) => (
+                                <div key={item.id}>
+                                  <img
+                                    className='w-full h-full object-cover'
+                                    src={item.image}
+                                    alt={item.alt} />
+                                </div>
+                              ))}
+
+                            </div>
                           </Slider>
-                          
+
                         </div>
                         <div className='flex flex-col  justify-start items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0'>
                           <div className='flex justify-between lg:items-center w-full mt-0 md:mt-4 lg:mt-0'>
                             <div className='flex justify-between items-center w-full'>
                               <div>
                                 <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]'>
-                                  {advert.title}
+                                  ` {advert.title} | {advert.year}``
                                 </p>
                               </div>
-                              
+
 
                               <div className='flex items-center'>
                                 <p className='mt-3'>
@@ -505,7 +488,7 @@ const ItemDetailPage = () => {
                               </div>
                             </div>
                           </div>
-                          
+
 
                           <div className='lg:w-[90%] ms-0 md:ms-0 w-full'>
                             <div className='flex flex-wwrap justify-start lg:justify-between items-center w-full'>
@@ -513,8 +496,7 @@ const ItemDetailPage = () => {
                                 <img
                                   src='/ListingCard/manufacturer-svgrepo-com 1.svg'
                                   alt=''
-                                  className='w-[20px] h-[20px] hidden md:block'
-                                />
+                                  className='w-[20px] h-[20px] hidden md:block' />
                                 <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                                   <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                                     Make
@@ -528,8 +510,7 @@ const ItemDetailPage = () => {
                                 <img
                                   src='/ListingCard/shoppingmode.svg'
                                   alt=''
-                                  className='w-[20px] h-[20px] hidden md:block'
-                                />
+                                  className='w-[20px] h-[20px] hidden md:block' />
                                 <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5 w-full overflow-hidden'>
                                   <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                                     Model
@@ -545,8 +526,7 @@ const ItemDetailPage = () => {
                                 <img
                                   src='/ListingCard/Frame.svg'
                                   alt=''
-                                  className='w-[20px] h-[20px] hidden md:block'
-                                />
+                                  className='w-[20px] h-[20px] hidden md:block' />
                                 <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                                   <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                                     Condition
@@ -560,8 +540,7 @@ const ItemDetailPage = () => {
                                 <img
                                   src='/ListingCard/Frame (1).svg'
                                   alt=''
-                                  className='w-[20px] h-[20px] hidden md:block'
-                                />
+                                  className='w-[20px] h-[20px] hidden md:block' />
                                 <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                                   <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                                     Year
@@ -578,8 +557,7 @@ const ItemDetailPage = () => {
                           <div className='flex gap-4 items-center '>
                             <img
                               src={image_field || main_picture || userProfile}
-                              className='rounded-lg w-[40px] h-[40px] object-cover'
-                            />
+                              className='rounded-lg w-[40px] h-[40px] object-cover' />
                             <div>
                               <p className='text-[#11133D] font-semibold'>
                                 {user_name}

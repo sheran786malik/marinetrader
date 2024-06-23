@@ -56,7 +56,7 @@ const SwiperSlider = ({ advert }) => {
           {advert?.images?.map((item, idx) => (
             <div
               key={item.id}
-              className='max-h-[560px]'
+              className='max-h-[560px] w-full'
               onClick={() => openModal(idx)}
             >
               <img
@@ -68,7 +68,7 @@ const SwiperSlider = ({ advert }) => {
           ))}
         </Slider>
         <div className='md:block hidden'>
-          <Slider {...thumbSetting} className='mt-4 thumb-slider'>
+          <Slider {...thumbSetting} className='mt-4 thumb-slider w-full'>
             {advert?.images?.map((item, idx) => (
               <div
                 key={item.id}

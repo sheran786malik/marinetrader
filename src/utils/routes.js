@@ -6,7 +6,7 @@ import Directory from '../pages/Directory/Directory';
 import Events from '../pages/Events/Events';
 import Home from '../pages/Home/Home';
 import AddReport from '../pages/ItemsDetailPage/AddReport.js';
-import ItemDetailPage from '../pages/ItemsDetailPage/ItemDetailPage.js';
+import ItemDetailPage from '../pages/ItemsDetailPage/ItemDetailPage';
 import ListPage from '../pages/ListPage/ListPage';
 import Login from '../pages/Login/Login';
 import News from '../pages/News/News';
