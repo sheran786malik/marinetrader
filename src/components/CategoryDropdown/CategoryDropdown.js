@@ -88,7 +88,7 @@ const CategoryDropdown = ({ onSubmit, category }) => {
                   {/* <option value={selectedCategory?.id}>
                     {selectedCategory?.name || "Select Category"}
                   </option> */}
-                  <option value='0'>Select Category</option>
+                  <option value='0'>any</option>
                   {categories.map(({ name, id }) => {
                     return (
                       <option key={id} value={id}>

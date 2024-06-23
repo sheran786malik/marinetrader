@@ -26,7 +26,7 @@ const SelectDropdown = ({
             className=" w-full text-sm rounded-lg px-2 py-3 text-[#8891B2]"
             name={name}
           >
-            <option>Select a {name}</option>
+            <option>any</option>
             {options.map((option) => (
               <option key={option.id} value={option.id} label={option.name}>
                 {option.name}
@@ -57,7 +57,7 @@ const SelectDropdown = ({
           value={value}
           onChange={onChange}
         >
-          <option value={""}>Select a {name}</option>
+          <option value={""}>any</option>
           {options.map((option) => (
             <option key={option.id} value={option.id} label={option.name}>
               {option.name}

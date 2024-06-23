@@ -24,7 +24,7 @@ export const CategorySelectDropdown = ({
       value={value}
       onChange={onChange}
     >
-      <option value="" label={`Select a ${label.toLowerCase()}`} />
+      <option value="" label='any' />
       {valueAsString
         ? options.map(({ id, name }) => (
             <option key={id} value={name}>
