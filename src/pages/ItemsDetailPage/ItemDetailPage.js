@@ -307,6 +307,13 @@ const ItemDetailPage = () => {
             place='bottom'
             content='Add To Favourites'
           />
+          <button
+            className='  text-black font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150'
+            type='button'
+            onClick={() => setShowModal(true)}
+          >
+            Report This Ad
+          </button>
           <Tooltip id='my-tooltip-4' place='bottom' content='Share Now' />
           {/* <p className='text-sm font-semibold text-[#696E9D] mt-3'>
             {condition?.name}
@@ -321,13 +328,7 @@ const ItemDetailPage = () => {
               <p className='text-xs md:block hidden  -me-8 md:-me-0 font-semibold text-[#696E9D]'>
                 {advert.sub_title}
               </p>
-              <button
-            className='  text-white active:bg-[#8389c2]  font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150'
-            type='button'
-            onClick={() => setShowModal(true)}
-          >
-            <img src={Mark} />
-          </button>
+              
             </div>
             <div className='flex flex-col justify-start xl:hidden items-start'>
               <p className='text-[#11133D] flex font-semibold sm:text-4xl text-2xl'>
@@ -352,7 +353,7 @@ const ItemDetailPage = () => {
               </p>
             </div>
           </div>
-
+          
           <div className='w-11/12 text-start '>
             {' '}
             <p className='text-xs md:hidden block -mt-5 md:-mt-0 -me-8 md:-me-0 font-semibold text-[#696E9D]'>
