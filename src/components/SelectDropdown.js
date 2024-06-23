@@ -60,7 +60,7 @@ const SelectDropdown = ({
           <option value={""}>any</option>
           {options.map((option) => (
             <option key={option.id} value={option.id} label={option.name}>
-              {option.name}
+              `{option.name}`
             </option>
           ))}
         </Field>

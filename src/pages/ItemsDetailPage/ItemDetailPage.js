@@ -14,7 +14,7 @@ import Specifications from './Specifications';
 import SwiperSlider from './SwiperSlider';
 
 import axios from 'axios';
-import { GiSailboat } from 'react-icons/gi';
+
 import Slider from 'react-slick';
 import { Tooltip } from 'react-tooltip';
 import { SERVER_BASE_URL } from '../..';
@@ -29,7 +29,10 @@ import MakeOfferSection from './MakeOfferSection';
 import OfferSectionHeader from './OfferSectionHeader';
 
 import Mark from '../../assets/mark.png'
+import GreenTrailer from '../../assets/greenTrailer.png'
+
 const optionsData = {
+
   category: {
     copyright: 'Copyright and trademark',
     listing: 'Listing practices',
@@ -333,12 +336,12 @@ const ItemDetailPage = () => {
                 <span className='top-0 -right-12 md:-right-0'>
                   {advert?.trailers == 'yes' ? (
 
-                    <GiSailboat color='#1CBF73' size={35} />
+                  <img src={GreenTrailer} className='w-10' />
                     
                   ) : advert?.trailers == 'no' ? (
                     <img src={noTrailer} className='w-10' />
                   ) : (
-                    <GiSailboat color='#FFB800' size={35} />
+                    <img src={noTrailer} className='w-10' />
                   )}
                 </span>
               </p>
@@ -680,7 +683,7 @@ const ItemDetailPage = () => {
                             type='submit'
                             className='w-full bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600'
                           >
-                            Continue
+                            Report now
                           </button>
                         </form>
                       </div>

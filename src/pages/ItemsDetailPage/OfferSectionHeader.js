@@ -3,6 +3,8 @@ import { FaEnvelope, FaPhone } from 'react-icons/fa';
 import { GiSailboat } from 'react-icons/gi';
 import { Tooltip } from 'react-tooltip';
 import { noTrailer } from '../../assets';
+import Mark from '../../assets/mark.png'
+import GreenTrailer from '../../assets/greenTrailer.png'
 
 const OfferSectionHeader = ({ advert, phone_no, email, calling_code }) => {
   console.log(advert);
@@ -17,13 +19,15 @@ const OfferSectionHeader = ({ advert, phone_no, email, calling_code }) => {
           {advert?.tax?.value ? `Tax: ${advert.tax.value}%` : 'Non Taxable'}
         </p>
         <p className='absolute top-3 md:top-0 -right-12'>
-          {advert?.trailers == 'yes' ? (
-            <GiSailboat color='#1CBF73' size={35} />
-          ) : advert?.trailers == 'no' ? (
-            <img src={noTrailer} className='w-10' />
-          ) : (
-            <GiSailboat color='#FFB800' size={35} />
-          )}
+        {advert?.trailers == 'yes' ? (
+
+<img src={GreenTrailer} className='w-10' />
+  
+) : advert?.trailers == 'no' ? (
+  <img src={noTrailer} className='w-10' />
+) : (
+  <img src={noTrailer} className='w-10' />
+)}
         </p>
       </div>
 
