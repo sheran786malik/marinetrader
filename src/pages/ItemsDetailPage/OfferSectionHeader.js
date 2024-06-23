@@ -6,6 +6,8 @@ import { noTrailer } from '../../assets';
 import Mark from '../../assets/mark.png'
 import GreenTrailer from '../../assets/greenTrailer.png'
 
+
+
 const OfferSectionHeader = ({ advert, phone_no, email, calling_code }) => {
   console.log(advert);
   return (
@@ -18,15 +20,17 @@ const OfferSectionHeader = ({ advert, phone_no, email, calling_code }) => {
         <p className='text-[#696E9D] text-sm '>
           {advert?.tax?.value ? `Tax: ${advert.tax.value}%` : 'Non Taxable'}
         </p>
+        <Tooltip id='GreenTooltip' place='bottom' content="Trailer available" />
+        <Tooltip id='NoTrailerTooltip' place='bottom' content="Trailer Sold Separately" />
         <p className=''>
         {advert?.trailers == 'yes' ? (
 
-<img src={GreenTrailer} className='w-10' />
+<img src={GreenTrailer} className='w-10'  data-tooltip-id='GreenTooltip'/>
   
 ) : advert?.trailers == 'no' ? (
-  <img src={noTrailer} className='w-10' />
+  <img src={noTrailer} className='w-10'  data-tooltip-id='NoTrailerTooltip'/>
 ) : (
-  <img src={noTrailer} className='w-10' />
+  <img src={noTrailer} className='w-10' data-tooltip-id='NoTrailerTooltip'/>
 )}
         </p>
       </div>
