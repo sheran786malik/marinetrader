@@ -68,7 +68,7 @@ const SwiperSlider = ({ advert }) => {
           ))}
         </Slider>
         <div className='md:block hidden'>
-          <Slider {...thumbSetting} className='mt-4 thumb-slider w-full'>
+          <Slider {...thumbSetting} className='mt-4 thumb-slider'>
             {advert?.images?.map((item, idx) => (
               <div
                 key={item.id}

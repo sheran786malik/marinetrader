@@ -8,6 +8,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import axios from 'axios';
 import { GetCountries } from 'react-country-state-city/dist/cjs';
 import { BiDroplet } from 'react-icons/bi';
+import { Tooltip } from 'react-tooltip';
 import { CiDeliveryTruck } from 'react-icons/ci';
 import {
   FaChevronLeft,
@@ -64,6 +65,7 @@ const ListingItem = ({ itemData }) => {
     finance_available,
     advert_status,
     tax,
+    currency_id,
   } = Object(itemData);
 
   const { currencyRates, user } = useContext(AuthContext);
@@ -81,9 +83,9 @@ const ListingItem = ({ itemData }) => {
     region,
     user_name,
     seller_type,
-    currency_id,
     calling_code,
   } = Object(listItemUser);
+
 
   const [countries, setCountries] = useState([]);
 
@@ -106,7 +108,7 @@ const ListingItem = ({ itemData }) => {
     currency: currency_id,
     advert: id,
   };
-
+console.log(hours, color)
   const handleFormSubmit = async values => {
     console.log('Form submitted with values:', values);
     setSpinner(true);
@@ -205,8 +207,83 @@ const ListingItem = ({ itemData }) => {
                     <div className='absolute bottom-2 right-2 lg:right-0 lg:bottom-0 mb-2 mr-2'>
                       <div className='flex sm:flex-row flex-col md:gap-1 sm:gap-0 w-full'>
                         <div className='items-center flex justify-between'>
+                          <Tooltip
+                            id='my-tooltip-10'
+                            place='bottom'
+                            content='Finance available'
+                          />
+                           <Tooltip
+                            id='my-tooltip-11'
+                            place='bottom'
+                            content='Warranty'
+                          />
+                           <Tooltip
+                            id='my-tooltip-12'
+                            place='bottom'
+                            content='Water Test Facility Available'
+                          />
+                           <Tooltip
+                            id='my-tooltip-13'
+                            place='bottom'
+                            content='Part Exchange'
+                          />
+
                           <div className='flex items-center justify-center sm:gap-5 gap-4'>
                             {finance_available === 'yes' && (
+                              <FaHandHoldingUsd
+                                data-tooltip-id={'my-tooltip-10'}
+                                size={24}
+                                fill='#FFFFFF'
+                              />
+                            )}
+
+                            {warranty === 'yes' && (
+                              <CiDeliveryTruck
+                                data-tooltip-id={'my-tooltip-11'}
+                                size={30}
+                                fill='#FFFFFF'
+                              />
+                            )}
+                            {water_test_facility === 'yes' && (
+                              <BiDroplet
+                                data-tooltip-id={'my-tooltip-12'}
+                                size={20}
+                                fill='#FFFFFF'
+                              />
+                            )}
+                            {part_exchange_available === 'yes' && (
+                              <FaTools
+                                data-tooltip-id={'my-tooltip-13'}
+                                size={20}
+                                fill='#FFFFFF'
+                              />
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </Slider>
+            {advert_package?.name?.toLowerCase() === 'featured' && (
+              <img
+                src={featuredRevert}
+                className='w-[437px] h-[324px] object-cover rounded-lg absolute right-0 hidden'
+                alt='featured-image'
+              />
+            )}
+          </div>
+
+          <div className='flex flex-col  justify-start items-center lg:items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0'>
+            <div className='flex justify-between lg:items-center w-full mt-0 md:mt-4 lg:mt-0'>
+              <div className='flex flex-row justify-between w-full'>
+                <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]'>
+                  {title}
+                </p>
+{/*                 
+                <div className=''>
+                {finance_available === 'yes' && (
                               <FaHandHoldingUsd
                                 data-tooltip-id={'my-tooltip-9'}
                                 size={24}
@@ -235,29 +312,9 @@ const ListingItem = ({ itemData }) => {
                                 fill='#FFFFFF'
                               />
                             )}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </Slider>
-            {advert_package?.name?.toLowerCase() === 'featured' && (
-              <img
-                src={featuredRevert}
-                className='w-[437px] h-[324px] object-cover rounded-lg absolute right-0 hidden'
-                alt='featured-image'
-              />
-            )}
-          </div>
 
-          <div className='flex flex-col  justify-start items-center lg:items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0'>
-            <div className='flex justify-between lg:items-center w-full mt-0 md:mt-4 lg:mt-0'>
-              <div className=''>
-                <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]'>
-                  {title}
-                </p>
+                </div> */}
+                
               </div>
 
               <div>
@@ -392,14 +449,16 @@ const ListingItem = ({ itemData }) => {
                     alt=''
                     className='w-[20px] h-[20px] hidden md:block'
                   />
-                  <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
+                  {hours? <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                       Hours
                     </p>
-                    <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal'>
+                    <p className='text-[#696E9D] text-[10px]  lg:text-[15px] font-normal'>
                       {hours}
                     </p>
-                  </div>
+                  </div>:""}
+                 
+                  
                 </div>
                 <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
@@ -407,14 +466,15 @@ const ListingItem = ({ itemData }) => {
                     alt=''
                     className='w-[20px] h-[20px] hidden md:block'
                   />
-                  <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
+                  {color?<div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                       Colour
                     </p>
                     <p className='text-[#696E9D]  text-[10px] lg:text-[15px] font-normal'>
                       {color}
                     </p>
-                  </div>
+                  </div>:""}
+                  
                 </div>
               </div>
 
