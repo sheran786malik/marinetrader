@@ -449,14 +449,18 @@ console.log(hours, color)
                     alt=''
                     className='w-[20px] h-[20px] hidden md:block'
                   />
-                  {hours? <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
+                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                       Hours
                     </p>
+                    {hours?
                     <p className='text-[#696E9D] text-[10px]  lg:text-[15px] font-normal'>
                       {hours}
                     </p>
-                  </div>:""}
+                  : <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal'>
+                  Not specified
+                </p>}
+                  </div>
                  
                   
                 </div>
@@ -466,14 +470,18 @@ console.log(hours, color)
                     alt=''
                     className='w-[20px] h-[20px] hidden md:block'
                   />
-                  {color?<div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
+                  <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                       Colour
                     </p>
-                    <p className='text-[#696E9D]  text-[10px] lg:text-[15px] font-normal'>
+                    {color?
+                    <p className='text-[#696E9D] text-[10px]  lg:text-[15px] font-normal'>
                       {color}
                     </p>
-                  </div>:""}
+                  : <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal'>
+                  Not specified
+                </p>}
+                  </div>
                   
                 </div>
               </div>

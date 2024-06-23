@@ -18,7 +18,7 @@ const OfferSectionHeader = ({ advert, phone_no, email, calling_code }) => {
         <p className='text-[#696E9D] text-sm '>
           {advert?.tax?.value ? `Tax: ${advert.tax.value}%` : 'Non Taxable'}
         </p>
-        <p className='absolute top-3 md:top-0 -right-12'>
+        <p className=''>
         {advert?.trailers == 'yes' ? (
 
 <img src={GreenTrailer} className='w-10' />
