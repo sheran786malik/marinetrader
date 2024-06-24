@@ -21,6 +21,7 @@ import CustomDropdownMenu from '../CustomDropdownMenu.js';
 import CountriesDropdown from '../Header/CountriesDropdown.js';
 import Modal from '../Modal';
 import SignOutModal from '../SignOutModal';
+import GoogleTranslate from '../Header/GoogleTranslate';
 const VerticalMenu = ({ menuState, setMenuState }) => {
   const { country } = useContext(AuthContext);
   const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
@@ -325,9 +326,10 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
           </ul>
         </nav>
         <div className='mt-14 text-white relative flex justify-center'>
-          <div className='items-center top-1/2 -translate-y-1/2'>
+          {/* <div className='items-center top-1/2 -translate-y-1/2'> */}
             {/* <GoogleTranslate/> */}
-          </div>
+            <GoogleTranslate/>
+          {/* </div> */}
         </div>
       </div>
 
