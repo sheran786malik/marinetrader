@@ -419,7 +419,7 @@ const Header = ({ menuState, setMenuState }) => {
                 to='/selling'
                 className='bg-[#0D1A8B] text-white text-sm sm:text-base hidden lg:block rounded-md py-2 px-5'
               >
-                Advertise a {selectedCategory?.name || 'Watercraft+'}
+                Sell a {selectedCategory?.name || 'Watercraft+'}
               </Link>
               <Link to='/notifications'>
                 <img
@@ -467,9 +467,9 @@ const Header = ({ menuState, setMenuState }) => {
               </Link>
               <Link
                 to='/register'
-                className='bg-[#0D1A8B] text-white text-sm sm:text-base  rounded-md py-2 px-5'
+                className='bg-[#0D1A8B] text-white text-3xl sm:text-base  rounded-md py-2 px-5'
               >
-                Advertise a {selectedCategory?.name || 'Watercraft+'}
+                +
               </Link>
             </div>
           )}
