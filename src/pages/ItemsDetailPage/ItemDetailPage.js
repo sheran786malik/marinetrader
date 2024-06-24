@@ -719,8 +719,8 @@ export const ItemDetailPage = () => {
 
           <div className='w-[100%] flex justify-between items-center'>
             <div>
-              <div className='text-lg mt-2 md:-mt-0 '>
-                <p className='text-3xl font-medium font-montserrat text-[#0D1A8B]'>
+              <div className='text-lg mt-2 md:-mt-0 w-full'>
+                <p className='text-3xl font-medium text-[#0D1A8B]'>
                   {advert.title}
                 </p>
                 <p className='text-sm'>{advert.sub_title}</p>
@@ -803,7 +803,7 @@ export const ItemDetailPage = () => {
           ) : (
             ''
           )}
-          <div className='flex xl:flex-row flex-col gap-2 md:gap-6 mt-8 items-start '>
+          <div className='flex xl:flex-row flex-col gap-2 md:gap-6 mt-2 items-start '>
             <div
               className={`${
                 price_type == 'enterInfo' ? 'xl:w-8/12' : 'w-full'

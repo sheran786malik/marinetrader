@@ -277,10 +277,16 @@ console.log(hours, color)
 
           <div className='flex flex-col  justify-start items-center lg:items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0'>
             <div className='flex justify-between lg:items-center w-full mt-0 md:mt-4 lg:mt-0'>
-              <div className='flex flex-row justify-between w-full'>
-                <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]'>
+             
+                <div className='flex flex-row w-full justify-between'> 
+                  <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]'>
                   {title}
                 </p>
+                {/* <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]'>
+                  {title}
+                </p> */}
+           
+               
 {/*                 
                 <div className=''>
                 {finance_available === 'yes' && (
