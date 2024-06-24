@@ -17,11 +17,11 @@ const OfferSectionHeader = ({ advert, phone_no, email, calling_code }) => {
           {advert?.currency?.symbol}
           {advert?.price}
         </p>
-        <p className='text-[#696E9D] text-sm '>
+        <p className='text-[#696E9D] text-sm'>
           {advert?.tax?.value ? `Tax: ${advert.tax.value}%` : 'Non Taxable'}
         </p>
         <Tooltip id='GreenTooltip' place='bottom' content="Trailer available" />
-        <Tooltip id='NoTrailerTooltip' place='bottom' content="Trailer Sold Separately" />
+        <Tooltip id='NoTrailerTooltip' place='bottom' content="No Trailer" />
         <p className=''>
         {advert?.trailers == 'yes' ? (
 

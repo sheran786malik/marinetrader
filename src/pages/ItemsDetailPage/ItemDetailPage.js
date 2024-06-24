@@ -3,8 +3,10 @@ import {
   FaArrowLeft,
   FaClipboardList,
   FaSearch,
-  FaVideo
+  FaVideo,
+  FaLocationArrow
 } from 'react-icons/fa';
+import {CiLocationOn} from 'react-icons/ci'
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import BuyerLayout from '../../components/BuyerLayout/BuyerLayout';
 import Tabs from '../../components/Tabs';
@@ -258,7 +260,7 @@ export const ItemDetailPage = () => {
   const [countries, setCountries] = useState([]);
 
   const {
-    currency_id, user, finance_available, warranty, water_test_facility, part_exchange_available,
+    currency_id, user,tags, finance_available, warranty, water_test_facility, part_exchange_available,
   } = Object(advert);
   const { image_field, created_at, user_name, city, main_picture } = Object(user);
   function getCountry(countryName) {
@@ -312,14 +314,39 @@ export const ItemDetailPage = () => {
 
           <div className='w-[100%] flex justify-between items-center'>
             <div>
-              <p className='text-lg mt-5 md:-mt-0 md:text-1xl  text-[#11133D]'>
-                {advert.title} | {year}<br></br>
-               <span className='font-semibold text-1xl'>{advert?.currency?.symbol}
-                {advert?.price} {advert?.tax?.value
+              <div className='text-lg mt-2 md:-mt-0 '>
+                <p className='text-3xl font-medium font-montserrat text-[#0D1A8B]'>
+                {advert.title} 
+                </p>
+                <p className='text-sm'>{advert.sub_title}</p>
+                <div className="flex flex-wrap items-center mt-2 mb-2 gap-4 sm:text-base text-sm">
+                {tags?.map(({ id, name }) => {
+            return (
+              <p
+                key={id}
+                className="text-[#fff] text-sm bg-[#0D1A8B] rounded-md font-medium p-1"
+              >
+                {name}
+              </p>
+            );
+          })}
+          </div>
+                
+                  <span className='font-medium text-2xl text-[#0D1A8B]'>{advert?.currency?.symbol}
+               
+               {advert?.price}
+                </span>
+                <span className='text-sm font-medium text-[#0D1A8B]'> {advert?.tax?.value
                   ? `Tax: ${advert.tax.value}%`
-                  : 'Non Taxable'}</span><br></br>
-                  <span className='text-sm extraSm:block lg:hidden '>{city}</span>
-              </p>{' '}
+                  : 'Non Taxable'}
+                  </span>
+                  <div className='flex flex-row'>
+                  <CiLocationOn/>
+                  <span className='text-sm extraSm:block lg:hidden'>{city} </span>
+  
+                  </div>
+
+              </div>{' '}
               <p className='text-xs md:block hidden -me-8 md:-me-0 font-semibold text-[#696E9D]'>
               
               </p>
@@ -366,7 +393,7 @@ export const ItemDetailPage = () => {
           ) : (
             ''
           )}
-          <div className='flex xl:flex-row flex-col gap-2 md:gap-6 mt-8 items-start '>
+          <div className='flex xl:flex-row flex-col gap-2 md:gap-6 mt-2 items-start '>
             <div
               className={`${price_type == 'enterInfo' ? 'xl:w-8/12' : 'w-full'}  w-full overflow-x-hidden`}
             >

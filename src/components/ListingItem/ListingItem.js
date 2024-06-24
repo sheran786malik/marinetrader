@@ -347,7 +347,7 @@ console.log(hours, color)
                           currencyRates[currency?.currency_code] || price
                       ).toFixed(2)}`}
                       <span
-                        className={`text-[10px] -mt-2 -ms-7 mb-4 font-normal ${
+                        className={`text-[10px] -mt-2 ml-8 mb-4 font-normal justify-end ${
                           advert_package?.name?.toLowerCase() === 'featured'
                             ? 'text-[#696E9D] lg:text-[#FFFFFF]'
                             : advert_package?.name?.toLowerCase() === 'premium'
@@ -458,7 +458,7 @@ console.log(hours, color)
                       {hours}
                     </p>
                   : <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal'>
-                  Not specified
+                  N/A
                 </p>}
                   </div>
                  
@@ -479,7 +479,7 @@ console.log(hours, color)
                       {color}
                     </p>
                   : <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal'>
-                  Not specified
+                  N/A
                 </p>}
                   </div>
                   
