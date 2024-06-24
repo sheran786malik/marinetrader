@@ -6,7 +6,7 @@ import {
   FaVideo,
   FaLocationArrow
 } from 'react-icons/fa';
-import {CiLocationOn} from 'react-icons/ci'
+import { CiLocationOn } from 'react-icons/ci';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import BuyerLayout from '../../components/BuyerLayout/BuyerLayout';
 import Tabs from '../../components/Tabs';
@@ -28,6 +28,7 @@ import { getOneAdvert } from '../../utils/fetch/fetchData';
 import MakeOfferSection from './MakeOfferSection';
 import OfferSectionHeader from './OfferSectionHeader';
 import GreenTrailer from '../../assets/greenTrailer.png';
+import MobileDropdownMenu from './MobileDropdownMenu';
 
 
 export const ItemDetailPage = () => {
@@ -260,7 +261,7 @@ export const ItemDetailPage = () => {
   const [countries, setCountries] = useState([]);
 
   const {
-    currency_id, user,tags, finance_available, warranty, water_test_facility, part_exchange_available,
+    currency_id, user,tags, description, finance_available, warranty, water_test_facility, part_exchange_available,
   } = Object(advert);
   const { image_field, created_at, user_name, city, main_picture } = Object(user);
   function getCountry(countryName) {
@@ -342,8 +343,7 @@ export const ItemDetailPage = () => {
                   </span>
                   <div className='flex flex-row'>
                   <CiLocationOn/>
-                  <span className='text-sm extraSm:block lg:hidden'>{city} </span>
-  
+                  <span className='text-sm extraSm:block lg:hidden flex flex-row '>{city} </span>
                   </div>
 
               </div>{' '}
@@ -393,18 +393,18 @@ export const ItemDetailPage = () => {
           ) : (
             ''
           )}
-          <div className='flex xl:flex-row flex-col gap-2 md:gap-6 mt-2 items-start '>
+          <div className='flex xl:flex-row flex-col gap-2 md:gap-6 mt-8 items-start '>
             <div
               className={`${price_type == 'enterInfo' ? 'xl:w-8/12' : 'w-full'}  w-full overflow-x-hidden`}
             >
-              <div className='sm:overflow-x-hidden overflow-x-scroll tabs-div'>
+              <div className='extraSm:hidden lg:block sm:overflow-x-hidden overflow-x-scroll tabs-div'>
                 <Tabs
                   tabs={tabs}
                   selectedTab={selectedTab}
                   handleTabClick={handleTabClick}
                   className='sm:text-base text-sm sm:w-full' />
               </div>
-              <div className='tab-content xl:px-6 py-10'>
+              <div className=' extraSm:hidden lg:block tab-content xl:px-6 py-10'>
                 {selectedTab === 'itemOverview' && (
                   <ItemOverview advert={advert} />
                 )}
@@ -413,6 +413,36 @@ export const ItemDetailPage = () => {
                 )}
                 {selectedTab === 'itemVideos' && <ItemVideos advert={advert} />}
               </div>
+              <div className='extraSm:block lg:hidden'>
+            <MobileDropdownMenu advert={advert} title={"Overview"}/>
+            <MobileDropdownMenu advert={advert} title={"Specifications"}/>
+            <MobileDropdownMenu advert={advert} title={"Videos"}/>
+          </div>
+          <div>
+            <p className="text-[#11133D] font-semibold sm:text-2xl text-xl mt-14 mb-2">
+              Seller Notes
+            </p>
+            <p className="text-[#8891B2] sm:leading-loose sm:text-base text-sm leading-loose">
+              {description}
+            </p>
+  
+            {/* <div className="flex smallLg:flex-row flex-col items-center mt-6 gap-3">
+              <img
+                className="smallLg:w-auto w-full"
+                src={require("../../assets/boat.png")}
+              />
+              <div className="flex smallLg:flex-col gap-3 smallLg:w-auto w-full sm:flex-nowrap flex-wrap">
+                <img
+                  className="smallLg:w-auto w-full"
+                  src={require("../../assets/boat-2.png")}
+                />
+                <img
+                  className="smallLg:w-auto w-full"
+                  src={require("../../assets/boat-3.png")}
+                />
+              </div>
+            </div> */}
+          </div>
             </div>
             {price_type == 'enterInfo' ? (
               <MakeOfferSection advert={advert} />
@@ -420,6 +450,7 @@ export const ItemDetailPage = () => {
               ''
             )}
           </div>
+        
 
 
           <div className='mt-28 mb-10'>

@@ -7,6 +7,7 @@ const Specifications = ({ advert }) => {
 
   return (
     <div>
+      
       <div className='grid sm:grid-cols-2 gap-y-10 '>
         {modifications?.length > 0 && (
           <div>
