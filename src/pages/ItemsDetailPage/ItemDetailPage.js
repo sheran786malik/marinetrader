@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { Field, Form, Formik } from 'formik';
 import React, { useContext, useEffect, useState } from 'react';
 import { CiLocationOn } from 'react-icons/ci';
 import {
@@ -9,6 +10,7 @@ import {
 } from 'react-icons/fa';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Slider from 'react-slick';
+import { toast } from 'react-toastify';
 import { Tooltip } from 'react-tooltip';
 import { SERVER_BASE_URL } from '../..';
 import { AuthContext } from '../../Context/AuthContext';
@@ -78,8 +80,150 @@ export const ItemDetailPage = () => {
     fetchSimilarListings();
   }, [category]);
 
+  const sliceListings = similarListings?.slice(0, 4);
+  console.log('SimilarListings', similarListings);
+
+  const tabs = [
+    {
+      id: 'itemOverview',
+      label: (
+        <div className='flex items-center gap-1 justify-center'>
+          <FaClipboardList size={19} /> Overview
+        </div>
+      ),
+    },
+    {
+      id: 'specifications',
+      label: (
+        <div className='flex items-center gap-1 justify-center'>
+          <FaSearch size={19} /> Specifications
+        </div>
+      ),
+    },
+    {
+      id: 'itemVideos',
+      label: (
+        <div className='flex items-center gap-1 justify-center'>
+          <FaVideo size={19} /> Videos
+        </div>
+      ),
+    },
+  ];
+  const handleTabClick = tab => {
+    setSelectedTab(tab);
+  };
+  console.log('advertNewData', advert);
+  // console.log('listing', similarListings);
+  // const [ishandleReport, setIsConfirmed] = useState(false);
+  // const handleReport = () => {
+  //   // Set the state to true to show the paragraph
+  //   setIsConfirmed(true);
+  // };
+  const [showModal, setShowModal] = React.useState(false);
+  const [searchedListings, setSearchedListings] = useState([]);
+  const location = useLocation();
+
+  const queryParams = new URLSearchParams(location.search);
+  const type = queryParams.get('type');
+
+  useEffect(() => {
+    const searchedListing = async () => {
+      try {
+        let url = `${SERVER_BASE_URL}?`;
+        if (category) url += `category=${category}&`;
+        if (make) url += `make=${make}&`;
+        if (model) url += `model=${model}&`;
+        if (type) url += `type=${type}&`;
+        if (condition) url += `condition=${condition}&`;
+        if (year) url += `year=${year}&`;
+
+        if (url.endsWith('&')) {
+          url = url.slice(0, -1);
+        }
+
+        const { data } = await axios.get(url);
+        setSearchedListings(data.data);
+        console.log('SearchFilter22', data);
+        setLoading(false);
+      } catch (error) {
+        console.log(error);
+        setLoading(true);
+      }
+    };
+    searchedListing();
+  }, []);
+
+  const [report_category, setReportCategory] = useState('');
+  const [reason, setReportReason] = useState('');
+  const [detailed_reason, setDetailedReason] = useState('');
+
+  const handleCategoryChange = e => {
+    setReportCategory(e.target.value);
+    setReportReason('');
+    setDetailedReason('');
+  };
+
+  const handleReasonChange = e => {
+    setReportReason(e.target.value);
+    setDetailedReason('');
+  };
+
+  const handleDetailedReasonChange = e => {
+    setDetailedReason(e.target.value);
+  };
+
+  // ModalCard Data
+
+  const [nav1, setNav1] = useState(null);
+  const [slider1, setSlider1] = useState(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    setNav1(slider1);
+  }, [slider1]);
+
+  const settings = {
+    speed: 1000,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    infinite: false,
+    onReInit: () => setCurrentSlide(slider1?.innerSlider.state.currentSlide),
+    autoplaySpeed: 1000,
+    Arrow: false,
+    lazyLoad: true,
+    asNavFor: '.slider-nav',
+    // nextArrow: <FaChevronRight color='#fff' />,
+    // prevArrow: <FaChevronLeft color='#fff' />,
+  };
+  const thumbSetting = {
+    speed: 1000,
+    slidesToShow: 6,
+    slidesToScroll: 1,
+    infinite: false,
+  };
+  const [spinner, setSpinner] = useState(false);
+  const [showFacilities, setShowFacilities] = useState(true);
+  const [countries, setCountries] = useState([]);
+
+  const {
+    currency_id,
+    user,
+    tags,
+    description,
+    finance_available,
+    warranty,
+    water_test_facility,
+    part_exchange_available,
+  } = Object(advert);
+  const { image_field, created_at, user_name, city, main_picture } =
+    Object(user);
+  function getCountry(countryName) {
+    const country = countries.find(country => country?.id == countryName);
+    return country;
+  }
+
   const optionsData = {
-    category: {
+    report_category: {
       copyright: 'Copyright and trademark',
       listing: 'Listing practices',
       priceGouging: 'Price gouging',
@@ -197,10 +341,9 @@ export const ItemDetailPage = () => {
           value: 'Other-prohibited',
           label: 'Other prohibited or restricted items',
         },
-      
       ],
     },
-    detailedReason: {
+    detailed_reason: {
       'Counterfeit-item': [
         {
           value: 'Counterfeit-items',
@@ -492,157 +635,48 @@ export const ItemDetailPage = () => {
         { value: 'Jet-ski-parts', label: 'Jet ski parts and accessories' },
         { value: 'Boat-propellers', label: 'Boat propellers' },
         { value: 'Ship-anchors', label: 'Ship anchors' },
-        { value: 'Jet-ski-lights', label: 'Jet ski lights and navigation equipment' },
+        {
+          value: 'Jet-ski-lights',
+          label: 'Jet ski lights and navigation equipment',
+        },
         { value: 'Boat-radar', label: 'Boat radar systems' },
-        { value: 'Ship-lifeboats', label: 'Ship lifeboats and safety equipment' },
-        { value: 'Jet-ski-modifications', label: 'Modifications and customizations for jet skis' },
+        {
+          value: 'Ship-lifeboats',
+          label: 'Ship lifeboats and safety equipment',
+        },
+        {
+          value: 'Jet-ski-modifications',
+          label: 'Modifications and customizations for jet skis',
+        },
       ],
-      
-      
     },
   };
 
-  const sliceListings = similarListings?.slice(0, 4);
-  console.log('SimilarListings', similarListings);
-
-  const tabs = [
-    {
-      id: 'itemOverview',
-      label: (
-        <div className='flex items-center gap-1 justify-center'>
-          <FaClipboardList size={19} /> Overview
-        </div>
-      ),
-    },
-    {
-      id: 'specifications',
-      label: (
-        <div className='flex items-center gap-1 justify-center'>
-          <FaSearch size={19} /> Specifications
-        </div>
-      ),
-    },
-    {
-      id: 'itemVideos',
-      label: (
-        <div className='flex items-center gap-1 justify-center'>
-          <FaVideo size={19} /> Videos
-        </div>
-      ),
-    },
-  ];
-  const handleTabClick = tab => {
-    setSelectedTab(tab);
-  };
-  console.log('advertNewData', advert);
-  // console.log('listing', similarListings);
-  // const [ishandleReport, setIsConfirmed] = useState(false);
-  // const handleReport = () => {
-  //   // Set the state to true to show the paragraph
-  //   setIsConfirmed(true);
-  // };
-  const [showModal, setShowModal] = React.useState(false);
-  const [searchedListings, setSearchedListings] = useState([]);
-  const location = useLocation();
-
-  const queryParams = new URLSearchParams(location.search);
-  const type = queryParams.get('type');
-
-  useEffect(() => {
-    const searchedListing = async () => {
-      try {
-        let url = `${SERVER_BASE_URL}?`;
-        if (category) url += `category=${category}&`;
-        if (make) url += `make=${make}&`;
-        if (model) url += `model=${model}&`;
-        if (type) url += `type=${type}&`;
-        if (condition) url += `condition=${condition}&`;
-        if (year) url += `year=${year}&`;
-
-        if (url.endsWith('&')) {
-          url = url.slice(0, -1);
-        }
-
-        const { data } = await axios.get(url);
-        setSearchedListings(data.data);
-        console.log('SearchFilter22', data);
-        setLoading(false);
-      } catch (error) {
-        console.log(error);
-        setLoading(true);
-      }
-    };
-    searchedListing();
-  }, []);
-
-  const [reportCategory, setReportCategory] = useState('');
-  const [reportReason, setReportReason] = useState('');
-  const [detailedReason, setDetailedReason] = useState('');
-
-  const handleCategoryChange = e => {
-    setReportCategory(e.target.value);
-    setReportReason('');
-    setDetailedReason('');
+  const initialValues = {
+    report_category: '',
+    reason: '',
+    detailed_reason: '',
   };
 
-  const handleReasonChange = e => {
-    setReportReason(e.target.value);
-    setDetailedReason('');
+  const onSubmit = async (values, { resetForm }) => {
+    setSpinner(true);
+    try {
+      const { data } = await axios.post(`${SERVER_BASE_URL}/report`, values, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem('token')}`,
+        },
+      });
+      toast.success(data.message);
+
+      resetForm();
+    } catch (error) {
+      console.log('ErrorAYA', error);
+      toast.error('An error occurred while submitting the report');
+    } finally {
+      setSpinner(false);
+    }
   };
 
-  const handleDetailedReasonChange = e => {
-    setDetailedReason(e.target.value);
-  };
-
-  // ModalCard Data
-
-  const [nav1, setNav1] = useState(null);
-  const [slider1, setSlider1] = useState(null);
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  useEffect(() => {
-    setNav1(slider1);
-  }, [slider1]);
-
-  const settings = {
-    speed: 1000,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    infinite: false,
-    onReInit: () => setCurrentSlide(slider1?.innerSlider.state.currentSlide),
-    autoplaySpeed: 1000,
-    Arrow: false,
-    lazyLoad: true,
-    asNavFor: '.slider-nav',
-    // nextArrow: <FaChevronRight color='#fff' />,
-    // prevArrow: <FaChevronLeft color='#fff' />,
-  };
-  const thumbSetting = {
-    speed: 1000,
-    slidesToShow: 6,
-    slidesToScroll: 1,
-    infinite: false,
-  };
-  const [spinner, setSpinner] = useState(false);
-  const [showFacilities, setShowFacilities] = useState(true);
-  const [countries, setCountries] = useState([]);
-
-  const {
-    currency_id,
-    user,
-    tags,
-    description,
-    finance_available,
-    warranty,
-    water_test_facility,
-    part_exchange_available,
-  } = Object(advert);
-  const { image_field, created_at, user_name, city, main_picture } =
-    Object(user);
-  function getCountry(countryName) {
-    const country = countries.find(country => country?.id == countryName);
-    return country;
-  }
   return (
     <LoadingWrapper
       loading={loading}
@@ -702,6 +736,22 @@ export const ItemDetailPage = () => {
                     );
                   })}
                 </div>
+                <span className='font-medium md:hidden block  text-2xl text-[#0D1A8B]'>
+                  {advert?.currency?.symbol}
+
+                  {advert?.price}
+                </span>
+                <span className='text-sm md:hidden block  font-medium text-[#0D1A8B]'>
+                  {' '}
+                  {advert?.tax?.value
+                    ? `Tax: ${advert.tax.value}%`
+                    : 'Non Taxable'}
+                </span>
+                <div className='flex md:hidden  flex-row'>
+                  <CiLocationOn color='text-[#0D1A8B]' />
+                  <p className='text-sm '>{city} </p>
+                  <br></br>
+                </div>
 
                 <button
                   className='  text-[#0D1A8B] font-medium  utline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150'
@@ -737,22 +787,6 @@ export const ItemDetailPage = () => {
                   ? `Tax: ${advert.tax.value}%`
                   : 'Non Taxable'}
               </p> */}
-              <span className='font-medium md:hidden block text-end text-2xl text-[#0D1A8B]'>
-                {advert?.currency?.symbol}
-
-                {advert?.price}
-              </span>
-              <span className='text-sm md:hidden block text-end font-medium text-[#0D1A8B]'>
-                {' '}
-                {advert?.tax?.value
-                  ? `Tax: ${advert.tax.value}%`
-                  : 'Non Taxable'}
-              </span>
-              <div className='flex md:hidden  flex-row'>
-                <CiLocationOn color='text-[#0D1A8B]' />
-                <p className='text-sm '>{city} </p>
-                <br></br>
-              </div>
             </div>
           </div>
 
@@ -881,29 +915,16 @@ export const ItemDetailPage = () => {
         <>
           {showModal ? (
             <>
-              <div className='justify-center items-center flex my-10 overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none'>
+              <div className='justify-center flex overflow-x-auto overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none'>
                 <div className='relative w-full my-10 mx-auto max-w-3xl'>
-                  <br />
                   <div className='bg-white rounded-lg shadow-lg overflow-hidden'>
-                    {/* Modal Header */}
-                    <div className='flex justify-between items-center w-full p-4'>
-                      {' '}
-                      {/* Added close button container */}
-                      <h3 className='text-xl font-medium text-gray-900'>
-                        Report this ad
-                      </h3>
-                    </div>
-
-                    {/* Modal Body */}
-                    <br />
-                    <br />
                     <div className='p-4'>
                       <div className='flex justify-between items-center py-4'>
                         <HomeHeading heading='Report this ad' />
                         <br />
                         <button
                           type='button'
-                          className='bg-red rounded-lg -mt-32'
+                          className='bg-red rounded-lg'
                           onClick={() => setShowModal(false)}
                         >
                           <svg
@@ -1052,96 +1073,214 @@ export const ItemDetailPage = () => {
                       </div>
 
                       <div className='mt-6'>
-                        <form>
-                          <div className='mb-4'>
-                            <label
-                              htmlFor='report-category'
-                              className='block text-gray-700 mb-2'
+                        {/* <Formik
+                          onSubmit={onSubmit}
+                          initialValues={initialValues}
+                        >
+                          {({ values }) => (
+                          <form>
+                            <div className='mb-4'>
+                              <label
+                                htmlFor='report-category'
+                                className='block text-gray-700 mb-2'
+                              >
+                                Report category
+                              </label>
+
+                              <Field
+                                as='select'
+                                id='report-category'
+                                name='report_category'
+                                className='w-full border border-gray-300 rounded-md p-2'
+                                value={report_category}
+                                onChange={handleCategoryChange}
+                              >
+                                <option value=''>Select a category</option>
+                                {Object.entries(optionsData.report_category).map(
+                                  ([key, label]) => (
+                                    <option key={key} value={key}>
+                                      {label}
+                                    </option>
+                                  )
+                                )}
+                              </Field>
+                            </div>
+
+                            <div className='mb-4'>
+                              <label
+                                htmlFor='reason'
+                                className='block text-gray-700 mb-2'
+                              >
+                                Reason for report
+                              </label>
+                              <Field
+                                as='select'
+                                id='reason'
+                                name='reason'
+                                className='w-full border border-gray-300 rounded-md p-2'
+                                value={reason}
+                                onChange={handleReasonChange}
+                                disabled={!report_category}
+                              >
+                                <option value=''>Select a reason</option>
+                                {report_category &&
+                                  optionsData.reason[report_category].map(
+                                    option => (
+                                      <option
+                                        key={option.value}
+                                        value={option.value}
+                                      >
+                                        {option.label}
+                                      </option>
+                                    )
+                                  )}
+                              </Field>
+                            </div>
+
+                            <div className='mb-4'>
+                              <label
+                                htmlFor='detailed_reason'
+                                className='block text-gray-700 mb-2'
+                              >
+                                Detailed Reason
+                              </label>
+                              <Field
+                                as='select'
+                                id='detailed_reason'
+                                name='detailed_reason'
+                                className='w-full border border-gray-300 rounded-md p-2'
+                                value={detailed_reason}
+                                onChange={handleDetailedReasonChange}
+                                disabled={!reason}
+                              >
+                                <option value=''>
+                                  Select a detailed reason
+                                </option>
+                                {reason &&
+                                  optionsData.detailed_reason[reason].map(
+                                    option => (
+                                      <option
+                                        key={option.value}
+                                        value={option.value}
+                                      >
+                                        {option.label}
+                                      </option>
+                                    )
+                                  )}
+                              </Field>
+                            </div>
+
+                            <button
+                              type='submit'
+                              className='w-full bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600'
                             >
-                              Report category
-                            </label>
-                            <select
-                              id='report-category'
-                              name='report-category'
-                              className='w-full border border-gray-300 rounded-md p-2'
-                              value={reportCategory}
-                              onChange={handleCategoryChange}
-                            >
-                              <option value=''>Select a category</option>
-                              {Object.entries(optionsData.category).map(
-                                ([key, label]) => (
-                                  <option key={key} value={key}>
-                                    {label}
+                              Report now
+                            </button>
+                          </form>
+                          )}
+                        </Formik> */}
+                        <Formik
+                          initialValues={initialValues}
+                          onSubmit={onSubmit}
+                        >
+                          {({ values, handleChange, handleSubmit }) => (
+                            <Form onSubmit={handleSubmit}>
+                              <div className='mb-4'>
+                                <label
+                                  htmlFor='report_category'
+                                  className='block text-gray-700 mb-2'
+                                >
+                                  Report category
+                                </label>
+                                <Field
+                                  as='select'
+                                  id='report_category'
+                                  name='report_category'
+                                  className='w-full border border-gray-300 rounded-md p-2'
+                                  onChange={handleChange}
+                                >
+                                  <option value=''>Select a category</option>
+                                  {Object.entries(
+                                    optionsData.report_category
+                                  ).map(([key, label]) => (
+                                    <option key={key} value={key}>
+                                      {label}
+                                    </option>
+                                  ))}
+                                </Field>
+                              </div>
+
+                              <div className='mb-4'>
+                                <label
+                                  htmlFor='reason'
+                                  className='block text-gray-700 mb-2'
+                                >
+                                  Reason for report
+                                </label>
+                                <Field
+                                  as='select'
+                                  id='reason'
+                                  name='reason'
+                                  className='w-full border border-gray-300 rounded-md p-2'
+                                  onChange={handleChange}
+                                  disabled={!values.report_category}
+                                >
+                                  <option value=''>Select a reason</option>
+                                  {values.report_category &&
+                                    optionsData.reason[
+                                      values.report_category
+                                    ].map(option => (
+                                      <option
+                                        key={option.value}
+                                        value={option.value}
+                                      >
+                                        {option.label}
+                                      </option>
+                                    ))}
+                                </Field>
+                              </div>
+
+                              <div className='mb-4'>
+                                <label
+                                  htmlFor='detailed_reason'
+                                  className='block text-gray-700 mb-2'
+                                >
+                                  Detailed Reason
+                                </label>
+                                <Field
+                                  as='select'
+                                  id='detailed_reason'
+                                  name='detailed_reason'
+                                  className='w-full border border-gray-300 rounded-md p-2'
+                                  onChange={handleChange}
+                                  disabled={!values.reason}
+                                >
+                                  <option value=''>
+                                    Select a detailed reason
                                   </option>
-                                )
-                              )}
-                            </select>
-                          </div>
-                          <div className='mb-4'>
-                            <label
-                              htmlFor='report-reason'
-                              className='block text-gray-700 mb-2'
-                            >
-                              Reason for report
-                            </label>
-                            <select
-                              id='report-reason'
-                              name='report-reason'
-                              className='w-full border border-gray-300 rounded-md p-2'
-                              value={reportReason}
-                              onChange={handleReasonChange}
-                              disabled={!reportCategory}
-                            >
-                              <option value=''>Select a reason</option>
-                              {reportCategory &&
-                                optionsData.reason[reportCategory].map(
-                                  option => (
-                                    <option
-                                      key={option.value}
-                                      value={option.value}
-                                    >
-                                      {option.label}
-                                    </option>
-                                  )
-                                )}
-                            </select>
-                          </div>
-                          <div className='mb-4'>
-                            <label
-                              htmlFor='detailed-reason'
-                              className='block text-gray-700 mb-2'
-                            >
-                              Detailed Reason
-                            </label>
-                            <select
-                              id='detailed-reason'
-                              name='detailed-reason'
-                              className='w-full border border-gray-300 rounded-md p-2'
-                              value={detailedReason}
-                              onChange={handleDetailedReasonChange}
-                              disabled={!reportReason}
-                            >
-                              <option value=''>Select a detailed reason</option>
-                              {reportReason &&
-                                optionsData.detailedReason[reportReason].map(
-                                  option => (
-                                    <option
-                                      key={option.value}
-                                      value={option.value}
-                                    >
-                                      {option.label}
-                                    </option>
-                                  )
-                                )}
-                            </select>
-                          </div>
-                          <button
-                            type='submit'
-                            className='w-full bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600'
-                          >
-                            Report now
-                          </button>
-                        </form>
+                                  {values.reason &&
+                                    optionsData.detailed_reason[
+                                      values.reason
+                                    ].map(option => (
+                                      <option
+                                        key={option.value}
+                                        value={option.value}
+                                      >
+                                        {option.label}
+                                      </option>
+                                    ))}
+                                </Field>
+                              </div>
+
+                              <button
+                                type='submit'
+                                className='w-full bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600'
+                              >
+                                Report now
+                              </button>
+                            </Form>
+                          )}
+                        </Formik>
                       </div>
                     </div>
                   </div>
