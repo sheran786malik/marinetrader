@@ -423,7 +423,7 @@ const ItemOverview = ({ advert }) => {
         
         
         </div>
-        {tags.length != 0 ? (
+        {tags?.length != 0 ? (
           <p className="text-[#11133D] font-semibold text-2xl mt-14">Tags</p>
         ) : (
           ""

@@ -1,64 +1,61 @@
-import React, { useContext, useEffect, useState } from "react";
+import axios from 'axios';
+import React, { useContext, useEffect, useState } from 'react';
+import { CiLocationOn } from 'react-icons/ci';
 import {
   FaArrowLeft,
   FaClipboardList,
   FaSearch,
   FaVideo,
-  FaLocationArrow,
-  FaCross,
-} from "react-icons/fa";
-import { CiLocationOn } from "react-icons/ci";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import BuyerLayout from "../../components/BuyerLayout/BuyerLayout";
-import Tabs from "../../components/Tabs";
-import ItemOverview from "./ItemOverview";
-import ItemVideos from "./ItemVideos";
-import Specifications from "./Specifications";
-import SwiperSlider from "./SwiperSlider";
-import axios from "axios";
-import Slider from "react-slick";
-import { Tooltip } from "react-tooltip";
-import { SERVER_BASE_URL } from "../..";
-import { AuthContext } from "../../Context/AuthContext";
-import { noTrailer, userProfile } from "../../assets";
-import HomeHeading from "../../components/HomeHeading";
-import SpotLightListings from "../../components/SpotLightListings/SpotLightListings";
-import LoadingWrapper from "../../utils/LoadingWrapper";
-import { convertTimestampToMonthYear } from "../../utils/TimeStampConverter";
-import { getOneAdvert } from "../../utils/fetch/fetchData";
-import MakeOfferSection from "./MakeOfferSection";
-import OfferSectionHeader from "./OfferSectionHeader";
-import GreenTrailer from "../../assets/greenTrailer.png";
-import MobileDropdownMenu from "./MobileDropdownMenu";
+} from 'react-icons/fa';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import Slider from 'react-slick';
+import { Tooltip } from 'react-tooltip';
+import { SERVER_BASE_URL } from '../..';
+import { AuthContext } from '../../Context/AuthContext';
+import { userProfile } from '../../assets';
+import BuyerLayout from '../../components/BuyerLayout/BuyerLayout';
+import HomeHeading from '../../components/HomeHeading';
+import SpotLightListings from '../../components/SpotLightListings/SpotLightListings';
+import Tabs from '../../components/Tabs';
+import LoadingWrapper from '../../utils/LoadingWrapper';
+import { convertTimestampToMonthYear } from '../../utils/TimeStampConverter';
+import { getOneAdvert } from '../../utils/fetch/fetchData';
+import ItemOverview from './ItemOverview';
+import ItemVideos from './ItemVideos';
+import MakeOfferSection from './MakeOfferSection';
+import MobileDropdownMenu from './MobileDropdownMenu';
+import OfferSectionHeader from './OfferSectionHeader';
+import Specifications from './Specifications';
+import SwiperSlider from './SwiperSlider';
 
 export const ItemDetailPage = () => {
   const navigate = useNavigate();
-  const [selectedTab, setSelectedTab] = useState("itemOverview");
+  const [selectedTab, setSelectedTab] = useState('itemOverview');
   const [advert, setAdvert] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refresh, setRefresh] = useState(false);
   const [similarListings, setSimilarListings] = useState([]);
   const { country } = useContext(AuthContext);
-  console.log("countryadvert", country);
+  console.log('countryadvert', country);
 
-  const pathArray = window.location.pathname.split("/");
+  const pathArray = window.location.pathname.split('/');
   const id = pathArray[pathArray.length - 1];
-  console.log("Path array:", pathArray); // Check the structure of pathArray
+  console.log('Path array:', pathArray); // Check the structure of pathArray
 
-  console.log("FirstadvertNewData", advert);
+  console.log('FirstadvertNewData', advert);
   useEffect(() => {
-    console.log("Current id:", id); // Console log the current id
+    console.log('Current id:', id); // Console log the current id
 
-    getOneAdvert(setAdvert, id, "advert-details", setLoading);
+    getOneAdvert(setAdvert, id, 'advert-details', setLoading);
     setLoading(true);
   }, [refresh]);
 
   const { category, condition, price_type, make, model, year } = Object(advert);
-  console.log("ListingAdvert", Object.advert);
+  console.log('ListingAdvert', Object.advert);
   if (!advert) {
     navigate(`/${country?.toLowerCase()}/list`);
   }
-  console.log("toLowerCasecountryadvert", country);
+  console.log('toLowerCasecountryadvert', country);
 
   const fetchSimilarListings = async () => {
     try {
@@ -66,12 +63,12 @@ export const ItemDetailPage = () => {
         `${SERVER_BASE_URL}?category=${category?.id}`,
         {
           headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
         }
       );
       setSimilarListings(data.data);
-      console.log("Data", data);
+      console.log('Data', data);
     } catch (error) {
       console.log(error);
     }
@@ -83,91 +80,461 @@ export const ItemDetailPage = () => {
 
   const optionsData = {
     category: {
-      copyright: "Copyright and trademark",
-      listing: "Listing practices",
-      priceGouging: "Price gouging",
-      restrictedItems: "Prohibited and restricted items",
+      copyright: 'Copyright and trademark',
+      listing: 'Listing practices',
+      priceGouging: 'Price gouging',
+      restrictedItems: 'Prohibited and restricted items',
     },
     reason: {
       copyright: [
         {
-          value: "intellectual-property",
-          label:" item infringes on intellectual property rights",
+          value: 'Counterfeit-item',
+          label: 'Counterfeit item or authenticity disclaimer',
         },
-        { value: "trademark-violation", label: "Trademark violation" },
+        {
+          value: 'Descrip-tions',
+          label: 'Descriptions that encourage infringement',
+        },
+        {
+          value: 'Marine-item',
+          label: 'Marine item infringes on intellectual property rights',
+        },
       ],
       listing: [
-        { value: "misleading-listing", label: "Misleading listing" },
-        { value: "false-information", label: "False information" },
+        { value: 'Avoiding-Marine', label: 'Avoiding Marine fees' },
+        {
+          value: 'Banned-inappropriate',
+          label: 'Banned or inappropriate payment methods',
+        },
+        {
+          value: 'Compilation-informational',
+          label: 'Compilation and informational items',
+        },
+        {
+          value: 'Duplicate-listings',
+          label: 'Duplicate listings',
+        },
+        {
+          value: 'Feedback-solicitation',
+          label: 'Feedback solicitation',
+        },
+        {
+          value: 'Fraudulent-listing',
+          label: 'Fraudulent listing activities',
+        },
+        {
+          value: 'Inappropriate-item',
+          label: 'Inappropriate item description',
+        },
+        {
+          value: 'Inappropriate-seller',
+          label: 'Inappropriate seller terms',
+        },
+        {
+          value: 'Links-logos',
+          label: 'Links, logos, and videos',
+        },
+        {
+          value: 'item-listings',
+          label: 'No item listings and inappropriate comments',
+        },
+        {
+          value: 'Offer-buy',
+          label: 'Offer to buy or sell outside Marine',
+        },
+        {
+          value: 'Other-listing',
+          label: 'Other listing practices',
+        },
+        {
+          value: 'Search-browse',
+          label: 'Search and browse manipulation',
+        },
+        {
+          value: 'Stolen-property',
+          label: 'Stolen property',
+        },
       ],
-      priceGouging: [
-        { value: "unfair-pricing", label: "Unfair pricing" },
-        { value: "price-manipulation", label: "Price manipulation" },
-      ],
+      priceGouging: [{ value: 'price-Gouging', label: 'priceGouging' }],
+
       restrictedItems: [
-        { value: "prohibited-items", label: "Prohibited items" },
-        { value: "restricted-items", label: "Restricted items" },
+        { value: 'Adult-material', label: 'Adult material' },
+        {
+          value: 'Armed-Items',
+          label: 'Armed Items',
+        },
+
+        {
+          value: 'Drugs-alcohol-tobacco',
+          label: 'Drugs, alcohol, and tobacco',
+        },
+        {
+          value: 'Electronics-surveillance',
+          label: 'Electronics and electronic surveillance equipment',
+        },
+        {
+          value: 'Firearms-weapons-knives',
+          label: 'Firearms, weapons, and knives',
+        },
+        {
+          value: 'Government-police-related',
+          label: 'Government and police-related items',
+        },
+        { value: 'Hazardous-materials', label: 'Hazardous materials' },
+        {
+          value: 'Illegal-items',
+          label: 'Illegal items and items encouraging illegal activity',
+        },
+        {
+          value: 'Coupons-gift-cards',
+          label: "Manufacturers' coupons, gift cards, and credit cards",
+        },
+        {
+          value: 'Offensive-violent-material',
+          label: 'Offensive or violent material',
+        },
+        {
+          value: 'Other-prohibited',
+          label: 'Other prohibited or restricted items',
+        },
+      
       ],
     },
     detailedReason: {
-      "intellectual-property": [
-        { value: "patent-issue", label: "Patent issue" },
-        { value: "copyright-issue", label: "Copyright issue" },
+      'Counterfeit-item': [
+        {
+          value: 'Counterfeit-items',
+          label: 'Counterfeit, fake, or replica items',
+        },
+        {
+          value: 'Disclaimers-about',
+          label: 'Disclaimers about the authenticity or legality of an Item',
+        },
       ],
-      "trademark-violation": [
-        { value: "brand-infringement", label: "Brand infringement" },
+      'Descrip-tions': [
+        {
+          value: 'Description',
+          label:
+            'Description that encourages the unauthorized duplication of media',
+        },
       ],
-      "misleading-listing": [
-        { value: "false-description", label: "False description" },
-        { value: "hidden-details", label: "Hidden details" },
+      'eBay-item': [
+        { value: 'Contact', label: 'Contact the eBay VeRO Program' },
       ],
-      "false-information": [
-        { value: "incorrect-specs", label: "Incorrect specifications" },
+
+      'Avoiding-eBay': [
+        { value: 'catalog-sales', label: 'Catalog sales' },
+        {
+          value: 'contact-info-in-listings',
+          label: 'Contact info in listings',
+        },
+        { value: 'offering-choices', label: 'Offering choices' },
+        {
+          value: 'offering-or-requiring-additional-purchases',
+          label: 'Offering or requiring additional purchases',
+        },
+        { value: 'offers-outside-of-eBay', label: 'Offers outside of eBay' },
+        {
+          value: 'other-ways-of-avoiding-eBay-fees',
+          label: 'Other ways of avoiding eBay fees',
+        },
+        { value: 'payment-surcharges', label: 'Payment surcharges' },
       ],
-      "unfair-pricing": [{ value: "price-hike", label: "Price hike" }],
-      "price-manipulation": [
-        { value: "market-manipulation", label: "Market manipulation" },
+      'Banned-inappropriate': [
+        {
+          value: 'Misleading-discouraging',
+          label: 'Misleading or discouraging payments',
+        },
+        {
+          value: 'Payment-methods',
+          label: 'Payment methods not allowed on eBay',
+        },
       ],
-      "prohibited-items": [{ value: "illegal-items", label: "Illegal items" }],
-      "restricted-items": [
-        { value: "hazardous-materials", label: "Hazardous materials" },
+
+      'Compilation-informational': [
+        { value: 'Multi-level', label: 'Multi-level marketing' },
+        {
+          value: 'Other-compilation',
+          label: 'Other compilation and informational media',
+        },
       ],
+
+      'Duplicate-listings': [
+        { value: 'Multi-level', label: 'Multi-level marketing' },
+        {
+          value: 'Other-compilation',
+          label: 'Other compilation and informational media',
+        },
+      ],
+      'Feedback-solicitation': [
+        { value: 'Offering-to', label: 'Offering to buy or sell Feedback' },
+      ],
+
+      'Fraudulent-listing': [
+        {
+          value: 'Seller-using',
+          label: 'Seller is using other accounts to inflate item price',
+        },
+        {
+          value: 'You-suspect',
+          label: 'You suspect that a listing is fraudulent',
+        },
+      ],
+      'Inappropriate-item': [
+        { value: 'Seller-using', label: 'Not hosted on eBay' },
+        {
+          value: 'Profanity-obscenity',
+          label: 'Profanity, obscenity, and vulgar language',
+        },
+        { value: 'Publish-contact', label: 'Publish contact information' },
+      ],
+      'Inappropriate-seller': [
+        { value: 'Binding-bids', label: 'Binding bids' },
+        {
+          value: 'Pre-sale',
+          label: 'Presale',
+        },
+      ],
+      'Links-logos': [
+        { value: 'Adult-offensive', label: 'Adult or offensive video' },
+        {
+          value: 'Links-encouraging',
+          label: 'Links encouraging outside bids or purchases',
+        },
+        {
+          value: 'Links-About',
+          label: 'Links to About Me pages',
+        },
+        {
+          value: 'Other-links',
+          label: 'Other links',
+        },
+        {
+          value: 'Web-address',
+          label: 'Web address included in Store name',
+        },
+      ],
+      'item-listings': [
+        { value: 'Gratuitous-comment', label: 'Gratuitous comment' },
+        {
+          value: 'Invisible-intangible',
+          label: 'Invisible or intangible',
+        },
+        {
+          value: 'Offers-trade',
+          label: 'Offers to trade',
+        },
+        {
+          value: 'Other-item',
+          label: 'Other no item listings',
+        },
+        {
+          value: 'Test-listings',
+          label: 'Test listings',
+        },
+        {
+          value: 'Want-ads',
+          label: 'Want ads or offers to buy',
+        },
+      ],
+      'Offer-buy': [
+        {
+          value: 'Listing-states',
+          label: 'Listing states a buyer can purchase the item outside of eBay',
+        },
+        {
+          value: 'Video-that',
+          label: 'Video that directs the buyer off eBay',
+        },
+      ],
+      'Other-listing': [
+        { value: 'Chance-listings', label: 'Chance listings' },
+        {
+          value: 'Charity-and',
+          label: 'Charity and fundraising',
+        },
+        {
+          value: 'Digitally-delivered',
+          label: 'Digitally delivered goods',
+        },
+        {
+          value: 'Item-location',
+          label: 'Item location misrepresentation',
+        },
+        {
+          value: 'Jewelry-precious',
+          label: 'Jewelry, precious metals, and loose beads',
+        },
+        {
+          value: 'Real-estate',
+          label: 'Real estate',
+        },
+      ],
+      'Search-browse': [
+        { value: 'Incorrect-Item', label: 'Incorrect Item Condition' },
+        {
+          value: 'Keyword-spamming',
+          label: 'Keyword spamming',
+        },
+        {
+          value: 'Listing-incorrect',
+          label: 'Listing in an incorrect category',
+        },
+        {
+          value: 'Misleading-title',
+          label: 'Misleading title',
+        },
+        {
+          value: 'Misusing-brand',
+          label: 'Misusing a brand name',
+        },
+        {
+          value: 'Other-search',
+          label: 'Other search and browse manipulation',
+        },
+      ],
+      'Stolen-property': [
+        { value: 'Stolen-property', label: 'Stolen property' },
+      ],
+      'price-Gouging': [
+        { value: 'Hygiene-Gouging', label: 'Hygiene items' },
+        { value: 'Medical-Gouging', label: 'Medical supplies' },
+        { value: 'Sanitation-Gouging', label: 'Sanitation items' },
+      ],
+      'Adult-material': [
+        { value: 'Adult-video', label: 'Adult or offensive video' },
+        { value: 'Bondage-items', label: 'Bondage items' },
+        { value: 'Images-art', label: 'Images of nudity or nude art' },
+        { value: 'Items-all', label: "Items that can't be listed at all" },
+        { value: 'Minors-pornography', label: 'Minors or child pornography' },
+        { value: 'Other-Items', label: 'Other sexual or adult Items' },
+        { value: 'Used-underwear', label: 'Used clothing or underwear' },
+      ],
+      'Armed-Items': [
+        { value: 'Guns-weapons', label: 'Guns and firearms' },
+        { value: 'Knives-blades', label: 'Knives and blades' },
+        { value: 'Ammunition', label: 'Ammunition' },
+        { value: 'Explosives', label: 'Explosives' },
+        { value: 'Military-equipment', label: 'Military equipment' },
+        { value: 'Other-armed', label: 'Other armed items' },
+      ],
+
+      'Drugs-alcohol-tobacco': [
+        {
+          value: 'Other-drugs',
+          label: 'Other drugs, alcohol, and tobacco concerns',
+        },
+      ],
+      'Electronics-surveillance': [
+        {
+          value: 'Other-electronics',
+          label: 'Other electronics and electronic surveillance concerns',
+        },
+      ],
+      'Firearms-weapons-knives': [
+        { value: 'Hand-weapons', label: 'Hand weapons' },
+        { value: 'Knives', label: 'Knives' },
+        {
+          value: 'Other-firearms',
+          label: 'Other firearms, weapons, and knives ',
+        },
+      ],
+      'Government-police-related': [
+        {
+          value: 'Other-government',
+          label: 'Other government and police related items',
+        },
+        { value: 'Police-related', label: 'Police-related items' },
+        { value: 'Postal-and', label: 'Postal and transit uniforms' },
+      ],
+      'Hazardous-materials': [
+        { value: 'Other-hazardous', label: 'Other hazardous materials' },
+        { value: 'Pesticides-poisons', label: 'Pesticides and poisons' },
+      ],
+      'Illegal-items': [
+        { value: 'Circumventing-customs', label: 'Circumventing customs fees' },
+        { value: 'Other-activity', label: 'Other illegal activity concerns' },
+        { value: 'Stolen-property', label: 'Stolen property' },
+      ],
+      'Coupons-gift-cards': [
+        { value: 'Bulk-coupon', label: 'Bulk coupon sales' },
+        { value: 'Coupons-free', label: 'Coupons for free products' },
+        { value: 'Coupons-recalled', label: 'Coupons for recalled items' },
+        { value: 'Coupons-printed', label: 'Coupons printed off the Internet' },
+        { value: 'Credit-debit', label: 'Credit or debit cards' },
+        { value: 'Electronic-scanned', label: 'Electronic or scanned coupons' },
+        { value: 'Expired-Coupons', label: 'Expired or used Coupons' },
+        { value: 'Gift-cards', label: 'Gift cards' },
+        {
+          value: 'Other-coupons',
+          label: 'Other coupons, gift cards, and credit card concerns',
+        },
+      ],
+      'Offensive-violent-material': [
+        { value: 'Jet-ski-crashes', label: 'Jet ski crashes and accidents' },
+        { value: 'Jet-ski-races-violence', label: 'Violence in jet ski races' },
+        { value: 'Jet-ski-assault', label: 'Assaults involving jet skis' },
+        { value: 'Jet-ski-weapon', label: 'Weapons on jet skis' },
+        {
+          value: 'Jet-ski-gang-activity',
+          label: 'Gang activity involving jet skis',
+        },
+        {
+          value: 'Jet-ski-terrorism',
+          label: 'Terrorist activities using jet skis',
+        },
+        {
+          value: 'Jet-ski-extremist-groups',
+          label: 'Extremist groups using jet skis',
+        },
+      ],
+      'Other-prohibited': [
+        { value: 'Jet-ski-parts', label: 'Jet ski parts and accessories' },
+        { value: 'Boat-propellers', label: 'Boat propellers' },
+        { value: 'Ship-anchors', label: 'Ship anchors' },
+        { value: 'Jet-ski-lights', label: 'Jet ski lights and navigation equipment' },
+        { value: 'Boat-radar', label: 'Boat radar systems' },
+        { value: 'Ship-lifeboats', label: 'Ship lifeboats and safety equipment' },
+        { value: 'Jet-ski-modifications', label: 'Modifications and customizations for jet skis' },
+      ],
+      
+      
     },
   };
 
   const sliceListings = similarListings?.slice(0, 4);
-  console.log("SimilarListings", similarListings);
+  console.log('SimilarListings', similarListings);
 
   const tabs = [
     {
-      id: "itemOverview",
+      id: 'itemOverview',
       label: (
-        <div className="flex items-center gap-1 justify-center">
+        <div className='flex items-center gap-1 justify-center'>
           <FaClipboardList size={19} /> Overview
         </div>
       ),
     },
     {
-      id: "specifications",
+      id: 'specifications',
       label: (
-        <div className="flex items-center gap-1 justify-center">
+        <div className='flex items-center gap-1 justify-center'>
           <FaSearch size={19} /> Specifications
         </div>
       ),
     },
     {
-      id: "itemVideos",
+      id: 'itemVideos',
       label: (
-        <div className="flex items-center gap-1 justify-center">
+        <div className='flex items-center gap-1 justify-center'>
           <FaVideo size={19} /> Videos
         </div>
       ),
     },
   ];
-  const handleTabClick = (tab) => {
+  const handleTabClick = tab => {
     setSelectedTab(tab);
   };
-  console.log("advertNewData", advert);
+  console.log('advertNewData', advert);
   // console.log('listing', similarListings);
   // const [ishandleReport, setIsConfirmed] = useState(false);
   // const handleReport = () => {
@@ -179,7 +546,7 @@ export const ItemDetailPage = () => {
   const location = useLocation();
 
   const queryParams = new URLSearchParams(location.search);
-  const type = queryParams.get("type");
+  const type = queryParams.get('type');
 
   useEffect(() => {
     const searchedListing = async () => {
@@ -192,13 +559,13 @@ export const ItemDetailPage = () => {
         if (condition) url += `condition=${condition}&`;
         if (year) url += `year=${year}&`;
 
-        if (url.endsWith("&")) {
+        if (url.endsWith('&')) {
           url = url.slice(0, -1);
         }
 
         const { data } = await axios.get(url);
         setSearchedListings(data.data);
-        console.log("SearchFilter22", data);
+        console.log('SearchFilter22', data);
         setLoading(false);
       } catch (error) {
         console.log(error);
@@ -208,26 +575,27 @@ export const ItemDetailPage = () => {
     searchedListing();
   }, []);
 
-  const [reportCategory, setReportCategory] = useState("");
-  const [reportReason, setReportReason] = useState("");
-  const [detailedReason, setDetailedReason] = useState("");
+  const [reportCategory, setReportCategory] = useState('');
+  const [reportReason, setReportReason] = useState('');
+  const [detailedReason, setDetailedReason] = useState('');
 
-  const handleCategoryChange = (e) => {
+  const handleCategoryChange = e => {
     setReportCategory(e.target.value);
-    setReportReason("");
-    setDetailedReason("");
+    setReportReason('');
+    setDetailedReason('');
   };
 
-  const handleReasonChange = (e) => {
+  const handleReasonChange = e => {
     setReportReason(e.target.value);
-    setDetailedReason("");
+    setDetailedReason('');
   };
 
-  const handleDetailedReasonChange = (e) => {
+  const handleDetailedReasonChange = e => {
     setDetailedReason(e.target.value);
   };
 
   // ModalCard Data
+
   const [nav1, setNav1] = useState(null);
   const [slider1, setSlider1] = useState(null);
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -245,7 +613,7 @@ export const ItemDetailPage = () => {
     autoplaySpeed: 1000,
     Arrow: false,
     lazyLoad: true,
-    asNavFor: ".slider-nav",
+    asNavFor: '.slider-nav',
     // nextArrow: <FaChevronRight color='#fff' />,
     // prevArrow: <FaChevronLeft color='#fff' />,
   };
@@ -272,24 +640,24 @@ export const ItemDetailPage = () => {
   const { image_field, created_at, user_name, city, main_picture } =
     Object(user);
   function getCountry(countryName) {
-    const country = countries.find((country) => country?.id == countryName);
+    const country = countries.find(country => country?.id == countryName);
     return country;
   }
   return (
     <LoadingWrapper
       loading={loading}
-      className="xl:-translate-x-0 -translate-x-1/2"
+      className='xl:-translate-x-0 -translate-x-1/2'
     >
       <BuyerLayout showCategoryList={false}>
         {/* {!ishandleReport && ( */}
-        <div className="2xl:px-24 sm:px-10 px-4 ">
+        <div className='2xl:px-24 sm:px-10 px-4 '>
           <Link
-            to="/list"
-            className="text-[#696E9D] text-sm flex gap-3 items-center mt-4"
+            to='/list'
+            className='text-[#696E9D] text-sm flex gap-3 items-center mt-4'
           >
             <FaArrowLeft /> Back
           </Link>
-          <div className="flex items-center justify-between mt-5">
+          <div className='flex items-center justify-between mt-5'>
             {/* <div className="flex items-center gap-4">
               <FaHeart
                 color="#696E9D"
@@ -304,30 +672,30 @@ export const ItemDetailPage = () => {
             </div> */}
           </div>
           <Tooltip
-            id="my-tooltip-3"
-            place="bottom"
-            content="Add To Favourites"
+            id='my-tooltip-3'
+            place='bottom'
+            content='Add To Favourites'
           />
-       
-          <Tooltip id="my-tooltip-4" place="bottom" content="Share Now" />
+
+          <Tooltip id='my-tooltip-4' place='bottom' content='Share Now' />
           {/* <p className='text-sm font-semibold text-[#696E9D] mt-3'>
               {condition?.name}
             </p> */}
           <SwiperSlider advert={advert} />
 
-          <div className="w-[100%] flex justify-between items-center">
+          <div className='w-[100%] flex justify-between items-center'>
             <div>
-              <div className="text-lg mt-2 md:-mt-0 ">
-                <p className="text-3xl font-medium font-montserrat text-[#0D1A8B]">
+              <div className='text-lg mt-2 md:-mt-0 '>
+                <p className='text-3xl font-medium font-montserrat text-[#0D1A8B]'>
                   {advert.title}
                 </p>
-                <p className="text-sm">{advert.sub_title}</p>
-                <div className="flex flex-wrap items-center mt-2 mb-2 gap-4 sm:text-base text-sm">
+                <p className='text-sm'>{advert.sub_title}</p>
+                <div className='flex flex-wrap items-center mt-2 mb-2 gap-4 sm:text-base text-sm'>
                   {tags?.map(({ id, name }) => {
                     return (
                       <p
                         key={id}
-                        className="text-[#fff] text-sm bg-[#0D1A8B] rounded-md font-medium p-1"
+                        className='text-[#fff] text-sm bg-[#0D1A8B] rounded-md font-medium p-1'
                       >
                         {name}
                       </p>
@@ -335,38 +703,20 @@ export const ItemDetailPage = () => {
                   })}
                 </div>
 
-                <span className="font-medium text-2xl text-[#0D1A8B]">
-                  {advert?.currency?.symbol}
-
-                  {advert?.price}
-                </span>
-                <span className="text-sm font-medium text-[#0D1A8B]">
-                  {" "}
-                  {advert?.tax?.value
-                    ? `Tax: ${advert.tax.value}%`
-                    : "Non Taxable"}
-                </span>
-                <div className="flex flex-row">
-                  <CiLocationOn color="text-[#0D1A8B]"/> 
-                  <p className="text-sm ">
-                    {city}{" "}
-                  </p><br></br>
-                  
-                </div>
                 <button
-            className="  text-[#0D1A8B] font-medium  utline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150"
-            type="button"
-            onClick={() => setShowModal(true)}
-          >
-            Report This Ad
-          </button>
-              </div>{" "}
-              <p className="text-xs md:block hidden -me-8 md:-me-0 font-semibold text-[#696E9D]"></p>
+                  className='  text-[#0D1A8B] font-medium  utline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150'
+                  type='button'
+                  onClick={() => setShowModal(true)}
+                >
+                  Report This Ad
+                </button>
+              </div>{' '}
+              <p className='text-xs md:block hidden -me-8 md:-me-0 font-semibold text-[#696E9D]'></p>
               {/* <p className='text-xs md:block hidden  -me-8 md:-me-0 font-semibold text-[#696E9D]'>
                 {advert.sub_title}
               </p> */}
             </div>
-            <div className="flex flex-col justify-start xl:hidden items-start">
+            <div className='flex flex-col justify-start xl:hidden items-start'>
               {/* <p className='text-[#11133D] flex font-semibold sm:text-4xl text-2xl'>
                 {advert?.currency?.symbol}
                 {advert?.price}
@@ -387,55 +737,71 @@ export const ItemDetailPage = () => {
                   ? `Tax: ${advert.tax.value}%`
                   : 'Non Taxable'}
               </p> */}
+              <span className='font-medium md:hidden block text-end text-2xl text-[#0D1A8B]'>
+                {advert?.currency?.symbol}
+
+                {advert?.price}
+              </span>
+              <span className='text-sm md:hidden block text-end font-medium text-[#0D1A8B]'>
+                {' '}
+                {advert?.tax?.value
+                  ? `Tax: ${advert.tax.value}%`
+                  : 'Non Taxable'}
+              </span>
+              <div className='flex md:hidden  flex-row'>
+                <CiLocationOn color='text-[#0D1A8B]' />
+                <p className='text-sm '>{city} </p>
+                <br></br>
+              </div>
             </div>
           </div>
 
-          <div className="w-11/12 text-start ">
-            {" "}
+          <div className='w-11/12 text-start '>
+            {' '}
             {/* <p className='text-xs md:hidden block -mt-5 md:-mt-0 -me-8 md:-me-0 font-semibold text-[#696E9D]'>
               {advert.sub_title}
             </p> */}
           </div>
-          {price_type == "1" ? (
-            <div className="sm:hidden block">
+          {price_type == '1' ? (
+            <div className='sm:hidden block'>
               <OfferSectionHeader advert={advert} />
             </div>
           ) : (
-            ""
+            ''
           )}
-          <div className="flex xl:flex-row flex-col gap-2 md:gap-6 mt-8 items-start ">
+          <div className='flex xl:flex-row flex-col gap-2 md:gap-6 mt-8 items-start '>
             <div
               className={`${
-                price_type == "enterInfo" ? "xl:w-8/12" : "w-full"
+                price_type == 'enterInfo' ? 'xl:w-8/12' : 'w-full'
               }  w-full overflow-x-hidden`}
             >
-              <div className="extraSm:hidden lg:block sm:overflow-x-hidden overflow-x-scroll tabs-div">
+              <div className='extraSm:hidden lg:block sm:overflow-x-hidden overflow-x-scroll tabs-div'>
                 <Tabs
                   tabs={tabs}
                   selectedTab={selectedTab}
                   handleTabClick={handleTabClick}
-                  className="sm:text-base text-sm sm:w-full"
+                  className='sm:text-base text-sm sm:w-full'
                 />
               </div>
-              <div className=" extraSm:hidden lg:block tab-content xl:px-6 py-10">
-                {selectedTab === "itemOverview" && (
+              <div className=' extraSm:hidden lg:block tab-content xl:px-6 py-10'>
+                {selectedTab === 'itemOverview' && (
                   <ItemOverview advert={advert} />
                 )}
-                {selectedTab === "specifications" && (
+                {selectedTab === 'specifications' && (
                   <Specifications advert={advert} />
                 )}
-                {selectedTab === "itemVideos" && <ItemVideos advert={advert} />}
+                {selectedTab === 'itemVideos' && <ItemVideos advert={advert} />}
               </div>
-              <div className="extraSm:block lg:hidden">
-                <MobileDropdownMenu advert={advert} title={"Overview"} />
-                <MobileDropdownMenu advert={advert} title={"Specifications"} />
-                <MobileDropdownMenu advert={advert} title={"Videos"} />
+              <div className='extraSm:block lg:hidden'>
+                <MobileDropdownMenu advert={advert} title={'Overview'} />
+                <MobileDropdownMenu advert={advert} title={'Specifications'} />
+                <MobileDropdownMenu advert={advert} title={'Videos'} />
               </div>
               <div>
-                <p className="text-[#11133D] font-semibold sm:text-2xl text-xl mt-14 mb-2">
+                <p className='text-[#11133D] font-semibold sm:text-2xl text-xl mt-14 mb-2'>
                   Seller Notes
                 </p>
-                <p className="text-[#8891B2] sm:leading-loose sm:text-base text-sm leading-loose">
+                <p className='text-[#8891B2] sm:leading-loose sm:text-base text-sm leading-loose'>
                   {description}
                 </p>
 
@@ -457,16 +823,16 @@ export const ItemDetailPage = () => {
             </div> */}
               </div>
             </div>
-            {price_type == "enterInfo" ? (
+            {price_type == 'enterInfo' ? (
               <MakeOfferSection advert={advert} />
             ) : (
-              ""
+              ''
             )}
           </div>
 
-          <div className="mt-28 mb-10">
-            <HomeHeading heading="More Like This" />
-            <div className=" mt-5 grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-10 ">
+          <div className='mt-28 mb-10'>
+            <HomeHeading heading='More Like This' />
+            <div className=' mt-5 grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-10 '>
               {sliceListings?.length == 0 ? (
                 <p>No Related Listings Found</p>
               ) : (
@@ -515,54 +881,61 @@ export const ItemDetailPage = () => {
         <>
           {showModal ? (
             <>
-              <div className="justify-center items-center flex my-10 overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none">
-                <div className="relative w-full my-10 mx-auto max-w-3xl">
+              <div className='justify-center items-center flex my-10 overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none'>
+                <div className='relative w-full my-10 mx-auto max-w-3xl'>
                   <br />
-                  <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+                  <div className='bg-white rounded-lg shadow-lg overflow-hidden'>
                     {/* Modal Header */}
-                    <div className="flex justify-between items-center p-4" >
-                      {" "}
+                    <div className='flex justify-between items-center w-full p-4'>
+                      {' '}
                       {/* Added close button container */}
-                      <button type="button" onClick={() => showModal(false)}>
-                        <svg
-                          className="w-6 h-6 text-gray-700 hover:text-gray-500"
-                          fill="none"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                        >
-                          <path d="M6 18L18 6M6 6l12 12"></path>
-                        </svg>
-                      </button>
-                      <h3 className="text-xl font-medium text-gray-900">
+                      <h3 className='text-xl font-medium text-gray-900'>
                         Report this ad
                       </h3>
-                      
                     </div>
 
                     {/* Modal Body */}
                     <br />
                     <br />
-                    <div className="p-4">
-                      <HomeHeading heading="Report this ad" />
-                      <br />
-
-                      <div className="flex flex-col lg:flex-row rounded-lg w-[100%]  border p-2">
-                        <div className="bg-center bg-no-repeat rounded-lg w-full lg:w-[300px] overflow-hidden">
+                    <div className='p-4'>
+                      <div className='flex justify-between items-center py-4'>
+                        <HomeHeading heading='Report this ad' />
+                        <br />
+                        <button
+                          type='button'
+                          className='bg-red rounded-lg -mt-32'
+                          onClick={() => setShowModal(false)}
+                        >
+                          <svg
+                            className='w-6 h-6 text-gray-700 hover:text-gray-500'
+                            fill='none'
+                            stroke-linecap='round'
+                            stroke-linejoin='round'
+                            stroke-width='2'
+                            viewBox='0 0 24 24'
+                            stroke='currentColor'
+                          >
+                            <path d='M6 18L18 6M6 6l12 12'></path>
+                          </svg>
+                        </button>
+                      </div>
+                      <div
+                        className='flex flex-col lg:flex-row rounded-lg w-[100%] 
+                       border p-2'
+                      >
+                        <div className='bg-center bg-no-repeat rounded-lg w-full lg:w-[300px] overflow-hidden'>
                           <Slider
-                            className="main-slider"
+                            className='main-slider'
                             {...settings}
                             asNavFor={nav1}
-                            ref={(slider) => setSlider1(slider)}
+                            ref={slider => setSlider1(slider)}
                           >
-                            {" "}
-                            <div className="h-[150px] md:w-full  overflow-hidden rounded-lg">
+                            {' '}
+                            <div className='h-[150px] md:w-full  overflow-hidden rounded-lg'>
                               {advert?.images?.map((item, idx) => (
                                 <div key={item.id}>
                                   <img
-                                    className="w-full h-full object-cover"
+                                    className='w-full h-full object-cover'
                                     src={item.image}
                                     alt={item.alt}
                                   />
@@ -571,17 +944,17 @@ export const ItemDetailPage = () => {
                             </div>
                           </Slider>
                         </div>
-                        <div className="flex flex-col  justify-start items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0">
-                          <div className="flex justify-between lg:items-center w-full mt-0 md:mt-4 lg:mt-0">
-                            <div className="flex justify-between items-center w-full">
+                        <div className='flex flex-col  justify-start items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0'>
+                          <div className='flex justify-between lg:items-center w-full mt-0 md:mt-4 lg:mt-0'>
+                            <div className='flex justify-between items-center w-full'>
                               <div>
-                                <p className="text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]">
+                                <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]'>
                                   {advert.title} | {advert.year}
                                 </p>
                               </div>
 
-                              <div className="flex items-center">
-                                <p className="mt-3">
+                              <div className='flex items-center'>
+                                <p className='mt-3'>
                                   {advert?.currency?.symbol}
                                   {advert?.price}
                                 </p>
@@ -589,88 +962,88 @@ export const ItemDetailPage = () => {
                             </div>
                           </div>
 
-                          <div className="lg:w-[90%] ms-0 md:ms-0 w-full">
-                            <div className="flex flex-wwrap justify-start lg:justify-between items-center w-full">
-                              <div className="flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto">
+                          <div className='lg:w-[90%] ms-0 md:ms-0 w-full'>
+                            <div className='flex flex-wwrap justify-start lg:justify-between items-center w-full'>
+                              <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                                 <img
-                                  src="/ListingCard/manufacturer-svgrepo-com 1.svg"
-                                  alt=""
-                                  className="w-[20px] h-[20px] hidden md:block"
+                                  src='/ListingCard/manufacturer-svgrepo-com 1.svg'
+                                  alt=''
+                                  className='w-[20px] h-[20px] hidden md:block'
                                 />
-                                <div className="flex flex-col justify-start items-start md:ml-2 ml-0 mt-5">
-                                  <p className="text-[#11133D] text-[10px] lg:text-[15px] font-medium">
+                                <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
+                                  <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                                     Make
                                   </p>
-                                  <p className="text-[#696E9D] text-[10px] lg:text-[15px] font-normal ">
+                                  <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal '>
                                     {make?.name}
                                   </p>
                                 </div>
                               </div>
-                              <div className="flex justify-start mx-auto sm:mx-0 items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto">
+                              <div className='flex justify-start mx-auto sm:mx-0 items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                                 <img
-                                  src="/ListingCard/shoppingmode.svg"
-                                  alt=""
-                                  className="w-[20px] h-[20px] hidden md:block"
+                                  src='/ListingCard/shoppingmode.svg'
+                                  alt=''
+                                  className='w-[20px] h-[20px] hidden md:block'
                                 />
-                                <div className="flex flex-col justify-start items-start md:ml-2 ml-0 mt-5 w-full overflow-hidden">
-                                  <p className="text-[#11133D] text-[10px] lg:text-[15px] font-medium">
+                                <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5 w-full overflow-hidden'>
+                                  <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                                     Model
                                   </p>
-                                  <p className="text-[#696E9D] text-[10px] lg:text-[15px] font-normal overflow-hidden overflow-ellipsis">
+                                  <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal overflow-hidden overflow-ellipsis'>
                                     {model?.name && model.name.length > 7
                                       ? `${model.name.slice(0, 5)}...`
                                       : model?.name}
                                   </p>
                                 </div>
                               </div>
-                              <div className="flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto">
+                              <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                                 <img
-                                  src="/ListingCard/Frame.svg"
-                                  alt=""
-                                  className="w-[20px] h-[20px] hidden md:block"
+                                  src='/ListingCard/Frame.svg'
+                                  alt=''
+                                  className='w-[20px] h-[20px] hidden md:block'
                                 />
-                                <div className="flex flex-col justify-start items-start md:ml-2 ml-0 mt-5">
-                                  <p className="text-[#11133D] text-[10px] lg:text-[15px] font-medium">
+                                <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
+                                  <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                                     Condition
                                   </p>
-                                  <p className="text-[#696E9D] text-[10px]  lg:text-[15px] font-normal">
+                                  <p className='text-[#696E9D] text-[10px]  lg:text-[15px] font-normal'>
                                     {condition?.name}
                                   </p>
                                 </div>
                               </div>
-                              <div className="flex justify-start ms-3 md:ms-0 items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto">
+                              <div className='flex justify-start ms-3 md:ms-0 items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                                 <img
-                                  src="/ListingCard/Frame (1).svg"
-                                  alt=""
-                                  className="w-[20px] h-[20px] hidden md:block"
+                                  src='/ListingCard/Frame (1).svg'
+                                  alt=''
+                                  className='w-[20px] h-[20px] hidden md:block'
                                 />
-                                <div className="flex flex-col justify-start items-start md:ml-2 ml-0 mt-5">
-                                  <p className="text-[#11133D] text-[10px] lg:text-[15px] font-medium">
+                                <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
+                                  <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                                     Year
                                   </p>
-                                  <p className="text-[#696E9D] text-[10px] lg:text-[15px] font-normal">
+                                  <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal'>
                                     {year}
                                   </p>
                                 </div>
                               </div>
                             </div>
                           </div>
-                          <hr className="bg-[#F1E5CA] border-[1px] w-[100%] mt-2 mx-auto lg:pe-4" />
+                          <hr className='bg-[#F1E5CA] border-[1px] w-[100%] mt-2 mx-auto lg:pe-4' />
 
-                          <div className="flex gap-4 items-center ">
+                          <div className='flex gap-4 items-center '>
                             <img
                               src={image_field || main_picture || userProfile}
-                              className="rounded-lg w-[40px] h-[40px] object-cover"
+                              className='rounded-lg w-[40px] h-[40px] object-cover'
                             />
                             <div>
-                              <p className="text-[#11133D] font-semibold">
+                              <p className='text-[#11133D] font-semibold'>
                                 {user_name}
                               </p>
-                              <p className="text-sm text-[#696E9D]">
-                                Member Since{" "}
+                              <p className='text-sm text-[#696E9D]'>
+                                Member Since{' '}
                                 {convertTimestampToMonthYear(created_at)}
                               </p>
-                              <p className="text-[#11133D] font-semibold text-sm">
+                              <p className='text-[#11133D] font-semibold text-sm'>
                                 {city}, {getCountry(country)?.name}
                               </p>
                             </div>
@@ -678,23 +1051,23 @@ export const ItemDetailPage = () => {
                         </div>
                       </div>
 
-                      <div className="mt-6">
+                      <div className='mt-6'>
                         <form>
-                          <div className="mb-4">
+                          <div className='mb-4'>
                             <label
-                              htmlFor="report-category"
-                              className="block text-gray-700 mb-2"
+                              htmlFor='report-category'
+                              className='block text-gray-700 mb-2'
                             >
                               Report category
                             </label>
                             <select
-                              id="report-category"
-                              name="report-category"
-                              className="w-full border border-gray-300 rounded-md p-2"
+                              id='report-category'
+                              name='report-category'
+                              className='w-full border border-gray-300 rounded-md p-2'
                               value={reportCategory}
                               onChange={handleCategoryChange}
                             >
-                              <option value="">Select a category</option>
+                              <option value=''>Select a category</option>
                               {Object.entries(optionsData.category).map(
                                 ([key, label]) => (
                                   <option key={key} value={key}>
@@ -704,25 +1077,25 @@ export const ItemDetailPage = () => {
                               )}
                             </select>
                           </div>
-                          <div className="mb-4">
+                          <div className='mb-4'>
                             <label
-                              htmlFor="report-reason"
-                              className="block text-gray-700 mb-2"
+                              htmlFor='report-reason'
+                              className='block text-gray-700 mb-2'
                             >
                               Reason for report
                             </label>
                             <select
-                              id="report-reason"
-                              name="report-reason"
-                              className="w-full border border-gray-300 rounded-md p-2"
+                              id='report-reason'
+                              name='report-reason'
+                              className='w-full border border-gray-300 rounded-md p-2'
                               value={reportReason}
                               onChange={handleReasonChange}
                               disabled={!reportCategory}
                             >
-                              <option value="">Select a reason</option>
+                              <option value=''>Select a reason</option>
                               {reportCategory &&
                                 optionsData.reason[reportCategory].map(
-                                  (option) => (
+                                  option => (
                                     <option
                                       key={option.value}
                                       value={option.value}
@@ -733,25 +1106,25 @@ export const ItemDetailPage = () => {
                                 )}
                             </select>
                           </div>
-                          <div className="mb-4">
+                          <div className='mb-4'>
                             <label
-                              htmlFor="detailed-reason"
-                              className="block text-gray-700 mb-2"
+                              htmlFor='detailed-reason'
+                              className='block text-gray-700 mb-2'
                             >
                               Detailed Reason
                             </label>
                             <select
-                              id="detailed-reason"
-                              name="detailed-reason"
-                              className="w-full border border-gray-300 rounded-md p-2"
+                              id='detailed-reason'
+                              name='detailed-reason'
+                              className='w-full border border-gray-300 rounded-md p-2'
                               value={detailedReason}
                               onChange={handleDetailedReasonChange}
                               disabled={!reportReason}
                             >
-                              <option value="">Select a detailed reason</option>
+                              <option value=''>Select a detailed reason</option>
                               {reportReason &&
                                 optionsData.detailedReason[reportReason].map(
-                                  (option) => (
+                                  option => (
                                     <option
                                       key={option.value}
                                       value={option.value}
@@ -763,8 +1136,8 @@ export const ItemDetailPage = () => {
                             </select>
                           </div>
                           <button
-                            type="submit"
-                            className="w-full bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600"
+                            type='submit'
+                            className='w-full bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600'
                           >
                             Report now
                           </button>
@@ -775,7 +1148,7 @@ export const ItemDetailPage = () => {
                 </div>
               </div>
               {/* Background overlay */}
-              <div className="opacity-25 fixed inset-0 z-40 bg-black"></div>
+              <div className='opacity-25 fixed inset-0 z-40 bg-black'></div>
             </>
           ) : null}
         </>
