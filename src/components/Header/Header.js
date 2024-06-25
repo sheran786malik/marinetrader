@@ -327,7 +327,7 @@ const Header = ({ menuState, setMenuState }) => {
                   to="/register"
                   className="bg-[#0D1A8B] text-white text-sm sm:text-base lg:hidden items-center rounded-md p-5"
                 >
-                   Advertise your {selectedCategory ||  "Watercraft"} +
+                   Advertise your{selectedCategory ||  "Watercraft"}+
                 </Link>
               </div>
 
@@ -424,7 +424,7 @@ const Header = ({ menuState, setMenuState }) => {
                     </div>
                   ))
                 ) : (
-                  <p>No offers available</p>
+                  ""
                 )} 
               </div>
               
@@ -478,7 +478,7 @@ const Header = ({ menuState, setMenuState }) => {
               <Link to="/">
                 <img
                   src={logo}
-                  className="w-28 my-2 mx-4 extraSm:block lg:hidden"
+                  className="w-28 my-2 mx-4 extraSm:block lg:h"
                 />
               </Link>
             </div>
