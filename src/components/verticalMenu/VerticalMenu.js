@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from "react";
 import {
   FaAddressBook,
   FaCalendarAlt,
@@ -8,20 +8,20 @@ import {
   FaNewspaper,
   FaSignOutAlt,
   FaStore,
-} from 'react-icons/fa';
-import { Link, NavLink, useLocation, useSearchParams } from 'react-router-dom';
-import { AuthContext } from '../../Context/AuthContext';
+} from "react-icons/fa";
+import { Link, NavLink, useLocation, useSearchParams } from "react-router-dom";
+import { AuthContext } from "../../Context/AuthContext";
 
-import { logo } from '../../assets';
+import { logo } from "../../assets";
 import {
   closeModal,
   openModal,
-} from '../../utils/ModalOpeningClosingFunctions';
-import CustomDropdownMenu from '../CustomDropdownMenu.js';
-import CountriesDropdown from '../Header/CountriesDropdown.js';
-import Modal from '../Modal';
-import SignOutModal from '../SignOutModal';
-import GoogleTranslate from '../Header/GoogleTranslate';
+} from "../../utils/ModalOpeningClosingFunctions";
+import CustomDropdownMenu from "../CustomDropdownMenu.js";
+import CountriesDropdown from "../Header/CountriesDropdown.js";
+import Modal from "../Modal";
+import SignOutModal from "../SignOutModal";
+import GoogleTranslate from "../Header/GoogleTranslate";
 const VerticalMenu = ({ menuState, setMenuState }) => {
   const { country } = useContext(AuthContext);
   const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
@@ -34,20 +34,20 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
   };
 
   const [countryCode, setCountryCode] = useState(
-    JSON.parse(localStorage.getItem('selectedCountry'))?.countryCode || 'GB'
+    JSON.parse(localStorage.getItem("selectedCountry"))?.countryCode || "GB"
   );
   const paths = [
-    '/',
-    '/:id/list',
-    '/list',
-    '/:id/itemDetails',
-    '/itemDetails',
-    '/:id',
+    "/",
+    "/:id/list",
+    "/list",
+    "/:id/itemDetails",
+    "/itemDetails",
+    "/:id",
   ];
   useEffect(() => {
     if (countryCode) {
       localStorage.setItem(
-        'selectedCountry',
+        "selectedCountry",
         `{"countryName":"","countryCode":"${countryCode}"}`
       );
       setSearchParams({ country: countryCode.toLowerCase() });
@@ -56,7 +56,7 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
 
   const [coordinates, setCoordinates] = useState(null);
   useEffect(() => {
-    if (!localStorage.getItem('selectedCountry')) {
+    if (!localStorage.getItem("selectedCountry")) {
       requestGeolocationPermission();
     }
   }, []);
@@ -64,24 +64,24 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
   function requestGeolocationPermission() {
     if (navigator.permissions) {
       navigator.permissions
-        .query({ name: 'geolocation' })
+        .query({ name: "geolocation" })
         .then(function (permissionStatus) {
-          if (permissionStatus.state === 'granted') {
+          if (permissionStatus.state === "granted") {
             getCurrentPosition();
-          } else if (permissionStatus.state === 'prompt') {
+          } else if (permissionStatus.state === "prompt") {
             navigator.geolocation.getCurrentPosition(
               getCurrentPosition,
               showError
             );
           } else {
-            setCoordinates('Geolocation permission denied.');
+            setCoordinates("Geolocation permission denied.");
             setLoading(false);
           }
         });
     } else if (navigator.geolocation) {
       getCurrentPosition();
     } else {
-      setCoordinates('Geolocation is not supported by this browser.');
+      setCoordinates("Geolocation is not supported by this browser.");
       setLoading(false);
     }
   }
@@ -98,7 +98,7 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
   }
 
   function showPosition(position, spotlightCountries) {
-    console.log('arryspot', spotlightCountries);
+    console.log("arryspot", spotlightCountries);
     const latitude = position.coords.latitude;
     const longitude = position.coords.longitude;
 
@@ -109,23 +109,23 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
 
     // Sending a GET request to the Nominatim API
     fetch(url, spotlightCountries)
-      .then(response => {
+      .then((response) => {
         if (!response.ok) {
-          throw new Error('Failed to fetch address');
+          throw new Error("Failed to fetch address");
         }
         return response.json();
       })
-      .then(data => {
+      .then((data) => {
         // Extracting the address from the response
-        const country_code = data?.address?.country_code?.toUpperCase() ?? 'GB';
+        const country_code = data?.address?.country_code?.toUpperCase() ?? "GB";
 
         // Check if the country code exists in the spotlight countries list
-        const newSpotlightArray = spotlightCountries.map(e =>
+        const newSpotlightArray = spotlightCountries.map((e) =>
           e.country_code.toUpperCase()
         );
         const countryCodenew = newSpotlightArray.includes(country_code)
           ? country_code
-          : 'GB';
+          : "GB";
 
         // Setting the coordinates and address to state
 
@@ -133,11 +133,11 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
 
         setLoading(false);
       })
-      .catch(error => {
-        console.error('Error', error);
+      .catch((error) => {
+        console.error("Error", error);
 
         // Handling any errors
-        setCoordinates('Error fetching address.');
+        setCoordinates("Error fetching address.");
         setLoading(false);
       });
   }
@@ -145,19 +145,19 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
   function showError(error) {
     switch (error.code) {
       case error.PERMISSION_DENIED:
-        setCoordinates('User denied the request for Geolocation.');
+        setCoordinates("User denied the request for Geolocation.");
         break;
       case error.POSITION_UNAVAILABLE:
-        setCoordinates('Location information is unavailable.');
+        setCoordinates("Location information is unavailable.");
         break;
       case error.TIMEOUT:
-        setCoordinates('The request to get user location timed out.');
+        setCoordinates("The request to get user location timed out.");
         break;
       case error.UNKNOWN_ERROR:
-        setCoordinates('An unknown error occurred.');
+        setCoordinates("An unknown error occurred.");
         break;
       default:
-        setCoordinates('An error occurred.');
+        setCoordinates("An error occurred.");
     }
     setLoading(false);
   }
@@ -171,15 +171,15 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
     }
 
     // Check if the current location pathname starts with "/itemDetails/"
-    if (location.pathname.startsWith('/listings/')) {
+    if (location.pathname.startsWith("/listings/")) {
       return true;
     }
 
     // Check if the current path matches any of the paths in the array
-    const isDynamicPath = paths.some(path => {
+    const isDynamicPath = paths.some((path) => {
       // Use a regular expression to match dynamic routes like "/:id"
       const regex = new RegExp(
-        '^' + path.replace(/:[^\s/]+/g, '(\\d{1,2}|[a-zA-Z]{2})') + '$'
+        "^" + path.replace(/:[^\s/]+/g, "(\\d{1,2}|[a-zA-Z]{2})") + "$"
       );
       return regex.test(location.pathname);
     });
@@ -192,36 +192,38 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
   return (
     <>
       <div
-        id='sidebar-menu'
+        id="sidebar-menu"
         className={`w-72 ${
-          IsHomePage() ? '' : 'dashboard-page'
+          IsHomePage() ? "" : "dashboard-page"
         } p-4 pb-20 bg-white fixed top-0 bottom-0 overflow-y-scroll z-[20] text-sm  transition-transform ${
-          menuState ? '-translate-x-0' : ' -translate-x-96'
+          menuState ? "-translate-x-0" : " -translate-x-96"
         } `}
       >
-        <div className='flex justify-center mb-16'>
-          <Link to='/'>
-            {' '}
-            <img src={logo} className='w-28' />
-          </Link>
+        <div className="flex justify-center mb-16">
+        <Link to="/">
+                <img
+                  src={logo}
+                  className="w-28 my-2 mx-4 extraSm:block"
+                />
+              </Link>
         </div>
         <nav>
           <ul>
-            <li className='mb-4'>
+            <li className="mb-4">
               <NavLink
-                to='/dashboard'
-                className='flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200'
+                to="/dashboard"
+                className="flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200"
               >
-                <FaHome className='mr-3' size={18} />
+                <FaHome className="mr-3" size={18} />
                 Dashboard
               </NavLink>
             </li>
-            <li className='mb-4'>
+            <li className="mb-4">
               <NavLink
-                to='/selling'
-                className='flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200'
+                to="/selling"
+                className="flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200"
               >
-                <FaStore className='mr-3' size={18} />
+                <FaStore className="mr-3" size={18} />
                 Selling
               </NavLink>
             </li>
@@ -252,33 +254,33 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
                 Events
               </NavLink>
             </li>{' '} */}
-            {seller_type != 'private seller' ? (
-              <li className='mb-4'>
+            {seller_type != "private seller" ? (
+              <li className="mb-4">
                 <NavLink
-                  to='/subscriptions'
-                  className='flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200'
+                  to="/subscriptions"
+                  className="flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200"
                 >
-                  <FaClipboardList className='mr-3' size={18} />
+                  <FaClipboardList className="mr-3" size={18} />
                   Subscriptions
                 </NavLink>
               </li>
             ) : (
-              ''
+              ""
             )}
-            <li className='mb-4'>
+            <li className="mb-4">
               <NavLink
-                to='/contact'
-                className='flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200'
+                to="/contact"
+                className="flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200"
               >
-                <FaEnvelope className='mr-3' size={18} />
+                <FaEnvelope className="mr-3" size={18} />
                 Contact MT
               </NavLink>
             </li>
             <li
-              className='flex cursor-pointer items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200'
+              className="flex cursor-pointer items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200"
               onClick={() => openModal(setIsSignOutModalOpen)}
             >
-              <FaSignOutAlt className='mr-3' size={18} /> Sign Out
+              <FaSignOutAlt className="mr-3" size={18} /> Sign Out
             </li>
             {/* <li className='mb-4'>
             
@@ -301,18 +303,20 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
                 }
               />
             </li> */}
-            <li className='mb-4  rounded-lg mt-10 p-4 flex items-center'>
+            <li className="mb-4  rounded-lg mt-10 p-4 flex items-center">
               <CustomDropdownMenu
                 buttonToOpenMenu={
-                  <div className='flex items-center mb-10 '>
+                  <div className="flex items-center mb-10 ">
                     <img
-                      className='w-10 h-10 object-cover mr-3'
+                      className="w-10 h-10 object-cover mr-3"
                       src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${
-                        countryCode || 'GB'
+                        countryCode || "GB"
                       }.svg`}
                       alt={`Flag for ${countryCode}`}
                     />
-                    <span className='text-lg text-[#8891B2] rounded-xl'>{countryCode}</span>
+                    <span className="text-lg text-[#8891B2] rounded-xl">
+                      {countryCode}
+                    </span>
                   </div>
                 }
                 children={
@@ -325,10 +329,10 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
             </li>
           </ul>
         </nav>
-        <div className='mt-14 text-white relative flex justify-center'>
+        <div className="mt-14 text-white relative flex justify-center">
           {/* <div className='items-center top-1/2 -translate-y-1/2'> */}
-            {/* <GoogleTranslate/> */}
-            <GoogleTranslate/>
+          {/* <GoogleTranslate/> */}
+          <GoogleTranslate />
           {/* </div> */}
         </div>
       </div>
@@ -338,17 +342,17 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
           onClick={() => {
             toggleMenu();
           }}
-          className='fixed inset-0 w-full bg-black bg-opacity-40 z-10  block'
+          className="fixed inset-0 w-full bg-black bg-opacity-40 z-10  block"
         ></div>
       ) : (
-        ''
+        ""
       )}
 
       <Modal
         isOpen={isSignOutModalOpen}
         onClose={() => closeModal(setIsSignOutModalOpen)}
-        opacity='bg-opacity-40'
-        padding='p-6'
+        opacity="bg-opacity-40"
+        padding="p-6"
       >
         <SignOutModal
           setMenuState={setMenuState}

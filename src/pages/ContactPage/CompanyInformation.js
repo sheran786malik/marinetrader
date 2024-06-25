@@ -27,17 +27,17 @@ const CompanyInformation = ({ phone_no, email, city, country }) => {
       <div className="flex items-start gap-3">
         <FaMapMarkedAlt size={30} color="#8891B2" />
         <p className="text-[#8891B2] text-sm">
-          {city}, {getCountry(country)?.name}
+          Copthorne, UK
         </p>
       </div>
       <div className="flex items-center gap-3 mt-4">
         <FaEnvelope color="#8891B2" size={17} />
-        <p className="text-[#8891B2] text-sm">{email}</p>
+        <p className="text-[#8891B2] text-sm">marinetrader123@gmail.com</p>
       </div>
-      <div className="flex items-center gap-3 mt-4">
+      {/* <div className="flex items-center gap-3 mt-4">
         <FaPhone color="#8891B2" size={17} />
-        <p className="text-[#8891B2] text-sm">{phone_no}</p>
-      </div>
+        <p className="text-[#8891B2] text-sm">xxxxxxx</p>
+      </div> */}
       {/* <div className="flex items-center gap-3 mt-4">
         <FaInstagram color="#8891B2" size={20} />
         <p className="text-[#8891B2] text-sm">@Marinetrader_com</p>

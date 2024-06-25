@@ -33,6 +33,7 @@
     "react-scripts": "5.0.1",
     "react-shadow-root": "^6.2.0",
     "react-slick": "^0.30.1",
+    "react-slider": "^2.0.6",
     "react-svg": "^16.1.32",
     "react-toastify": "^10.0.4",
     "react-tooltip": "^5.26.3",
