@@ -15,11 +15,11 @@ import { fetchOptions } from "../../utils/fetch/fetchData.js";
 import { isUserLoggedIn } from "../../utils/isLoggedIn.js";
 import FeedbackModal from "../Feedback/FeedbackModal.js";
 import Modal from "../Modal.js";
+
 const Header = ({ menuState, setMenuState }) => {
   const { selectedCategory } = useContext(AuthContext);
   const { country } = useContext(AuthContext);
   const { spotlightCountries } = useContext(AuthContext);
-  console.log("Hello Log");
   console.log("SpotLight Countries", spotlightCountries);
   console.log("Auth", AuthContext);
   const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false);
@@ -327,7 +327,7 @@ const Header = ({ menuState, setMenuState }) => {
                   to="/register"
                   className="bg-[#0D1A8B] text-white text-sm sm:text-base lg:hidden items-center rounded-md p-5"
                 >
-                   Advertise your{selectedCategory ||  "Watercraft"}+
+                   Advertise you  Watercraft
                 </Link>
               </div>
 
@@ -468,18 +468,20 @@ const Header = ({ menuState, setMenuState }) => {
           ) : (
             <div className="flex items-center gap-7">
         
-              <Link
-                to="/login"
-                className="text-[#0D1A8B] font-medium sm:block hidden"
-              >
-                Advertise your {selectedCategory ||  "Watercraft"}+
-              </Link>
+              
             
-              <Link to="/">
+              {/* <Link to="/">
                 <img
                   src={logo}
                   className="w-28 my-2 mx-4 extraSm:block lg:h"
                 />
+              </Link> */}
+              <Link
+                to="/login"
+                className="bg-[#0D1A8B] text-white text-sm sm:text-base lg:hidden items-center rounded-md p-5"
+                
+              >
+                Advertise your Watercraft
               </Link>
             </div>
           )}
