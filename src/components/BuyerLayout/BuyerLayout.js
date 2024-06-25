@@ -55,19 +55,19 @@
 // };
 
 // export default BuyerLayout;import React, { useContext, useEffect, useState } from "react";
-import React, { useContext, useEffect, useState } from "react";
-import Header from "../../components/Header/Header";
-import Footer from "../Footer/Footer";
-import VerticalMenu from "../../components/verticalMenu/VerticalMenu";
-import LoadingWrapper from "../../utils/LoadingWrapper";
-import { AuthContext } from "../../Context/AuthContext";
+import React, { useContext, useEffect, useState } from 'react';
+import { AuthContext } from '../../Context/AuthContext';
+import Header from '../../components/Header/Header';
+import VerticalMenu from '../../components/verticalMenu/VerticalMenu';
+import LoadingWrapper from '../../utils/LoadingWrapper';
+import Footer from '../Footer/Footer';
 
 const BuyerLayout = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [menuState, setMenuState] = useState(false);
   const { categories } = useContext(AuthContext);
 
-  const handleMenuStateChange = (newState) => {
+  const handleMenuStateChange = newState => {
     setMenuState(newState);
   };
 
@@ -84,9 +84,9 @@ const BuyerLayout = ({ children }) => {
         menuState={menuState}
         setMenuState={handleMenuStateChange}
       />
-      <LoadingWrapper loading={loading} className="top-0 -translate-x-1/2">
+      <LoadingWrapper loading={loading} className='top-0 -translate-x-1/2'>
         {children}
-      
+
         <Footer />
       </LoadingWrapper>
     </>

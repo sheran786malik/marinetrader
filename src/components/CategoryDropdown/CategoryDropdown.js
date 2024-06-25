@@ -1,12 +1,16 @@
 import axios from 'axios';
 import { Field, Form, Formik } from 'formik';
 import React, { useContext, useEffect, useState } from 'react';
+import ReactSlider from 'react-slider';
 import { SERVER_BASE_URL, categoriesList } from '../..';
 import { AuthContext } from '../../Context/AuthContext';
 import { CategorySelectDropdown } from '../CategorySelectDropdown';
+import './Price.css';
 
-const CategoryDropdown = ({ onSubmit, category }) => {
+const CategoryDropdown = ({ onSubmit, category ,make}) => {
   const handleSubmit = values => {
+    console.log('Submission Form', values);
+
     onSubmit(values);
   };
 
@@ -44,7 +48,9 @@ const CategoryDropdown = ({ onSubmit, category }) => {
       fetchModalsByMake();
     }
   }, [selectedCategory, refresh]);
-  console.log(selectedCategory);
+
+  const [value, setValue] = React.useState([1500, 20000]);
+
   return (
     <Formik
       initialValues={{
@@ -54,12 +60,14 @@ const CategoryDropdown = ({ onSubmit, category }) => {
         type: '',
         condition: '',
         year: '',
+        price_to: value[1],
+        price_from: value[0],
       }}
       onSubmit={handleSubmit}
     >
       {({ isValid, values, setErrors, setTouched, setFieldValue }) => (
         <Form className='bg-white shadow-md rounded-lg sm:px-8 px-4 w-full py-8 mb-4'>
-          <div className='mb-4'>
+          <div className=''>
             <div className='flex lg:flex-row gap-4 '>
               <div className='w-full text-sm'>
                 <label
@@ -85,9 +93,6 @@ const CategoryDropdown = ({ onSubmit, category }) => {
                   name='category'
                   className='border-[#CECED7] mb-4 text-[#8891B2] border-2 rounded-md p-3 w-full sm:appearance-auto appearance-auto'
                 >
-                  {/* <option value={selectedCategory?.id}>
-                    {selectedCategory?.name || "Select Category"}
-                  </option> */}
                   <option value='0'>any</option>
                   {categories.map(({ name, id }) => {
                     return (
@@ -98,9 +103,7 @@ const CategoryDropdown = ({ onSubmit, category }) => {
                   })}
                 </Field>
               </div>
-              {console.log(values)}
               <CategorySelectDropdown
-                // valueAsString={true}
                 value={values?.make}
                 label='Make'
                 name='make'
@@ -117,7 +120,6 @@ const CategoryDropdown = ({ onSubmit, category }) => {
                 label='Model'
                 name='model'
                 options={modals}
-                // valueAsString={true}
                 value={values?.model}
                 onChange={e => {
                   setFieldValue('model', e.target.value);
@@ -132,37 +134,42 @@ const CategoryDropdown = ({ onSubmit, category }) => {
                   setFieldValue('type', e.target.value);
                 }}
               />
-              {/* <CategorySelectDropdown
-                label="Max Price"
-                name="max_price"
-                options={types}
-                value={values?.type}
-                onChange={(e) => {
-                  setFieldValue("type", e.target.value);
-                }}
-              /> */}
             </div>
-            {/* <div className="flex lg:flex-row gap-4 ">
-              <CategorySelectDropdown
-                label="Condition"
-                name="condition"
-                options={conditions}
-                value={values?.condition}
-                onChange={(e) => {
-                  setFieldValue("condition", e.target.value);
-                }}
-              />
-              <CategorySelectDropdown
-                label="Year"
-                name="year"
-                options={yearsArray}
-                value={values?.year}
-                onChange={(e) => {
-                  setFieldValue("year", e.target.value);
-                }}
-              />
-            </div> */}
           </div>
+
+
+          
+          <div>
+            <ReactSlider
+              value={value}
+              onBeforeChange={(value, index) => {
+                console.log(
+                  `onBeforeChange: ${JSON.stringify({ value, index })}`
+                );
+                setFieldValue('price_to', value[1]);
+                setFieldValue('price_from', value[0]);
+              }}
+              onChange={(value, index) => setValue(value)}
+              onAfterChange={(value, index) => {
+                console.log(
+                  `onAfterChange: ${JSON.stringify({ value, index })}`
+                );
+                setFieldValue('price_to', value[1]);
+                setFieldValue('price_from', value[0]);
+              }}
+              min={0}
+              max={120000}
+              className='horizontal-slider'
+              thumbClassName='example-thumb'
+              trackClassName='example-track'
+              renderThumb={(props, state) => (
+                <div {...props}>{state.valueNow}</div>
+              )}
+            />
+          </div>
+
+          <Field type='hidden' name='price_to' />
+          <Field type='hidden' name='price_from' />
 
           <button
             type='submit'

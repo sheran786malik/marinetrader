@@ -1,0 +1,93 @@
+.se-horizontal-slider {
+  width: 90%;
+  max-width: autos;
+  height: 50px;
+  margin-left: 10px;
+}
+
+.se-vertical-slider {
+  height: 380px;
+  width: 50px;
+}
+
+.se-example-thumb {
+  font-size: 0.5em;
+  text-align: center;
+  background-color: gray;
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+  border-radius: 50%;
+  border: 1px solid gray;
+  box-sizing: border-box;
+}
+
+.se-example-thumb.active {
+  background-color: grey;
+  border: none;
+  color: white;
+}
+
+.se-example-track {
+  position: relative;
+  border-radius: 15px;
+
+  background: #ddd;
+}
+
+.se-example-track.se-example-track-1 {
+  background: grey;
+}
+
+.se-example-track.se-example-track-2 {
+  background: #ddd;
+  border-radius: 15px;
+}
+
+.se-example-mark {
+  width: 8px;
+  height: 8px;
+  background-color: #fff;
+  cursor: pointer;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.se-horizontal-slider .se-example-track {
+  top: 20px;
+  height: 10px;
+}
+
+.se-horizontal-slider .se-example-thumb {
+  top: 10px;
+  width: 30px;
+  height: 30px;
+  line-height: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.se-horizontal-slider .se-example-mark {
+  margin: 0 calc(25px - 6px);
+  bottom: calc(50% - 6px);
+}
+
+.se-vertical-slider .se-example-thumb {
+  left: 1px;
+  width: 48px;
+  line-height: 40px;
+  height: 50px;
+  border: none !important;
+}
+
+.vertical-slider .se-example-track {
+  border: none !important;
+  left: 20px;
+  width: 10px;
+}
+
+.se-vertical-slider .se-example-mark {
+  margin: calc(25px - 6px) 0;
+  border: none !important;
+  left: calc(50% - 6px);
+}

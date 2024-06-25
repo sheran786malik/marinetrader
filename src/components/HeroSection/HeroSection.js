@@ -6,9 +6,10 @@ import CategoryDropdown from '../CategoryDropdown/CategoryDropdown';
 
 const HeroSection = () => {
   const Navigate = useNavigate();
-  const { selectedCategory } = useContext(AuthContext);
+  const { selectedCategory ,make } = useContext(AuthContext);
 
   const handleFormSubmit = async values => {
+    console.log('newValues', values);
     const queryParams = new URLSearchParams();
     if (selectedCategory?.id)
       queryParams.append('category', selectedCategory?.id);
@@ -17,9 +18,11 @@ const HeroSection = () => {
     if (values.type) queryParams.append('type', values.type);
     if (values.condition) queryParams.append('condition', values.condition);
     if (values.year) queryParams.append('year', values.year);
-
+    if (values.price_from) queryParams.append('price_from', values.price_from);
+    if (values.price_to) queryParams.append('price_to', values.price_to);
+    console.log('queryParams', queryParams.toString());
     const queryString = queryParams.toString();
-
+    console.log('queryString', queryString);
     // Navigate to list page with the constructed query string
     Navigate(`/list${queryString ? `?${queryString}` : ''}`);
   };
@@ -76,6 +79,7 @@ const HeroSection = () => {
         <CategoryDropdown
           onSubmit={handleFormSubmit}
           category={selectedCategory?.name}
+          make={make}
         />
       </div>
     </div>
