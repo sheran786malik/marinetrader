@@ -94,12 +94,16 @@ const MobileDropdownMenu = ({ advert, title }) => {
 
   return (
     <div className="menu-container mt-2">
+      <div className="w-full flex items-center justify-between bg-[#0D1A8B] text-white px-4 py-2 rounded">
+        <p>  {title} </p>
       <button
-        className="w-full flex items-center justify-between bg-[#0D1A8B] text-white px-4 py-2 rounded"
         onClick={handleClick}
       >
-        {title} {arrowIcon}
+        {arrowIcon}
       </button>
+
+      </div>
+      
 
       {title == "Overview" &&
         isOpen && // Render only if open and advert data exists

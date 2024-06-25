@@ -14,7 +14,7 @@ class ErrorBoundary extends Component {
 
   componentDidCatch(error, errorInfo) {
     // You can also log the error to an error reporting service
-    console.error("Error caught by error boundary:", error, errorInfo);
+    console.log("Error caught by error boundary:", error, errorInfo);
   }
 
   render() {

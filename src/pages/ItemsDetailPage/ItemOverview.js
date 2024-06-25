@@ -442,12 +442,12 @@ const ItemOverview = ({ advert }) => {
           })}
         </div>
         <div>
-          <p className="text-[#11133D] font-semibold sm:text-2xl text-xl mt-14 mb-2">
+          {/* <p className="text-[#11133D] font-semibold sm:text-2xl text-xl mt-14 mb-2">
             Seller Notes
           </p>
           <p className="text-[#8891B2] sm:leading-loose sm:text-base text-sm leading-loose">
             {description}
-          </p>
+          </p> */}
 
           {/* <div className="flex smallLg:flex-row flex-col items-center mt-6 gap-3">
             <img
