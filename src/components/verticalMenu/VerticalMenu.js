@@ -22,7 +22,7 @@ import CountriesDropdown from "../Header/CountriesDropdown.js";
 import Modal from "../Modal";
 import SignOutModal from "../SignOutModal";
 import GoogleTranslate from "../Header/GoogleTranslate";
-const VerticalMenu = ({ menuState, setMenuState }) => {
+const VerticalMenu = ({ menuState, setMenuState, section }) => {
   const { country } = useContext(AuthContext);
   const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
   const { spotlightCountries } = useContext(AuthContext);
@@ -199,13 +199,15 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
           menuState ? "-translate-x-0" : " -translate-x-96"
         } `}
       >
-        <div className="flex justify-center mb-16">
-        <Link to="/">
-                <img
-                  src={logo}
-                  className="w-28 my-2 mx-4 extraSm:block"
-                />
-              </Link>
+        <div className="flex justify-center mb-20">
+          <Link to="/">
+            <img
+              src={logo}
+              className="w-28 my-2 mx-4 extraSm:block lg:block"
+            />
+          </Link>
+
+          
         </div>
         <nav>
           <ul>
@@ -224,7 +226,7 @@ const VerticalMenu = ({ menuState, setMenuState }) => {
                 className="flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200"
               >
                 <FaStore className="mr-3" size={18} />
-                Selling
+                Sell A Watercraft
               </NavLink>
             </li>
             {/* <li className='mb-4'>

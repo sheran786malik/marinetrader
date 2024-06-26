@@ -1,0 +1,289 @@
+import React, { useContext, useEffect, useState } from "react";
+import Skeleton from "react-loading-skeleton";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { SERVER_BASE_URL } from "../../../";
+import { AuthContext } from "../../../Context/AuthContext.js";
+import {
+  ActiveNotificationIcon,
+  adminAlertsIcon,
+  bars,
+  logo,
+  notificationIcon,
+} from "../../../assets";
+import { closeModal } from "../../../utils/ModalOpeningClosingFunctions.js";
+import { fetchOptions } from "../../../utils/fetch/fetchData.js";
+import { isUserLoggedIn } from "../../../utils/isLoggedIn.js";
+import FeedbackModal from "../../Feedback/FeedbackModal.js";
+import Modal from "../../Modal.js";
+
+
+const HeaderUserFeatures = () => {
+  const { selectedCategory } = useContext(AuthContext);
+  const { country } = useContext(AuthContext);
+  const { spotlightCountries } = useContext(AuthContext);
+  console.log("SpotLight Countries", spotlightCountries);
+  console.log("Auth", AuthContext);
+  const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const isLogged = isUserLoggedIn();
+  const [homePageMenu, setHomePageMenu] = useState(false);
+
+  const [countryCode, setCountryCode] = useState(
+    JSON.parse(localStorage.getItem("selectedCountry"))?.countryCode || "GB"
+  );
+  const { user, dispatch } = useContext(AuthContext);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    if (country) {
+      setCountryCode(country.countryCode);
+    }
+  }, [country]);
+
+  useEffect(() => {
+    if (!localStorage.getItem("selectedCountry")) {
+      requestGeolocationPermission();
+    } else {
+      let choosenCountry = JSON.parse(localStorage.getItem("selectedCountry"));
+      setCountryCode(choosenCountry?.countryCode ?? "GB");
+    }
+  }, []);
+
+  useEffect(() => {
+    if (countryCode) {
+      localStorage.setItem(
+        "selectedCountry",
+        `{"countryName":"","countryCode":"${countryCode}"}`
+      );
+      setSearchParams({ country: countryCode.toLowerCase() });
+    }
+  }, [countryCode]);
+
+  // useEffect(() => {
+  //   if (country) {
+  //     if (window?.location?.pathname == '/' || window?.location?.pathname == `/${country?.countryCode?.toLowerCase()}`)
+  //       navigate(`/${country?.countryCode?.toLowerCase()}`)
+  //   }
+
+  // }, [country])
+
+  useEffect(() => {
+    const fetchOffers = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        if (!token) {
+          throw new Error("No token found");
+        }
+
+        const response = await fetch(`${SERVER_BASE_URL}/offer`, {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+        });
+
+        console.log("Response status:", response.status); // Log the status code
+        console.log("Response:", response);
+
+        if (!response.ok) {
+          const responseText = await response.text();
+          console.error("Failed to fetch offers data:", responseText);
+          throw new Error("Failed to fetch offers data");
+        }
+
+        const result = await response.json();
+        setData(result.data);
+        console.log("Offers API data:", result);
+      } catch (error) {
+        setError(error.message);
+        console.error("Fetch error:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchOffers();
+  }, []);
+
+  const [adminNotifications, setAdminNotifications] = useState([]);
+  const [notifications, setNotifications] = useState([]);
+
+  useEffect(() => {
+    fetchOptions("notification", (data) => {
+      console.log("Notifications fetched:", data);
+
+      // Sort notifications based on created_at timestamp
+      const sorterAdminNotifications = data
+        ?.sort((a, b) => new Date(b?.created_at) - new Date(a?.created_at))
+        .filter((item) => item?.type?.name == "admin_alert");
+      setAdminNotifications(sorterAdminNotifications);
+      const notifications = data
+        ?.sort((a, b) => new Date(b?.created_at) - new Date(a?.created_at))
+        .filter((item) => item?.type?.name !== "admin_alert");
+      setNotifications(notifications);
+    });
+  }, []);
+
+  const [coordinates, setCoordinates] = useState(null);
+  useEffect(() => {
+    if (!localStorage.getItem("selectedCountry")) {
+      requestGeolocationPermission();
+    }
+  }, []);
+
+  function requestGeolocationPermission() {
+    if (navigator.permissions) {
+      navigator.permissions
+        .query({ name: "geolocation" })
+        .then(function (permissionStatus) {
+          if (permissionStatus.state === "granted") {
+            getCurrentPosition();
+          } else if (permissionStatus.state === "prompt") {
+            navigator.geolocation.getCurrentPosition(
+              getCurrentPosition,
+              showError
+            );
+          } else {
+            setCoordinates("Geolocation permission denied.");
+            setLoading(false);
+          }
+        });
+    } else if (navigator.geolocation) {
+      getCurrentPosition();
+    } else {
+      setCoordinates("Geolocation is not supported by this browser.");
+      setLoading(false);
+    }
+  }
+
+  function getCurrentPosition() {
+    navigator.geolocation.getCurrentPosition(
+      (function (s) {
+        return function (position) {
+          showPosition(position, s);
+        };
+      })(spotlightCountries),
+      showError
+    );
+  }
+
+  function showPosition(position, spotlightCountries) {
+    console.log("arryspot", spotlightCountries);
+    const latitude = position.coords.latitude;
+    const longitude = position.coords.longitude;
+
+    const url = `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`;
+
+    // Immediately set loading to true when function starts
+    // setLoading(true);
+
+    // Sending a GET request to the Nominatim API
+    fetch(url, spotlightCountries)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch address");
+        }
+        return response.json();
+      })
+      .then((data) => {
+        // Extracting the address from the response
+        const country_code = data?.address?.country_code?.toUpperCase() ?? "GB";
+
+        // Check if the country code exists in the spotlight countries list
+        const newSpotlightArray = spotlightCountries.map((e) =>
+          e.country_code.toUpperCase()
+        );
+        const countryCodenew = newSpotlightArray.includes(country_code)
+          ? country_code
+          : "GB";
+
+        // Setting the coordinates and address to state
+
+        setCountryCode(country_code);
+
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error("Error", error);
+
+        // Handling any errors
+        setCoordinates("Error fetching address.");
+        setLoading(false);
+      });
+  }
+
+  function showError(error) {
+    switch (error.code) {
+      case error.PERMISSION_DENIED:
+        setCoordinates("User denied the request for Geolocation.");
+        break;
+      case error.POSITION_UNAVAILABLE:
+        setCoordinates("Location information is unavailable.");
+        break;
+      case error.TIMEOUT:
+        setCoordinates("The request to get user location timed out.");
+        break;
+      case error.UNKNOWN_ERROR:
+        setCoordinates("An unknown error occurred.");
+        break;
+      default:
+        setCoordinates("An error occurred.");
+    }
+    setLoading(false);
+  }
+
+  return (
+    <div className="flex items-center justify-center mx-5">
+      <Link to="/offers">
+        <p className="text-[#0D1A8B] font-medium leading-none">Offers</p>
+      </Link>
+
+      {data?.length > 0 && (
+        <p className="w-[24px] h-[18px] border rounded-full mt-0 ml-1 text-[10px] text-[#FFFFFF] bg-[#FF4A6B] flex justify-center items-center leading-none">
+          {data.length}
+        </p>
+      )}
+
+      {data && data.length > 0
+        ? data.map((offer, index) => (
+            <div key={index}>
+              <p>{offer.title}</p>
+            </div>
+          ))
+        : ""}
+
+      <Link to="/notifications">
+        <img
+          src={
+            notifications?.length == 0
+              ? notificationIcon
+              : ActiveNotificationIcon
+          }
+          className="sm:w-10 w-8 mx-5"
+        />
+      </Link>
+
+      {adminNotifications?.length > 0 && (
+        <Link to="/adminAlerts">
+          <div
+            className="sm:w-10 w-8 p-1"
+            style={{
+              backgroundColor: "",
+              borderRadius: 7,
+            }}
+          >
+            <img src={adminAlertsIcon} className="sm:w-10 w-8" />
+          </div>
+        </Link>
+      )}
+    </div>
+  );
+};
+
+
+export default HeaderUserFeatures;

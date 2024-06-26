@@ -275,7 +275,7 @@ const Header = ({ menuState, setMenuState }) => {
               onClick={() => {
                 toggleMenu();
               }}
-              className="sm:w-6 w-5 cursor-pointer "
+              className="sm:w-6 w-5 cursor-pointer"
               src={bars}
               alt="hamburger-menu"
             />
@@ -327,7 +327,7 @@ const Header = ({ menuState, setMenuState }) => {
                   to="/register"
                   className="bg-[#0D1A8B] text-white text-sm sm:text-base lg:hidden items-center rounded-md p-5"
                 >
-                   Advertise you  Watercraft
+                   Advertise your  Watercraft
                 </Link>
               </div>
 
