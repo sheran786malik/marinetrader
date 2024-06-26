@@ -70,7 +70,7 @@ const Registration = () => {
           </div>
           <Link
             to="/login"
-            className="mt-10 text-sm sm:pb-0 pb-10 text-[#0D1A8B] font-semibold underline"
+            className="mt-10 text-center text-sm sm:pb-0 pb-10 text-[#0D1A8B] font-semibold underline"
           >
             
             Already a member?

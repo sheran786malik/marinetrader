@@ -3,6 +3,7 @@ import Skeleton from "react-loading-skeleton";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { SERVER_BASE_URL } from "../..";
 import { AuthContext } from "../../Context/AuthContext.js";
+import { FaUser } from "react-icons/fa";
 import {
   ActiveNotificationIcon,
   adminAlertsIcon,
@@ -263,15 +264,9 @@ const HeaderNew = ({ menuState, setMenuState, section }) => {
   }
 
   return (
-    <div
-      className={`bg-white sm:py-3 py-2 flex gap-2 items-center border-b-2 ${
-        isLogged
-          ? "justify-between sm:px-10 px-6"
-          : "justify-between border-b-2 2xl:px-24 sm:px-10 px-6"
-      }`}
-    >
+    <>
       {isLogged ? (
-        <>
+        <div className="bg-white sm:py-3 py-2 gap-2 items-center border-b-2 justify-between flex sm:px-10 px-6">
           <img
             onClick={() => {
               toggleMenu();
@@ -281,45 +276,45 @@ const HeaderNew = ({ menuState, setMenuState, section }) => {
             alt="hamburger-menu"
           />
 
-          {section == "dashboard" ? (
-            <>
-              <HeaderUserFeatures />
-              <div className="relative inline-block">
-                <Link
-                  to="/userProfile"
-                  onClick={toggleUserMenu}
-                  className="flex items-center space-x-2 focus:outline-none"
-                >
-                  <div className="flex items-center justify-start gap-3 text-left">
-                    {image_field || company_logo ? (
-                      <img
-                        src={image_field || company_logo}
-                        className="w-10 h-10  rounded-full object-cover object-top"
-                      />
-                    ) : (
-                      <Skeleton
-                        className="w-10 h-10 block"
-                        circle={true}
-                        containerClassName="w-10 h-10 block"
-                      />
-                    )}
-                  </div>
+          <div className="flex flex-row">
+            <HeaderUserFeatures />
+            <div className="relative inline-block">
+              <Link
+                to="/userProfile"
+                onClick={toggleUserMenu}
+                className="flex items-center space-x-2 focus:outline-none"
+              >
+                <div className="flex items-center justify-start gap-3 text-left">
+                  {image_field || company_logo ? (
+                    <img
+                      src={image_field || company_logo}
+                      className="w-10 h-10  rounded-full object-cover object-top"
+                    />
+                  ) : (
+                    <Skeleton
+                      className="w-10 h-10 block"
+                      circle={true}
+                      containerClassName="w-10 h-10 block"
+                    />
+                  )}
+                </div>
 
-                  <HeaderProfile
-                    user_name={user_name}
-                    seller_type={seller_type}
-                  />
-                </Link>
-              </div>
-            </>
-          ) : (
-            <div className="lg:block  extraSm:block items-center gap-16">
-              <Link to="/">
-                {" "}
-                <img src={logo} className="w-28" />
+                <HeaderProfile
+                  user_name={user_name}
+                  seller_type={seller_type}
+                />
               </Link>
             </div>
-          )}
+          </div>
+
+          {/* <div className="w-fullbg-white sm:py-3 py-2 flex gap-2 items-center justify-between border-b-2 2xl:px-24 sm:px-10 px-6">
+              <div className=" flex items-center gap-16">
+                <Link to="/">
+                  {" "}
+                  <img src={logo} className="w-28" />
+                </Link>
+              </div>
+            </div> */}
 
           {/* <div className="lg:  extraSm:hidden items-center gap-16">
             <Link to="/">
@@ -327,31 +322,32 @@ const HeaderNew = ({ menuState, setMenuState, section }) => {
               <img src={logo} className="w-28" />
             </Link>
           </div> */}
-        </>
+        </div>
       ) : (
-        <div
-          className={`bg-white sm:py-3 py-2 flex gap-2 items-center border-b-2 ${
-            isLogged
-              ? "justify-between sm:px-10 px-6"
-              : "justify-between border-b-2 2xl:px-24 sm:px-10 px-6"
-          }`}
-        >
-          <div className="flex flex-row ">
-            <Link to="/">
-              {" "}
-              <img src={logo} className="w-28" />
-            </Link>
+        <div className="w-full bg-white sm:py-3 py-2 flex gap-2 items-center justify-between border-b-2 2xl:px-24  px-2">
+          <Link to="/">
+            {" "}
+            <img src={logo} className="w-28" />
+          </Link>
 
+          
+
+          <div className="flex flex-row items-center">
+          
             <Link
-              to="/login"
-              className=" text-grey text-sm sm:text-base lg:block items-center rounded-md p-5"
+              to="/register"
+              className="bg-[#0D1A8B] text-white text-sm sm:text-base lg:block items-center rounded-md px-3 py-2 mr-10"
             >
-              Log In
+              Advertise your Watercraft+
+            </Link>
+            <Link to="/login">
+              {" "}
+              <FaUser color="#0D1A8B" size={40} />
             </Link>
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 };
 
