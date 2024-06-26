@@ -61,6 +61,7 @@ import Footer from "../Footer/Footer";
 import VerticalMenu from "../../components/verticalMenu/VerticalMenu";
 import LoadingWrapper from "../../utils/LoadingWrapper";
 import { AuthContext } from "../../Context/AuthContext";
+import HeaderNew from "../Header/HeaderNew";
 
 const BuyerLayout = ({ children }) => {
   const [loading, setLoading] = useState(true);
@@ -79,7 +80,7 @@ const BuyerLayout = ({ children }) => {
 
   return (
     <>
-      <Header menuState={menuState} setMenuState={handleMenuStateChange} />
+      <HeaderNew menuState={menuState} setMenuState={handleMenuStateChange} />
       <VerticalMenu
         menuState={menuState}
         setMenuState={handleMenuStateChange}
