@@ -201,13 +201,8 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
       >
         <div className="flex justify-center mb-20">
           <Link to="/">
-            <img
-              src={logo}
-              className="w-28 my-2 mx-4 extraSm:block lg:block"
-            />
+            <img src={logo} className="w-28 my-2 mx-4 " />
           </Link>
-
-          
         </div>
         <nav>
           <ul>

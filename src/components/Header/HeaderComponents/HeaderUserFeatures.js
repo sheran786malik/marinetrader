@@ -16,7 +16,6 @@ import { isUserLoggedIn } from "../../../utils/isLoggedIn.js";
 import FeedbackModal from "../../Feedback/FeedbackModal.js";
 import Modal from "../../Modal.js";
 
-
 const HeaderUserFeatures = () => {
   const { selectedCategory } = useContext(AuthContext);
   const { country } = useContext(AuthContext);
@@ -238,7 +237,7 @@ const HeaderUserFeatures = () => {
   }
 
   return (
-    <div className="flex items-center justify-center mx-5">
+    <div className="flex items-center mx-5">
       <Link to="/offers">
         <p className="text-[#0D1A8B] font-medium leading-none">Offers</p>
       </Link>
@@ -284,6 +283,5 @@ const HeaderUserFeatures = () => {
     </div>
   );
 };
-
 
 export default HeaderUserFeatures;
