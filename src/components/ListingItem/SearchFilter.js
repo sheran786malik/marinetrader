@@ -22,7 +22,6 @@ const SearchFilter = ({
   price_to,
   price_from,
 }) => {
-  
   console.log('Props received in SearchFilter:', {
     setSearchedListings,
     make,
@@ -46,7 +45,6 @@ const SearchFilter = ({
 
   const { selectedCategory, conditions, makes, types, dispatch, categories } =
     useContext(AuthContext);
-
   const fetchModalsByMake = async () => {
     try {
       const { data } = await axios.get(
