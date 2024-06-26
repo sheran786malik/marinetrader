@@ -159,9 +159,10 @@ const CategoryDropdown = ({ onSubmit, category ,make}) => {
               }}
               min={0}
               max={120000}
-              className='horizontal-slider'
+              className='horizontal-slider bg-white'
               thumbClassName='example-thumb'
               trackClassName='example-track'
+              selectionColor='[#0D1A8B]'
               renderThumb={(props, state) => (
                 <div {...props}>{state.valueNow}</div>
               )}

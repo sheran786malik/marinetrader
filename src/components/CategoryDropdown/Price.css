@@ -13,7 +13,7 @@
 .example-thumb {
   font-size: 0.5em;
   text-align: center;
-  background-color: gray;
+  background-color: #0D1A8B;
   color: rgb(255, 255, 255);
   cursor: pointer;
   border-radius: 50%;
@@ -31,15 +31,15 @@
   position: relative;
   border-radius: 15px;
 
-  background: #ddd;
+  background: [#0D1A8B];
 }
 
 .example-track.example-track-1 {
-  background: grey;
+  background: #0D1A8B;
 }
 
 .example-track.example-track-2 {
-  background: #ddd;
+  background: #0D1A8B;
   border-radius: 15px;
 }
 
