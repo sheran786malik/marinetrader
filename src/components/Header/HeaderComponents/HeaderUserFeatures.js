@@ -16,7 +16,6 @@ import { isUserLoggedIn } from "../../../utils/isLoggedIn.js";
 import FeedbackModal from "../../Feedback/FeedbackModal.js";
 import Modal from "../../Modal.js";
 
-
 const HeaderUserFeatures = () => {
   const { selectedCategory } = useContext(AuthContext);
   const { country } = useContext(AuthContext);
@@ -284,6 +283,5 @@ const HeaderUserFeatures = () => {
     </div>
   );
 };
-
 
 export default HeaderUserFeatures;

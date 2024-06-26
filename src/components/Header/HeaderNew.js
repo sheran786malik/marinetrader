@@ -266,17 +266,30 @@ const HeaderNew = ({ menuState, setMenuState, section }) => {
   return (
     <>
       {isLogged ? (
-        <div 
-        className="bg-white justify-end sm:py-3 py-2 gap-2 items-center border-b-2  flex sm:px-10 px-6">
-   
-            <HeaderUserFeatures />
+        <div className="flex w-full bg-white sm:py-3 py-2 gap-2 items-center border-b-2  sm:px-10 px-6">
+          <div className="flex flex-row justify-start">
+            <div className="flex flex-row items-center gap-16">
+              <img
+                onClick={() => {
+                  toggleMenu();
+                }}
+                className="sm:w-6 w-5 cursor-pointer"
+                src={bars}
+                alt="hamburger-menu"
+              />
+            </div>
 
+            <div className="flex flex-row">
+              <HeaderUserFeatures />
+            </div>
+
+            <div className="flex flex-row justify-end">
               <Link
                 to="/userProfile"
                 onClick={toggleUserMenu}
                 className="flex items-center space-x-2 focus:outline-none"
               >
-                <div className="flex items-center gap-3 text-left">
+                <div className="flex items-center">
                   {image_field || company_logo ? (
                     <img
                       src={image_field || company_logo}
@@ -290,15 +303,13 @@ const HeaderNew = ({ menuState, setMenuState, section }) => {
                     />
                   )}
                 </div>
-
                 <HeaderProfile
                   user_name={user_name}
                   seller_type={seller_type}
                 />
               </Link>
-            
-         
-
+            </div>
+          </div>
           {/* <div className="w-fullbg-white sm:py-3 py-2 flex gap-2 items-center justify-between border-b-2 2xl:px-24 sm:px-10 px-6">
               <div className=" flex items-center gap-16">
                 <Link to="/">
@@ -316,6 +327,7 @@ const HeaderNew = ({ menuState, setMenuState, section }) => {
           </div> */}
         </div>
       ) : (
+        // </div>
         <div className="w-full bg-white sm:py-3 py-2 flex gap-2 items-center justify-between border-b-2 2xl:px-24  px-2">
           <Link to="/">
             {" "}
