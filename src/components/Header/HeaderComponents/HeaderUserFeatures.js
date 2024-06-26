@@ -238,7 +238,7 @@ const HeaderUserFeatures = () => {
   }
 
   return (
-    <div className="flex items-center justify-center mx-5">
+    <div className="flex items-center mx-5">
       <Link to="/offers">
         <p className="text-[#0D1A8B] font-medium leading-none">Offers</p>
       </Link>

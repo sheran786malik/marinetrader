@@ -266,25 +266,17 @@ const HeaderNew = ({ menuState, setMenuState, section }) => {
   return (
     <>
       {isLogged ? (
-        <div className="bg-white sm:py-3 py-2 gap-2 items-center border-b-2 justify-between flex sm:px-10 px-6">
-          <img
-            onClick={() => {
-              toggleMenu();
-            }}
-            className="sm:w-6 w-5 cursor-pointer"
-            src={bars}
-            alt="hamburger-menu"
-          />
-
-          <div className="flex flex-row">
+        <div 
+        className="bg-white justify-end sm:py-3 py-2 gap-2 items-center border-b-2  flex sm:px-10 px-6">
+   
             <HeaderUserFeatures />
-            <div className="relative inline-block">
+
               <Link
                 to="/userProfile"
                 onClick={toggleUserMenu}
                 className="flex items-center space-x-2 focus:outline-none"
               >
-                <div className="flex items-center justify-start gap-3 text-left">
+                <div className="flex items-center gap-3 text-left">
                   {image_field || company_logo ? (
                     <img
                       src={image_field || company_logo}
@@ -304,8 +296,8 @@ const HeaderNew = ({ menuState, setMenuState, section }) => {
                   seller_type={seller_type}
                 />
               </Link>
-            </div>
-          </div>
+            
+         
 
           {/* <div className="w-fullbg-white sm:py-3 py-2 flex gap-2 items-center justify-between border-b-2 2xl:px-24 sm:px-10 px-6">
               <div className=" flex items-center gap-16">
@@ -330,23 +322,102 @@ const HeaderNew = ({ menuState, setMenuState, section }) => {
             <img src={logo} className="w-28" />
           </Link>
 
-          
-
           <div className="flex flex-row items-center">
-          
-            <Link
-              to="/register"
-              className="bg-[#0D1A8B] text-white text-center text-sm sm:text-base lg:block items-center rounded-md extraSm:p-1 lg:px-3 lg:py-2 mr-10"
-            >
-              Advertise your Watercraft+
-            </Link>
-            <Link to="/login">
-              {" "}
-              <FaUser color="#0D1A8B" size={40} />
-            </Link>
+            <>
+              <img
+                onClick={() => {
+                  setHomePageMenu(!homePageMenu);
+                }}
+                className="sm:w-6 w-5 cursor-pointer lg:hidden block"
+                src={bars}
+                alt="hamburger-menu"
+              />
+              <li className="text-[#696E9D] lg:flex extraSm:hidden font-semibold hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8 sm:hidden block">
+                <Link to="/login">Log In</Link>
+              </li>
+              <div className="lg:flex hidden items-center gap-16">
+                {/* <Link to="/">
+                {" "}
+                <img src={logo} className="w-28" />
+              </Link> */}
+
+                {/* <ul className="flex items-center gap-10">
+                {/* <li className="text-[#696E9D]">
+                  <Link to="/watercraft">WaterCraft</Link>
+                </li> */}
+                {/* <li className="text-[#696E9D]">
+                  <Link to="/directory">Directory</Link>
+                </li>
+                <li className="text-[#696E9D]">
+                  <Link to="/news">News</Link>
+                </li>
+                <li className="text-[#696E9D]">
+                  <Link to="/events">Events</Link>
+                </li>
+              </ul> */}
+              </div>
+              <div
+                className={`w-72 p-4 px-0 pb-20 left-0 lg:hidden bg-white fixed top-0 bottom-0  z-[20] text-sm lg:-translate-x-0 transition-transform ${
+                  homePageMenu ? "-translate-x-0" : "-translate-x-96"
+                }`}
+              >
+                <div className="text-center mt-10">
+                  {/* <Link to="/">
+                  <img
+                    src={logo}
+                    className="w-28 my-4 mx-8 extraSm:hidden "
+                  />
+                </Link> */}
+                  <Link
+                    to="/register"
+                    className="bg-[#0D1A8B] text-white text-sm sm:text-base lg:hidden items-center rounded-md p-5"
+                  >
+                    Advertise your Watercraft
+                  </Link>
+                </div>
+
+                <ul className="flex flex-col mt-10 w-full">
+                  {/* <li className="text-[#696E9D] font-semibold  hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8">
+                  <Link to="/watercraft">WaterCraft</Link>
+                </li> */}
+                  {/* <li className='text-[#696E9D] font-semibold hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8'>
+                  <Link to='/directory'>Directory</Link>
+                </li>
+                <li className='text-[#696E9D] font-semibold hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8'>
+                  <Link to='/news'>News</Link>
+                </li>
+                <li className='text-[#696E9D] font-semibold hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8'>
+                  <Link to='/events'>Events</Link>
+                </li> */}
+                  <li className="text-[#696E9D] font-semibold hover:bg-[#F0F1FA] hover:text-[#0D1A8B] py-4 px-8 sm:hidden block">
+                    <Link to="/login">Log In</Link>
+                  </li>
+                </ul>
+              </div>
+            </>
           </div>
         </div>
       )}
+      {homePageMenu ? (
+        <div
+          onClick={() => {
+            setHomePageMenu(!homePageMenu);
+          }}
+          className="fixed inset-0 w-full bg-black bg-opacity-40 z-10 xl:hidden block"
+        ></div>
+      ) : (
+        ""
+      )}
+
+      <Modal
+        isOpen={isFeedbackModalOpen}
+        onClose={() => closeModal(setIsFeedbackModalOpen)}
+        opacity="bg-opacity-40"
+        padding="p-6"
+        width="md:w-9/12 w-full"
+      >
+        <FeedbackModal onClick={() => closeModal(setIsFeedbackModalOpen)} />
+      </Modal>
     </>
   );
 };
