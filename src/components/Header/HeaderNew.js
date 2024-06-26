@@ -336,7 +336,7 @@ const HeaderNew = ({ menuState, setMenuState, section }) => {
           
             <Link
               to="/register"
-              className="bg-[#0D1A8B] text-white text-sm sm:text-base lg:block items-center rounded-md px-3 py-2 mr-10"
+              className="bg-[#0D1A8B] text-white text-center text-sm sm:text-base lg:block items-center rounded-md extraSm:p-1 lg:px-3 lg:py-2 mr-10"
             >
               Advertise your Watercraft+
             </Link>

@@ -50,7 +50,8 @@ const HeroSection = () => {
 
   useEffect(() => {
     backgroundImg = categoryBackgrounds[selectedCategory?.name];
-  }, []);
+    console.log(backgroundImg)
+  }, [selectedCategory]);
 
   return (
     <div className='relative hero-section-div bg-cover w-full lg:bg-top'>
