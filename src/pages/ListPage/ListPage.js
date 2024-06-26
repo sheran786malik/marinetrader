@@ -11,51 +11,58 @@ import SearchFilter from '../../components/ListingItem/SearchFilter';
 import SortingOptionsMenu from '../../components/SortingOptionsMenu';
 import CategoryList from '../../components/categoryList/CategoryList.js';
 import LoadingWrapper from '../../utils/LoadingWrapper';
-
-import {
-  handleSortByDate,
-  handleSortByPrice,
-} from '../../utils/SortingFunctions';
+import { handleSortByDate, handleSortByPrice } from '../../utils/SortingFunctions';
 
 const ListPage = () => {
   const { categories, currencyRates, user } = useContext(AuthContext);
   const { currency } = Object(user);
 
   const location = useLocation();
-  console.log("location.search:", location.search);
+  console.log('location.search:', location.search);
   const queryParams = new URLSearchParams(location.search);
-  console.log("beforequeryParams", queryParams.toString());
-  
-  const category = queryParams.get('category');
-  const make = queryParams.get('make');
-  const model = queryParams.get('model');
-  const type = queryParams.get('type');
-  const condition = queryParams.get('condition');
-  const year = queryParams.get('year');
-  const price_from = queryParams.get('price_from');
-  const price_to = queryParams.get('price_to');
 
-  console.log("category:", category);
-  console.log("make:", make);
-  console.log("model:", model);
-  console.log("type:", type);
-  console.log("condition:", condition);
-  console.log("year:", year);
-  console.log("price_from:", price_from);
-  console.log("price_to:", price_to);
+  const category = queryParams.get('category') || null;
+  const make = queryParams.get('make') || null;
+  const model = queryParams.get('model') || null;
+  const type = queryParams.get('type') || null;
+  const condition = queryParams.get('condition') || null;
+  const year = queryParams.get('year') || null;
+  const price_from = queryParams.get('price_from') || null;
+  const price_to = queryParams.get('price_to') || null;
+
+  console.log('category:', category);
+  console.log('make:', make);
+  console.log('model:', model);
+  console.log('type:', type);
+  console.log('condition:', condition);
+  console.log('year:', year);
+  console.log('price_from:', price_from);
+  console.log('price_to:', price_to);
 
   const [searchedListings, setSearchedListings] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [priceFromState, setPriceFromState] = useState(price_from);
+  const [priceToState, setPriceToState] = useState(price_to);
 
   useEffect(() => {
+    console.log('Query Parameters:', {
+      category,
+      make,
+      model,
+      type,
+      condition,
+      year,
+      price_from,
+      price_to,
+    });
     const searchedListing = async () => {
       try {
         let price_from_conv = Number(
-          Number(price_from) / currencyRates[currency?.currency_code] ||
-            price_from
+          Number(priceFromState) / currencyRates[currency?.currency_code] ||
+            priceFromState
         ).toFixed(2);
         let price_to_conv = Number(
-          Number(price_to) / currencyRates[currency?.currency_code] || price_to
+          Number(priceToState) / currencyRates[currency?.currency_code] || priceToState
         ).toFixed(2);
 
         console.log('price_to_conv', price_to_conv, price_from_conv);
@@ -83,9 +90,14 @@ const ListPage = () => {
       }
     };
     searchedListing();
-  }, [location.search, currencyRates, currency]);
+  }, [location.search, currencyRates, currency, priceFromState, priceToState]);
 
-  console.log("locationsearch",location.search);
+  useEffect(() => {
+    setPriceFromState(price_from);
+    setPriceToState(price_to);
+  }, [price_from, price_to]);
+
+  console.log('locationsearch', location.search);
   const [categoryName, setCategoryName] = useState('');
   const [sortType, setSortType] = useState('Sort By');
 
@@ -96,7 +108,7 @@ const ListPage = () => {
         <CategoryList
           className='flex flex-nowrap extraSm:hidden lg:flex overflow-x-scroll justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 px-2 mt-3 smallLg:w-auto w-[900px]'
           activeCategory='md:w-[90px] md:h-[90px] w-[70px] h-[70px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
-          unActiveCategory='md:w-[70px] md:h-[70px] w/[60px] h-[60px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+          unActiveCategory='md:w-[70px] md:h-[70px] w/[60px] h/[60px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
           onCategoryChange={category => {
             console.log(category);
           }}
@@ -114,8 +126,8 @@ const ListPage = () => {
           condition={condition}
           type={type}
           year={year}
-          price_to={price_to}
-          price_from={price_from}
+          price_to={priceToState}
+          price_from={priceFromState}
         />
 
         <div className='flex items-center justify-between mb-8'>

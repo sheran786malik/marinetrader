@@ -6,7 +6,7 @@ import CategoryDropdown from '../CategoryDropdown/CategoryDropdown';
 
 const HeroSection = () => {
   const Navigate = useNavigate();
-  const { selectedCategory ,make } = useContext(AuthContext);
+  const { selectedCategory, make } = useContext(AuthContext);
 
   const handleFormSubmit = async values => {
     console.log('newValues', values);
@@ -20,11 +20,15 @@ const HeroSection = () => {
     if (values.year) queryParams.append('year', values.year);
     if (values.price_from) queryParams.append('price_from', values.price_from);
     if (values.price_to) queryParams.append('price_to', values.price_to);
+
+    console.log('Price_Value', values.price_to, values.price_from);
     console.log('queryParams', queryParams.toString());
     const queryString = queryParams.toString();
     console.log('queryString', queryString);
     // Navigate to list page with the constructed query string
     Navigate(`/list${queryString ? `?${queryString}` : ''}`);
+    Navigate(`/list${queryString ? `?${queryString}` : ''}`);
+    console.log(`Navigate to: /list${queryString ? `?${queryString}` : ''}`);
   };
 
   const categoryBackgrounds = {
@@ -32,7 +36,8 @@ const HeroSection = () => {
       'https://images.unsplash.com/photo-1648484983838-b47185140bee?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     commercial:
       'https://images.unsplash.com/photo-1518291920814-7c4e747d17db?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    'boat-home': 'https://images.unsplash.com/photo-1567692017871-3d7c0b488b4d?q=80&w=2938&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    'boat-home':
+      'https://images.unsplash.com/photo-1567692017871-3d7c0b488b4d?q=80&w=2938&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     'small-craft':
       'https://images.unsplash.com/photo-1628705938254-0afc63f33b0b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     fishing:
@@ -40,7 +45,8 @@ const HeroSection = () => {
     'non-motor':
       'https://images.unsplash.com/photo-1444487233259-dae9d907a740?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     rib: 'https://images.unsplash.com/photo-1613993854053-151c103d3fb6?q=80&w=2038&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    Yacht:'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
+    Yacht:
+      'https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
   };
 
   let backgroundImg = boatBg;
@@ -51,8 +57,8 @@ const HeroSection = () => {
 
   useEffect(() => {
     // backgroundImg = categoryBackgrounds[selectedCategory?.name];
-   
-    console.log(backgroundImg)
+
+    console.log(backgroundImg);
   }, [selectedCategory?.name]);
 
   return (

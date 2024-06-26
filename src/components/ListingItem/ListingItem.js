@@ -8,7 +8,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import axios from 'axios';
 import { GetCountries } from 'react-country-state-city/dist/cjs';
 import { BiDroplet } from 'react-icons/bi';
-import { Tooltip } from 'react-tooltip';
 import { CiDeliveryTruck } from 'react-icons/ci';
 import {
   FaChevronLeft,
@@ -18,6 +17,7 @@ import {
 } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { Tooltip } from 'react-tooltip';
 import { SERVER_BASE_URL } from '../..';
 import { AuthContext } from '../../Context/AuthContext';
 import { featuredRevert } from '../../assets';
@@ -85,7 +85,7 @@ const ListingItem = ({ itemData }) => {
     seller_type,
     calling_code,
   } = Object(listItemUser);
-
+  console.log('UserImageField', image_field);
 
   const [countries, setCountries] = useState([]);
 
@@ -108,7 +108,7 @@ const ListingItem = ({ itemData }) => {
     currency: currency_id,
     advert: id,
   };
-console.log(hours, color)
+  console.log(hours, color);
   const handleFormSubmit = async values => {
     console.log('Form submitted with values:', values);
     setSpinner(true);
@@ -212,17 +212,17 @@ console.log(hours, color)
                             place='bottom'
                             content='Finance available'
                           />
-                           <Tooltip
+                          <Tooltip
                             id='my-tooltip-11'
                             place='bottom'
                             content='Warranty'
                           />
-                           <Tooltip
+                          <Tooltip
                             id='my-tooltip-12'
                             place='bottom'
                             content='Water Test Facility Available'
                           />
-                           <Tooltip
+                          <Tooltip
                             id='my-tooltip-13'
                             place='bottom'
                             content='Part Exchange'
@@ -277,17 +277,15 @@ console.log(hours, color)
 
           <div className='flex flex-col  justify-start items-center lg:items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0'>
             <div className='flex justify-between lg:items-center w-full mt-0 md:mt-4 lg:mt-0'>
-             
-                <div className='flex flex-row w-full justify-between'> 
-                  <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]'>
+              <div className='flex flex-row w-full justify-between'>
+                <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]'>
                   {title}
                 </p>
                 {/* <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]'>
                   {title}
                 </p> */}
-           
-               
-{/*                 
+
+                {/*                 
                 <div className=''>
                 {finance_available === 'yes' && (
                               <FaHandHoldingUsd
@@ -320,7 +318,6 @@ console.log(hours, color)
                             )}
 
                 </div> */}
-                
               </div>
 
               <div>
@@ -455,20 +452,20 @@ console.log(hours, color)
                     alt=''
                     className='w-[20px] h-[20px] hidden md:block'
                   />
-                   <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
+                  <div className='flex flex-col justify-start items-start md:ml-2 ml-0 mt-5'>
                     <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                       Hours
                     </p>
-                    {hours?
-                    <p className='text-[#696E9D] text-[10px]  lg:text-[15px] font-normal'>
-                      {hours}
-                    </p>
-                  : <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal'>
-                  N/A
-                </p>}
+                    {hours ? (
+                      <p className='text-[#696E9D] text-[10px]  lg:text-[15px] font-normal'>
+                        {hours}
+                      </p>
+                    ) : (
+                      <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal'>
+                        N/A
+                      </p>
+                    )}
                   </div>
-                 
-                  
                 </div>
                 <div className='flex justify-start items-center mb-0 md:mb-4 lg:mb-0 w-full lg:w-auto'>
                   <img
@@ -480,15 +477,16 @@ console.log(hours, color)
                     <p className='text-[#11133D] text-[10px] lg:text-[15px] font-medium'>
                       Colour
                     </p>
-                    {color?
-                    <p className='text-[#696E9D] text-[10px]  lg:text-[15px] font-normal'>
-                      {color}
-                    </p>
-                  : <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal'>
-                  N/A
-                </p>}
+                    {color ? (
+                      <p className='text-[#696E9D] text-[10px]  lg:text-[15px] font-normal'>
+                        {color}
+                      </p>
+                    ) : (
+                      <p className='text-[#696E9D] text-[10px] lg:text-[15px] font-normal'>
+                        N/A
+                      </p>
+                    )}
                   </div>
-                  
                 </div>
               </div>
 
@@ -526,9 +524,9 @@ console.log(hours, color)
                             <div className='w-[71px] h-[71px]'>
                               <img
                                 src={
-                                  listItemUser.image_field ||
-                                  listItemUser.main_picture ||
-                                  listItemUser.userProfile
+                                  listItemUser?.image_field ||
+                                  listItemUser?.main_picture ||
+                                  listItemUser?.userProfile
                                 }
                                 className='w-[71px] h-[71px] rounded-lg'
                                 // className='w-full h-full object-cover rounded-lg'
@@ -622,7 +620,6 @@ console.log(hours, color)
             </div>
           </div>
         </div>
-        
       </Link>
 
       <Modal
