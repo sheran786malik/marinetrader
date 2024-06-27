@@ -116,7 +116,7 @@ const SpotLightListings = ({
           >
             <div className='text-center'>
               <p className='font-semibold text[-10px]  text-[#11133D]'>
-                {title && title.length > 15
+                {title && title?.length > 15
                   ? `${title.slice(0, 15)}
                 ...`
                   : title}
@@ -124,7 +124,7 @@ const SpotLightListings = ({
             </div>
             <div className='flex justify-between items-center mt-2'>
               <div className='w-[35px] h-[35px]'>
-                {user.seller_type !== 'private seller' ? (
+                {user?.seller_type !== 'private seller' ? (
                   <img
                     src={image_field || main_picture || userProfile}
                     className='border-[1px] max-w-[100px] w-full h-full object-cover bg-white rounded-lg'
@@ -141,7 +141,7 @@ const SpotLightListings = ({
               <div className='flex items-center'>
                 <img src='/location_on.svg' alt='location' className='mr-1' />
                 <p className='text-ellipsis overflow-hidden whitespace-nowrap'>
-                  {city.length > 10
+                  {city?.length > 10
                     ? `${city.split(' ')[0]} ${city.split(' ').pop()}`
                     : city}
                 </p>
