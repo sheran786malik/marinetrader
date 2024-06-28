@@ -232,113 +232,116 @@ export const ItemDetailPage = () => {
     reason: {
       copyright: [
         {
-          value: 'Counterfeit-item',
+          value: 'Counterfeit item or authenticity disclaimer',
           label: 'Counterfeit item or authenticity disclaimer',
         },
         {
-          value: 'Descrip-tions',
+          value: 'Descriptions that encourage infringement',
           label: 'Descriptions that encourage infringement',
         },
         {
-          value: 'Marine-item',
+          value: 'Marine item infringes on intellectual property rights',
           label: 'Marine item infringes on intellectual property rights',
         },
       ],
       listing: [
-        { value: 'Avoiding-Marine', label: 'Avoiding Marine fees' },
         {
-          value: 'Banned-inappropriate',
+          value: 'Avoiding Marine fees',
+          label: 'Avoiding Marine fees',
+        },
+        {
+          value: 'Banned or inappropriate payment methods',
           label: 'Banned or inappropriate payment methods',
         },
         {
-          value: 'Compilation-informational',
+          value: 'Compilation and informational items',
           label: 'Compilation and informational items',
         },
         {
-          value: 'Duplicate-listings',
+          value: 'Duplicate listings',
           label: 'Duplicate listings',
         },
         {
-          value: 'Feedback-solicitation',
+          value: 'Feedback solicitation',
           label: 'Feedback solicitation',
         },
         {
-          value: 'Fraudulent-listing',
+          value: 'Fraudulent listing activities',
           label: 'Fraudulent listing activities',
         },
         {
-          value: 'Inappropriate-item',
+          value: 'Inappropriate item description',
           label: 'Inappropriate item description',
         },
         {
-          value: 'Inappropriate-seller',
+          value: 'Inappropriate seller terms',
           label: 'Inappropriate seller terms',
         },
         {
-          value: 'Links-logos',
+          value: 'Links, logos, and videos',
           label: 'Links, logos, and videos',
         },
         {
-          value: 'item-listings',
+          value: 'No item listings and inappropriate comments',
           label: 'No item listings and inappropriate comments',
         },
         {
-          value: 'Offer-buy',
+          value: 'Offer to buy or sell outside Marine',
           label: 'Offer to buy or sell outside Marine',
         },
         {
-          value: 'Other-listing',
+          value: 'Other listing practices',
           label: 'Other listing practices',
         },
         {
-          value: 'Search-browse',
+          value: 'Search and browse manipulation',
           label: 'Search and browse manipulation',
         },
         {
-          value: 'Stolen-property',
+          value: 'Stolen property',
           label: 'Stolen property',
         },
       ],
-      priceGouging: [{ value: 'price-Gouging', label: 'priceGouging' }],
+      priceGouging: [{ value: 'price Gouging', label: 'priceGouging' }],
 
       restrictedItems: [
-        { value: 'Adult-material', label: 'Adult material' },
+        { value: 'Adult material', label: 'Adult material' },
         {
-          value: 'Armed-Items',
+          value: 'Armed Items',
           label: 'Armed Items',
         },
 
         {
-          value: 'Drugs-alcohol-tobacco',
+          value: 'Drugs, alcohol, and tobacco',
           label: 'Drugs, alcohol, and tobacco',
         },
         {
-          value: 'Electronics-surveillance',
+          value: 'Electronics and electronic surveillance equipment',
           label: 'Electronics and electronic surveillance equipment',
         },
         {
-          value: 'Firearms-weapons-knives',
+          value: 'Firearms, weapons, and knives',
           label: 'Firearms, weapons, and knives',
         },
         {
-          value: 'Government-police-related',
+          value: 'Government and police-related items',
           label: 'Government and police-related items',
         },
-        { value: 'Hazardous-materials', label: 'Hazardous materials' },
+        { value: 'Hazardous materials', label: 'Hazardous materials' },
         {
-          value: 'Illegal-items',
+          value: 'Illegal items and items encouraging illegal activity',
           label: 'Illegal items and items encouraging illegal activity',
         },
         {
-          value: 'Coupons-gift-cards',
+          value: "Manufacturers' coupons, gift cards, and credit cards",
           label: "Manufacturers' coupons, gift cards, and credit cards",
         },
         {
-          value: 'Offensive-violent-material',
+          value: 'Offensive or violent material',
           label: 'Offensive or violent material',
         },
         {
-          value: 'Other-prohibited',
+          value: 'Other prohibited or restricted items',
           label: 'Other prohibited or restricted items',
         },
       ],
@@ -346,306 +349,366 @@ export const ItemDetailPage = () => {
     detailed_reason: {
       'Counterfeit-item': [
         {
-          value: 'Counterfeit-items',
+          value: 'Counterfeit, fake, or replica items',
           label: 'Counterfeit, fake, or replica items',
         },
         {
-          value: 'Disclaimers-about',
+          value: 'Disclaimers about the authenticity or legality of an Item',
           label: 'Disclaimers about the authenticity or legality of an Item',
         },
       ],
       'Descrip-tions': [
         {
-          value: 'Description',
+          value:
+            'Description that encourages the unauthorized duplication of media',
           label:
             'Description that encourages the unauthorized duplication of media',
         },
       ],
       'eBay-item': [
-        { value: 'Contact', label: 'Contact the eBay VeRO Program' },
+        {
+          value: 'Contact the eBay VeRO Program',
+          label: 'Contact the eBay VeRO Program',
+        },
       ],
 
       'Avoiding-eBay': [
-        { value: 'catalog-sales', label: 'Catalog sales' },
+        { value: 'catalog sales', label: 'Catalog sales' },
         {
-          value: 'contact-info-in-listings',
+          value: 'contact info in listings',
           label: 'Contact info in listings',
         },
-        { value: 'offering-choices', label: 'Offering choices' },
+        { value: 'offering choices', label: 'Offering choices' },
         {
-          value: 'offering-or-requiring-additional-purchases',
+          value: 'offering or requiring additional purchases',
           label: 'Offering or requiring additional purchases',
         },
-        { value: 'offers-outside-of-eBay', label: 'Offers outside of eBay' },
+        { value: 'offers outside of eBay', label: 'Offers outside of eBay' },
         {
-          value: 'other-ways-of-avoiding-eBay-fees',
+          value: 'other ways of avoiding eBay fees',
           label: 'Other ways of avoiding eBay fees',
         },
-        { value: 'payment-surcharges', label: 'Payment surcharges' },
+        { value: 'payment surcharges', label: 'Payment surcharges' },
       ],
       'Banned-inappropriate': [
         {
-          value: 'Misleading-discouraging',
+          value: 'Misleading or discouraging payments',
           label: 'Misleading or discouraging payments',
         },
         {
-          value: 'Payment-methods',
+          value: 'Payment methods not allowed on eBay',
           label: 'Payment methods not allowed on eBay',
         },
       ],
 
       'Compilation-informational': [
-        { value: 'Multi-level', label: 'Multi-level marketing' },
+        { value: 'Multi-level marketing', label: 'Multi-level marketing' },
         {
-          value: 'Other-compilation',
+          value: 'Other compilation and informational media',
           label: 'Other compilation and informational media',
         },
       ],
 
       'Duplicate-listings': [
-        { value: 'Multi-level', label: 'Multi-level marketing' },
+        { value: 'Multi-level marketing', label: 'Multi-level marketing' },
         {
-          value: 'Other-compilation',
+          value: 'Other compilation and informational media',
           label: 'Other compilation and informational media',
         },
       ],
       'Feedback-solicitation': [
-        { value: 'Offering-to', label: 'Offering to buy or sell Feedback' },
+        {
+          value: 'Offering to buy or sell Feedback',
+          label: 'Offering to buy or sell Feedback',
+        },
       ],
 
       'Fraudulent-listing': [
         {
-          value: 'Seller-using',
+          value: 'Seller is using other accounts to inflate item price',
           label: 'Seller is using other accounts to inflate item price',
         },
         {
-          value: 'You-suspect',
+          value: 'You suspect that a listing is fraudulent',
           label: 'You suspect that a listing is fraudulent',
         },
       ],
       'Inappropriate-item': [
-        { value: 'Seller-using', label: 'Not hosted on eBay' },
+        { value: 'Not hosted on eBay', label: 'Not hosted on eBay' },
         {
-          value: 'Profanity-obscenity',
+          value: 'Profanity, obscenity, and vulgar language',
           label: 'Profanity, obscenity, and vulgar language',
         },
-        { value: 'Publish-contact', label: 'Publish contact information' },
+        {
+          value: 'Publish contact information',
+          label: 'Publish contact information',
+        },
       ],
       'Inappropriate-seller': [
-        { value: 'Binding-bids', label: 'Binding bids' },
+        { value: 'Binding bids', label: 'Binding bids' },
         {
-          value: 'Pre-sale',
+          value: 'Presale',
           label: 'Presale',
         },
       ],
       'Links-logos': [
-        { value: 'Adult-offensive', label: 'Adult or offensive video' },
         {
-          value: 'Links-encouraging',
+          value: 'Adult or offensive video',
+          label: 'Adult or offensive video',
+        },
+        {
+          value: 'Links encouraging outside bids or purchases',
           label: 'Links encouraging outside bids or purchases',
         },
         {
-          value: 'Links-About',
+          value: 'Links to About Me pages',
           label: 'Links to About Me pages',
         },
         {
-          value: 'Other-links',
+          value: 'Other links',
           label: 'Other links',
         },
         {
-          value: 'Web-address',
+          value: 'Web address included in Store name',
           label: 'Web address included in Store name',
         },
       ],
       'item-listings': [
-        { value: 'Gratuitous-comment', label: 'Gratuitous comment' },
+        { value: 'Gratuitous comment', label: 'Gratuitous comment' },
         {
-          value: 'Invisible-intangible',
+          value: 'Invisible or intangible',
           label: 'Invisible or intangible',
         },
         {
-          value: 'Offers-trade',
+          value: 'Offers to trade',
           label: 'Offers to trade',
         },
         {
-          value: 'Other-item',
+          value: 'Other no item listings',
           label: 'Other no item listings',
         },
         {
-          value: 'Test-listings',
+          value: 'Test listings',
           label: 'Test listings',
         },
         {
-          value: 'Want-ads',
+          value: 'Want ads or offers to buy',
           label: 'Want ads or offers to buy',
         },
       ],
       'Offer-buy': [
         {
-          value: 'Listing-states',
+          value: 'Listing states a buyer can purchase the item outside of eBay',
           label: 'Listing states a buyer can purchase the item outside of eBay',
         },
         {
-          value: 'Video-that',
+          value: 'Video that directs the buyer off eBay',
           label: 'Video that directs the buyer off eBay',
         },
       ],
       'Other-listing': [
-        { value: 'Chance-listings', label: 'Chance listings' },
+        { value: 'Chance listings', label: 'Chance listings' },
         {
-          value: 'Charity-and',
+          value: 'Charity and fundraising',
           label: 'Charity and fundraising',
         },
         {
-          value: 'Digitally-delivered',
+          value: 'Digitally delivered goods',
           label: 'Digitally delivered goods',
         },
         {
-          value: 'Item-location',
+          value: 'Item location misrepresentation',
           label: 'Item location misrepresentation',
         },
         {
-          value: 'Jewelry-precious',
+          value: 'Jewelry, precious metals, and loose beads',
           label: 'Jewelry, precious metals, and loose beads',
         },
         {
-          value: 'Real-estate',
+          value: 'Real estate',
           label: 'Real estate',
         },
       ],
       'Search-browse': [
-        { value: 'Incorrect-Item', label: 'Incorrect Item Condition' },
         {
-          value: 'Keyword-spamming',
-          label: 'Keyword spamming',
+          value: 'Incorrect Item Condition',
+          label: 'Incorrect Item Condition',
         },
+        { value: 'Keyword spamming', label: 'Keyword spamming' },
         {
-          value: 'Listing-incorrect',
+          value: 'Listing in an incorrect category',
           label: 'Listing in an incorrect category',
         },
+        { value: 'Misleading title', label: 'Misleading title' },
+        { value: 'Misusing a brand name', label: 'Misusing a brand name' },
         {
-          value: 'Misleading-title',
-          label: 'Misleading title',
-        },
-        {
-          value: 'Misusing-brand',
-          label: 'Misusing a brand name',
-        },
-        {
-          value: 'Other-search',
+          value: 'Other search and browse manipulation',
           label: 'Other search and browse manipulation',
         },
       ],
       'Stolen-property': [
-        { value: 'Stolen-property', label: 'Stolen property' },
+        { value: 'Stolen property', label: 'Stolen property' },
       ],
       'price-Gouging': [
-        { value: 'Hygiene-Gouging', label: 'Hygiene items' },
-        { value: 'Medical-Gouging', label: 'Medical supplies' },
-        { value: 'Sanitation-Gouging', label: 'Sanitation items' },
+        { value: 'Hygiene items', label: 'Hygiene items' },
+        { value: 'Medical supplies', label: 'Medical supplies' },
+        { value: 'Sanitation items', label: 'Sanitation items' },
       ],
       'Adult-material': [
-        { value: 'Adult-video', label: 'Adult or offensive video' },
-        { value: 'Bondage-items', label: 'Bondage items' },
-        { value: 'Images-art', label: 'Images of nudity or nude art' },
-        { value: 'Items-all', label: "Items that can't be listed at all" },
-        { value: 'Minors-pornography', label: 'Minors or child pornography' },
-        { value: 'Other-Items', label: 'Other sexual or adult Items' },
-        { value: 'Used-underwear', label: 'Used clothing or underwear' },
+        {
+          value: 'Adult or offensive video',
+          label: 'Adult or offensive video',
+        },
+        { value: 'Bondage items', label: 'Bondage items' },
+        {
+          value: 'Images of nudity or nude art',
+          label: 'Images of nudity or nude art',
+        },
+        {
+          value: "Items that can't be listed at all",
+          label: "Items that can't be listed at all",
+        },
+        {
+          value: 'Minors or child pornography',
+          label: 'Minors or child pornography',
+        },
+        {
+          value: 'Other sexual or adult Items',
+          label: 'Other sexual or adult Items',
+        },
+        {
+          value: 'Used clothing or underwear',
+          label: 'Used clothing or underwear',
+        },
       ],
       'Armed-Items': [
-        { value: 'Guns-weapons', label: 'Guns and firearms' },
-        { value: 'Knives-blades', label: 'Knives and blades' },
+        { value: 'Guns and firearms', label: 'Guns and firearms' },
+        { value: 'Knives and blades', label: 'Knives and blades' },
         { value: 'Ammunition', label: 'Ammunition' },
         { value: 'Explosives', label: 'Explosives' },
-        { value: 'Military-equipment', label: 'Military equipment' },
-        { value: 'Other-armed', label: 'Other armed items' },
+        { value: 'Military equipment', label: 'Military equipment' },
+        { value: 'Other armed items', label: 'Other armed items' },
       ],
-
       'Drugs-alcohol-tobacco': [
         {
-          value: 'Other-drugs',
+          value: 'Other drugs, alcohol, and tobacco concerns',
           label: 'Other drugs, alcohol, and tobacco concerns',
         },
       ],
       'Electronics-surveillance': [
         {
-          value: 'Other-electronics',
+          value: 'Other electronics and electronic surveillance concerns',
           label: 'Other electronics and electronic surveillance concerns',
         },
       ],
       'Firearms-weapons-knives': [
-        { value: 'Hand-weapons', label: 'Hand weapons' },
+        { value: 'Hand weapons', label: 'Hand weapons' },
         { value: 'Knives', label: 'Knives' },
         {
-          value: 'Other-firearms',
-          label: 'Other firearms, weapons, and knives ',
+          value: 'Other firearms, weapons, and knives',
+          label: 'Other firearms, weapons, and knives',
         },
       ],
       'Government-police-related': [
         {
-          value: 'Other-government',
+          value: 'Other government and police related items',
           label: 'Other government and police related items',
         },
-        { value: 'Police-related', label: 'Police-related items' },
-        { value: 'Postal-and', label: 'Postal and transit uniforms' },
+        { value: 'Police-related items', label: 'Police-related items' },
+        {
+          value: 'Postal and transit uniforms',
+          label: 'Postal and transit uniforms',
+        },
       ],
       'Hazardous-materials': [
-        { value: 'Other-hazardous', label: 'Other hazardous materials' },
-        { value: 'Pesticides-poisons', label: 'Pesticides and poisons' },
+        {
+          value: 'Other hazardous materials',
+          label: 'Other hazardous materials',
+        },
+        { value: 'Pesticides and poisons', label: 'Pesticides and poisons' },
       ],
       'Illegal-items': [
-        { value: 'Circumventing-customs', label: 'Circumventing customs fees' },
-        { value: 'Other-activity', label: 'Other illegal activity concerns' },
-        { value: 'Stolen-property', label: 'Stolen property' },
+        {
+          value: 'Circumventing customs fees',
+          label: 'Circumventing customs fees',
+        },
+        {
+          value: 'Other illegal activity concerns',
+          label: 'Other illegal activity concerns',
+        },
+        { value: 'Stolen property', label: 'Stolen property' },
       ],
       'Coupons-gift-cards': [
-        { value: 'Bulk-coupon', label: 'Bulk coupon sales' },
-        { value: 'Coupons-free', label: 'Coupons for free products' },
-        { value: 'Coupons-recalled', label: 'Coupons for recalled items' },
-        { value: 'Coupons-printed', label: 'Coupons printed off the Internet' },
-        { value: 'Credit-debit', label: 'Credit or debit cards' },
-        { value: 'Electronic-scanned', label: 'Electronic or scanned coupons' },
-        { value: 'Expired-Coupons', label: 'Expired or used Coupons' },
-        { value: 'Gift-cards', label: 'Gift cards' },
+        { value: 'Bulk coupon sales', label: 'Bulk coupon sales' },
         {
-          value: 'Other-coupons',
+          value: 'Coupons for free products',
+          label: 'Coupons for free products',
+        },
+        {
+          value: 'Coupons for recalled items',
+          label: 'Coupons for recalled items',
+        },
+        {
+          value: 'Coupons printed off the Internet',
+          label: 'Coupons printed off the Internet',
+        },
+        { value: 'Credit or debit cards', label: 'Credit or debit cards' },
+        {
+          value: 'Electronic or scanned coupons',
+          label: 'Electronic or scanned coupons',
+        },
+        { value: 'Expired or used Coupons', label: 'Expired or used Coupons' },
+        { value: 'Gift cards', label: 'Gift cards' },
+        {
+          value: 'Other coupons, gift cards, and credit card concerns',
           label: 'Other coupons, gift cards, and credit card concerns',
         },
       ],
       'Offensive-violent-material': [
-        { value: 'Jet-ski-crashes', label: 'Jet ski crashes and accidents' },
-        { value: 'Jet-ski-races-violence', label: 'Violence in jet ski races' },
-        { value: 'Jet-ski-assault', label: 'Assaults involving jet skis' },
-        { value: 'Jet-ski-weapon', label: 'Weapons on jet skis' },
         {
-          value: 'Jet-ski-gang-activity',
+          value: 'Jet ski crashes and accidents',
+          label: 'Jet ski crashes and accidents',
+        },
+        {
+          value: 'Violence in jet ski races',
+          label: 'Violence in jet ski races',
+        },
+        {
+          value: 'Assaults involving jet skis',
+          label: 'Assaults involving jet skis',
+        },
+        { value: 'Weapons on jet skis', label: 'Weapons on jet skis' },
+        {
+          value: 'Gang activity involving jet skis',
           label: 'Gang activity involving jet skis',
         },
         {
-          value: 'Jet-ski-terrorism',
+          value: 'Terrorist activities using jet skis',
           label: 'Terrorist activities using jet skis',
         },
         {
-          value: 'Jet-ski-extremist-groups',
+          value: 'Extremist groups using jet skis',
           label: 'Extremist groups using jet skis',
         },
       ],
       'Other-prohibited': [
-        { value: 'Jet-ski-parts', label: 'Jet ski parts and accessories' },
-        { value: 'Boat-propellers', label: 'Boat propellers' },
-        { value: 'Ship-anchors', label: 'Ship anchors' },
         {
-          value: 'Jet-ski-lights',
+          value: 'Jet ski parts and accessories',
+          label: 'Jet ski parts and accessories',
+        },
+        { value: 'Boat propellers', label: 'Boat propellers' },
+        { value: 'Ship anchors', label: 'Ship anchors' },
+        {
+          value: 'Jet ski lights and navigation equipment',
           label: 'Jet ski lights and navigation equipment',
         },
-        { value: 'Boat-radar', label: 'Boat radar systems' },
+        { value: 'Boat radar systems', label: 'Boat radar systems' },
         {
-          value: 'Ship-lifeboats',
+          value: 'Ship lifeboats and safety equipment',
           label: 'Ship lifeboats and safety equipment',
         },
         {
-          value: 'Jet-ski-modifications',
+          value: 'Modifications and customizations for jet skis',
           label: 'Modifications and customizations for jet skis',
         },
       ],
@@ -718,9 +781,9 @@ export const ItemDetailPage = () => {
           <SwiperSlider advert={advert} />
 
           <div className='w-[100%] flex justify-between items-center'>
-            <div>
+            <div className='w-full'>
               <div className='text-lg mt-2 md:-mt-0 w-full'>
-                <p className='text-3xl font-medium text-[#0D1A8B]'>
+                <p className='text-3xl font-medium break-words		 text-[#0D1A8B]'>
                   {advert.title}
                 </p>
                 <p className='text-sm'>{advert.sub_title}</p>
