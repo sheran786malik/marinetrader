@@ -22,7 +22,7 @@
 }
 
 .example-thumb.active {
-  background-color: grey;
+  background-color:#2636c4;
   border: none;
   color: white;
 }
@@ -30,17 +30,20 @@
 .example-track {
   position: relative;
   border-radius: 15px;
+  background-color: gainsboro;
 
-  background: [#0D1A8B];
+  /* background: [#0D1A8B]; */
 }
 
 .example-track.example-track-1 {
   background: #0D1A8B;
+  
 }
 
 .example-track.example-track-2 {
   background: #0D1A8B;
   border-radius: 15px;
+  background-color: gainsboro;
 }
 
 .example-mark {

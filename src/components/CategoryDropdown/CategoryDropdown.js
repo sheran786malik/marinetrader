@@ -136,9 +136,6 @@ const CategoryDropdown = ({ onSubmit, category ,make}) => {
               />
             </div>
           </div>
-
-
-          
           <div>
             <ReactSlider
               value={value}

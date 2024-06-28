@@ -13,7 +13,7 @@
 .se-example-thumb {
   font-size: 0.5em;
   text-align: center;
-  background-color: gray;
+  background-color: #0D1A8B;
   color: rgb(255, 255, 255);
   cursor: pointer;
   border-radius: 50%;
@@ -22,7 +22,7 @@
 }
 
 .se-example-thumb.active {
-  background-color: grey;
+  background-color: #2636c4;
   border: none;
   color: white;
 }
@@ -30,12 +30,13 @@
 .se-example-track {
   position: relative;
   border-radius: 15px;
-
   background: #ddd;
+  /* background: #0D1A8B; */
 }
 
 .se-example-track.se-example-track-1 {
-  background: grey;
+  background: #0D1A8B;
+
 }
 
 .se-example-track.se-example-track-2 {

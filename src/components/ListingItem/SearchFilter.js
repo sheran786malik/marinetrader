@@ -22,29 +22,15 @@ const SearchFilter = ({
   price_to,
   price_from,
 }) => {
-  console.log('Props received in SearchFilter:', {
-    setSearchedListings,
-    make,
-    model,
-    condition,
-    type,
-    year,
-    price_to,
-    price_from,
-  });
-
   const [width] = useWindowSize();
   const [showFilterMenu, setShowFilterMenu] = useState(width > 900);
   const [spinner, setSpinner] = useState(false);
   const [modals, setModals] = useState([]);
   const [refresh, setRefresh] = useState('');
 
-  useEffect(() => {
-    setShowFilterMenu(width > 900);
-  }, [width]);
-
   const { selectedCategory, conditions, makes, types, dispatch, categories } =
     useContext(AuthContext);
+
   const fetchModalsByMake = async () => {
     try {
       const { data } = await axios.get(
@@ -62,6 +48,10 @@ const SearchFilter = ({
     }
   }, [selectedCategory, refresh]);
 
+  useEffect(() => {
+    setShowFilterMenu(width > 900);
+  }, [width]);
+
   const initialValues = {
     category: selectedCategory?.id || '',
     make: make || '',
@@ -69,11 +59,10 @@ const SearchFilter = ({
     year: year || '',
     type: type || '',
     condition: condition || '',
-    price_to: price_to || '0',
-    price_from: price_from || '150000',
+    price_to: price_to || 150000,
+    price_from: price_from || 0,
   };
 
-  console.log('initialValues', initialValues);
   const handleSubmit = async values => {
     setSpinner(true);
 
@@ -90,39 +79,15 @@ const SearchFilter = ({
     } catch (error) {
       console.error('Error fetching data:', error);
 
-      // Handle specific error cases if needed
       if (axios.isAxiosError(error)) {
-        // Handle Axios errors (network, timeouts, etc.)
         console.error('Axios error:', error.message);
       } else {
-        // Handle other types of errors
         console.error('Other error:', error.message);
       }
-
-      // Optionally update UI or inform user about the error
-      // setErrorState(true);
     } finally {
       setSpinner(false);
     }
   };
-
-  // const handleSubmit = async (values) => {
-  //   setSpinner(true);
-  //   try {
-  //     const { data } = await axios.get(`${SERVER_BASE_URL}`, {
-  //       params: {
-  //         ...values,
-  //         category: selectedCategory?.id,
-  //       },
-  //     });
-  //     setSearchedListings(data.data);
-  //     setLoading(false);
-  //     setSpinner(false);
-  //   } catch (error) {
-  //     console.log(error);
-  //     setSpinner(false);
-  //   }
-  // };
 
   const toggleContent = () => {
     setShowFilterMenu(prevState => !prevState);
