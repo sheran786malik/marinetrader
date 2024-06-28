@@ -67,6 +67,7 @@ const ListingItem = ({ itemData }) => {
     tax,
     currency_id,
   } = Object(itemData);
+  console.log('advert_package', advert_package);
 
   const { currencyRates, user } = useContext(AuthContext);
   const [spinner, setSpinner] = useState(false);
@@ -77,15 +78,15 @@ const ListingItem = ({ itemData }) => {
     phone_no,
     email,
     country,
-    company_logo,
     image_field,
     city,
     region,
     user_name,
     seller_type,
     calling_code,
+    company_logo,
   } = Object(listItemUser);
-  console.log('UserImageField', image_field);
+  console.log('UserImageField', listItemUser);
 
   const [countries, setCountries] = useState([]);
 
@@ -173,7 +174,7 @@ const ListingItem = ({ itemData }) => {
                 return (
                   <div className='' key={id}>
                     {/* <div className='h-[220px] md:w-full lg:w-[437px] overflow-hidden rounded-lg'> */}
-                    <div className='h-[220px] md:w-full  overflow-hidden rounded-lg'>
+                    <div className='h-[235px] md:w-full  overflow-hidden rounded-lg'>
                       <img
                         className='w-full h-full max-w-full max-h-full object-cover lg:p-0 lg:rounded-none p-2 rounded-2xl'
                         src={image}
@@ -503,7 +504,14 @@ const ListingItem = ({ itemData }) => {
               </div>
             </div>
 
-            <hr className='bg-[#F1E5CA] border-[1px] w-[100%] mt-auto mx-auto lg:pe-4' />
+            <hr
+              className={`bg-[#F1E5CA] border-[1px] w-[100%] mt-auto mx-auto lg:pe-4 ${
+                advert_package?.name?.toLowerCase() == 'standard'
+                  ? 'hidden'
+                  : 'block'
+              }`}
+            />
+
             <div className='flex-col md:flex-row py-2 md:px-0 flex justify-between items-start md:w-full'>
               <>
                 {advert_package?.name?.toLowerCase() != 'featured' &&
@@ -526,6 +534,7 @@ const ListingItem = ({ itemData }) => {
                                 src={
                                   listItemUser?.image_field ||
                                   listItemUser?.main_picture ||
+                                  listItemUser?.company_logo ||
                                   listItemUser?.userProfile
                                 }
                                 className='w-[71px] h-[71px] rounded-lg'
@@ -567,7 +576,13 @@ const ListingItem = ({ itemData }) => {
                 )}
               </>
 
-              <div className='flex flex-row mt-4 lg:mt-3 md:justify-between sm:-left-[1.5rem] md:lg: justify-center md:ms-0 items-center'>
+              <div
+                className={`flex flex-row mt-4 lg:mt-3 md:justify-between sm:-left-[1.5rem] md:lg: justify-center md:ms-0 items-center ${
+                  advert_package?.name?.toLowerCase() == 'standard'
+                    ? 'hidden'
+                    : 'block'
+                }`}
+              >
                 <div
                   className='bg-[#0D1A8B] py-2 md:py-3 px-5 md:px-7 lg:px-6 rounded-lg flex justify-center items-center mb-2 lg:mb-0 sm:w-[36%] md:w-[100%]'
                   onClick={e => {

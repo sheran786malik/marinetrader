@@ -752,14 +752,6 @@ export const ItemDetailPage = () => {
                   <p className='text-sm '>{city} </p>
                   <br></br>
                 </div>
-
-                <button
-                  className='  text-[#0D1A8B] font-medium  utline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150'
-                  type='button'
-                  onClick={() => setShowModal(true)}
-                >
-                  Report This Ad
-                </button>
               </div>{' '}
               <p className='text-xs md:block hidden -me-8 md:-me-0 font-semibold text-[#696E9D]'></p>
               {/* <p className='text-xs md:block hidden  -me-8 md:-me-0 font-semibold text-[#696E9D]'>
@@ -838,6 +830,14 @@ export const ItemDetailPage = () => {
                 <p className='text-[#8891B2] sm:leading-loose sm:text-base text-sm leading-loose'>
                   {description}
                 </p>
+
+                <button
+                  className='text-red-700 font-medium  utline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150'
+                  type='button'
+                  onClick={() => setShowModal(true)}
+                >
+                  Report This Ad
+                </button>
 
                 {/* <div className="flex smallLg:flex-row flex-col items-center mt-6 gap-3">
               <img
