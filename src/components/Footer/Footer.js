@@ -25,15 +25,28 @@ const Footer = () => {
   const toggleLanguageDropdown = () => {
     setLanguageDropdownOpen(!languageDropdownOpen);
   };
-  useEffect(() => {
-    if (countryCode) {
-      localStorage.setItem(
-        'selectedCountry',
-        `{"countryName":"","countryCode":"${countryCode}"}`
-      );
-      setSearchParams({ country: countryCode.toLowerCase() });
-    }
-  }, [countryCode]);
+
+
+
+
+  // useEffect(() => {
+  //   if (countryCode) {
+  //     localStorage.setItem(
+  //       'selectedCountry',
+  //       `{"countryName":"","countryCode":"${countryCode}"}`
+  //     );
+  //     setSearchParams({ country: countryCode.toLowerCase() });
+  //   }
+  // }, [countryCode]);
+
+
+
+
+
+
+
+
+
 
   const [coordinates, setCoordinates] = useState(null);
   useEffect(() => {

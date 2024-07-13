@@ -130,6 +130,7 @@ function App() {
       payload: storedCountry || {},
     });
   }, []);
+  
 
   onMessage(messaging, payload => {
     toast(<Message notification={payload.notification} />);

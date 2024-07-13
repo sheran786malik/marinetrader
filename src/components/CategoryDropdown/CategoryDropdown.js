@@ -7,7 +7,7 @@ import { AuthContext } from '../../Context/AuthContext';
 import { CategorySelectDropdown } from '../CategorySelectDropdown';
 import './Price.css';
 
-const CategoryDropdown = ({ onSubmit, category ,make}) => {
+const CategoryDropdown = ({ onSubmit, category, make }) => {
   const handleSubmit = values => {
     console.log('Submission Form', values);
 

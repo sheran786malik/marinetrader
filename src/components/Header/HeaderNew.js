@@ -39,6 +39,8 @@ const HeaderNew = ({ menuState, setMenuState, section }) => {
     }
   }, [country]);
 
+
+
   useEffect(() => {
     if (!localStorage.getItem('selectedCountry')) {
       requestGeolocationPermission();
@@ -48,23 +50,39 @@ const HeaderNew = ({ menuState, setMenuState, section }) => {
     }
   }, []);
 
-  useEffect(() => {
+
+
+
+
+
+
+ useEffect(() => {
     if (countryCode) {
       localStorage.setItem(
         'selectedCountry',
         `{"countryName":"","countryCode":"${countryCode}"}`
       );
-      setSearchParams({ country: countryCode.toLowerCase() });
+      setSearchParams(prevParams => ({
+        ...Object.fromEntries(prevParams.entries()),
+        country: countryCode.toLowerCase(),
+      }));
     }
-  }, [countryCode]);
+  }, []);
+
+
+
+
 
   // useEffect(() => {
-  //   if (country) {
-  //     if (window?.location?.pathname == '/' || window?.location?.pathname == `/${country?.countryCode?.toLowerCase()}`)
-  //       navigate(`/${country?.countryCode?.toLowerCase()}`)
-  //   }
 
-  // }, [country])
+  //   if (country) {
+  //     if (
+  //       window?.location?.pathname == '/' ||
+  //       window?.location?.pathname == `/${country?.countryCode?.toLowerCase()}`
+  //     )
+  //       navigate(`/${country?.countryCode?.toLowerCase()}`);
+  //   }
+  // }, [country]);
 
   useEffect(() => {
     const fetchOffers = async () => {
@@ -126,6 +144,7 @@ const HeaderNew = ({ menuState, setMenuState, section }) => {
 
   const IsHomePage = () => {
     const location = useLocation();
+    console.log('LocationPathName', location.pathname);
     return paths.includes(location.pathname);
   };
 

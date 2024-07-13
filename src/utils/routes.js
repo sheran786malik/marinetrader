@@ -29,7 +29,7 @@ export const routes = [
     isAuthRequired: false,
   },
   {
-    path: '/list',
+    path: '/list/*',
     element: <ListPage />,
     isAuthRequired: false,
   },

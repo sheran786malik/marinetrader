@@ -1,35 +1,49 @@
-import React, { useContext, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useContext, useEffect, useState } from 'react';
+import { useNavigate, useSearchParams,useLocation } from 'react-router-dom';
 import { AuthContext } from '../../Context/AuthContext';
 import { boatBg } from '../../assets';
 import CategoryDropdown from '../CategoryDropdown/CategoryDropdown';
 
 const HeroSection = () => {
-  const Navigate = useNavigate();
+  const navigate = useNavigate();
+  const location = useLocation(); // Use useLocation hook here
+
   const { selectedCategory, make } = useContext(AuthContext);
+  const [countryCode, setCountryCode] = useState(
+    JSON.parse(localStorage.getItem('selectedCountry'))?.countryCode || 'GB'
+  );
+  // const [searchParams, setSearchParams] = useSearchParams();
+  const [bgImage, setBgImage] = useState(boatBg);
+
+  let country = countryCode;
 
   const handleFormSubmit = async values => {
     console.log('newValues', values);
+
     const queryParams = new URLSearchParams();
+
+    // Append query parameters conditionally
     if (selectedCategory?.id)
       queryParams.append('category', selectedCategory?.id);
     if (values.make) queryParams.append('make', values.make);
     if (values.model) queryParams.append('model', values.model);
     if (values.type) queryParams.append('type', values.type);
-    if (values.condition) queryParams.append('condition', values.condition);
-    if (values.year) queryParams.append('year', values.year);
     if (values.price_from) queryParams.append('price_from', values.price_from);
     if (values.price_to) queryParams.append('price_to', values.price_to);
 
-    console.log('Price_Value', values.price_to, values.price_from);
-    console.log('queryParams', queryParams.toString());
+    // Add countryCode to query parameters
+    queryParams.append('country', country.toLowerCase());
+    // Construct the final URL
     const queryString = queryParams.toString();
     console.log('queryString', queryString);
-    // Navigate to list page with the constructed query string
-    Navigate(`/list${queryString ? `?${queryString}` : ''}`);
-    Navigate(`/list${queryString ? `?${queryString}` : ''}`);
-    console.log(`Navigate to: /list${queryString ? `?${queryString}` : ''}`);
+    navigate(`/list${queryString ? `?${queryString}` : ''}`);
+    console.log(`Navigating to: /list${queryString ? `?${queryString}` : ''}`);
   };
+  useEffect(() => {
+    // Access and log current query parameters
+    const params = new URLSearchParams(location.search);
+    console.log('Current query parameters:', Object.fromEntries(params));
+  }, []);
 
   const categoryBackgrounds = {
     jetski:
@@ -54,7 +68,7 @@ const HeroSection = () => {
 
   useEffect(() => {
     backgroundImg = categoryBackgrounds[selectedCategory?.name];
-  },);
+  });
 
   return (
     <div className='relative hero-section-div bg-cover w-full lg:bg-top'>

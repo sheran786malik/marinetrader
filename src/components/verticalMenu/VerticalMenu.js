@@ -36,6 +36,9 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
   const [countryCode, setCountryCode] = useState(
     JSON.parse(localStorage.getItem("selectedCountry"))?.countryCode || "GB"
   );
+
+
+
   const paths = [
     "/",
     "/:id/list",
@@ -44,15 +47,27 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
     "/itemDetails",
     "/:id",
   ];
-  useEffect(() => {
-    if (countryCode) {
-      localStorage.setItem(
-        "selectedCountry",
-        `{"countryName":"","countryCode":"${countryCode}"}`
-      );
-      setSearchParams({ country: countryCode.toLowerCase() });
-    }
-  }, [countryCode]);
+
+  
+
+
+
+
+  // useEffect(() => {
+  //   if (countryCode) {
+  //     localStorage.setItem(
+  //       "selectedCountry",
+  //       `{"countryName":"","countryCode":"${countryCode}"}`
+  //     );
+  //     setSearchParams({ country: countryCode.toLowerCase() });
+  //   }
+  // }, [countryCode]);
+
+
+
+
+  
+
 
   const [coordinates, setCoordinates] = useState(null);
   useEffect(() => {

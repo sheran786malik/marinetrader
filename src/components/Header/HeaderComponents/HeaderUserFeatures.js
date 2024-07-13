@@ -52,15 +52,25 @@ const HeaderUserFeatures = () => {
     }
   }, []);
 
-  useEffect(() => {
-    if (countryCode) {
-      localStorage.setItem(
-        "selectedCountry",
-        `{"countryName":"","countryCode":"${countryCode}"}`
-      );
-      setSearchParams({ country: countryCode.toLowerCase() });
-    }
-  }, [countryCode]);
+
+
+
+  
+  // useEffect(() => {
+  //   if (countryCode) {
+  //     localStorage.setItem(
+  //       "selectedCountry",
+  //       `{"countryName":"","countryCode":"${countryCode}"}`
+  //     );
+  //     setSearchParams({ country: countryCode.toLowerCase() });
+  //   }
+  // }, [countryCode]);
+
+
+
+
+
+
 
   // useEffect(() => {
   //   if (country) {

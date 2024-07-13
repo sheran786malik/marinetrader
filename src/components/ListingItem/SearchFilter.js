@@ -14,6 +14,8 @@ const SearchFilter = ({
   setSearchedListings,
   setLoading,
   setCategoryName,
+  queryState,
+
   make,
   model,
   condition,
@@ -53,14 +55,14 @@ const SearchFilter = ({
   }, [width]);
 
   const initialValues = {
-    category: selectedCategory?.id || '',
-    make: make || '',
-    model: model || '',
-    year: year || '',
-    type: type || '',
-    condition: condition || '',
-    price_to: price_to || 150000,
-    price_from: price_from || 0,
+    category: queryState.category || selectedCategory?.id || '',
+    make: queryState.make || '',
+    model: queryState.model || '',
+    year: queryState.year || '',
+    type: queryState.type || '',
+    condition: queryState.condition || '',
+    price_to: queryState.price_to || 150000,
+    price_from: queryState.price_from || 0,
   };
 
   const handleSubmit = async values => {

@@ -124,6 +124,7 @@ export const ItemDetailPage = () => {
   const location = useLocation();
 
   const queryParams = new URLSearchParams(location.search);
+  console.log('queryParams', queryParams);
   const type = queryParams.get('type');
 
   useEffect(() => {
@@ -739,7 +740,9 @@ export const ItemDetailPage = () => {
       setSpinner(false);
     }
   };
-
+  const goBack = () => {
+    navigate(-1);
+  };
   return (
     <LoadingWrapper
       loading={loading}
@@ -749,7 +752,8 @@ export const ItemDetailPage = () => {
         {/* {!ishandleReport && ( */}
         <div className='2xl:px-24 sm:px-10 px-4 '>
           <Link
-            to='/list'
+            // to='/list'
+            onClick={goBack}
             className='text-[#696E9D] text-sm flex gap-3 items-center mt-4'
           >
             <FaArrowLeft /> Back
