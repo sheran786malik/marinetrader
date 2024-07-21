@@ -39,22 +39,20 @@ const SubscriptionStep2 = () => {
   const { selectedCategory, currencyRates, user } = useContext(AuthContext);
   const { currency } = Object(user);
 
-  const categoryToCheck =
-    selectedCategory?.id || categoriesList.indexOf(selectedCategory.name);
 
   useEffect(() => {
     fetchOptions("subscriptions", setSubscriptions, setLoading);
     fetchOptions(
-      `subscription-plans?category=${selectedCategory?.id || categoryToCheck}`,
+      `subscription-plans`,
       setSubscriptionsPlans,
       setLoading
     );
-  }, [selectedCategory]);
+  }, []);
 
   useEffect(() => {
     checkCategorySubscription(
       subscriptions,
-      categoryToCheck,
+      "",
       setHasActiveSubscription,
       setHasActiveSubscriptionData
     );
@@ -67,17 +65,16 @@ const SubscriptionStep2 = () => {
         loading={loading}
       >
         <Heading
-          content={`Select ${categoriesList[categoryToCheck]} Subscription Plan`}
+          content={`Select Subscription Plan`}
           className="mt-8 capitalize sm:hidden block"
           fontSize={true}
         />
         <Heading
-          content={`Select ${categoriesList[categoryToCheck]} Subscription Plan`}
+          content={`Select Subscription Plan`}
           className="mt-8 capitalize hidden sm:flex"
           fontSize={false}
         />
-        {console.log(subscriptionsPlan)}
-        <div className="lg:flex hidden gap-5 mt-10 pb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10 pb-20">
           {subscriptionsPlan?.map(({ name, amount, id, ...props }, index) => {
             return (
               <Subscriptions

@@ -150,7 +150,6 @@ const CategoryList = ({
   //     (propCategories.length > 0 ? [propCategories[initialCategory]] : [])
   // );
 
-  console.log('selectedCategoriesslug', setSelectedCategories);
   const categoryIcons = {
     jetski: jetskiIcon,
     'boat-home': boatHomeIcon,
@@ -172,12 +171,8 @@ const CategoryList = ({
     setSelectedCategories(newSelectedCategories);
     onCategoryChange(newSelectedCategories);
 
-    const selectedCategoryId = categories.find(
-      cat => cat.slug === category
-    )?.id;
-    const selectedCategorySlug = categories.find(
-      cat => cat.slug === category
-    )?.slug;
+    const selectedCategoryId = categories.find(cat => cat.slug === category)?.id;
+    const selectedCategorySlug = categories.find(cat => cat.slug === category)?.slug;
 
     console.log('5142dsd', categories);
 
@@ -225,7 +220,7 @@ const CategoryList = ({
     if (selectedCategory == null) {
       setSelectedCategories([]);
     } else {
-      const arr = [selectedCategory?.name.toLowerCase().replace(/\s+/g, '-')];
+      const arr = [selectedCategory?.slug];
       setSelectedCategories(arr);
       console.log('5142dsd', selectedCategory);
     }
@@ -240,22 +235,20 @@ const CategoryList = ({
         >
           <div
             onClick={() => handleCategoryClick(category.slug)}
-            className={`flex flex-col items-center justify-center ${
-              selectedCategories?.includes(category.slug)
-                ? `${activeCategory}`
-                : `${unActiveCategory}`
-            }`}
+            className={`flex flex-col items-center justify-center ${selectedCategories?.includes(category.slug)
+              ? `${activeCategory}`
+              : `${unActiveCategory}`
+              }`}
           >
             <span className='category-icon'>
               {getCategoryIcon(category.slug)}
             </span>
           </div>
           <span
-            className={`text-[#0D1A8B] text-base ${
-              selectedCategories.includes(category.slug)
-                ? 'font-medium'
-                : 'font-normal'
-            } my-2`}
+            className={`text-[#0D1A8B] text-base ${selectedCategories.includes(category.slug)
+              ? 'font-medium'
+              : 'font-normal'
+              } my-2`}
           >
             {category.name}
           </span>
