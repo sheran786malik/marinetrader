@@ -23,7 +23,6 @@ import Modal from "../Modal";
 import SignOutModal from "../SignOutModal";
 import GoogleTranslate from "../Header/GoogleTranslate";
 
-
 const VerticalMenu = ({ menuState, setMenuState, section }) => {
   const { country } = useContext(AuthContext);
   const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
@@ -329,18 +328,15 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
               />
             </li>
           </ul>
-          <div className="p text-white fixed bottom-0">
-          {/* <div className='items-center top-1/2 -translate-y-1/2'> */}
-          {/* <GoogleTranslate/> */}
-          <GoogleTranslate />
-          {/* </div> */}
-        </div>
-        </nav>
 
-        
-       
+          <div class="min-h-screen">
+            {" "}
+            <div class="fixed bottom-0 p text-white h-auto z-50">
+              <GoogleTranslate />
+            </div>
+          </div>
+        </nav>
       </div>
-    
 
       {menuState ? (
         <div
