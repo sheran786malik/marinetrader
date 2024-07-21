@@ -75,11 +75,12 @@ const SubscriptionStep2 = () => {
           fontSize={false}
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10 pb-20">
-          {subscriptionsPlan?.map(({ name, amount, id, ...props }, index) => {
+          {subscriptionsPlan?.map(({ name, amount, id,categories, ...props }, index) => {
             return (
               <Subscriptions
                 key={id}
                 id={id}
+                categories={categories}
                 featuresArray={props}
                 packagePrice={amount}
                 packageName={name}

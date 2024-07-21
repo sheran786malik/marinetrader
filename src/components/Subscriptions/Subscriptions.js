@@ -15,6 +15,7 @@ const Subscriptions = ({
   textColor,
   id,
   selectedSubscription,
+  categories
 }) => {
   // Check if the user is subscribed to Broker plus or Dealer plus within the same category
   const isSubscribedToBrokerPlus =
@@ -161,6 +162,7 @@ const Subscriptions = ({
       </div>
 
       <div className="mt-8 min-h-80">
+        <div><span className="text-[#8891B2]">Categories: </span>{categories?.map(category => category.name).join(', ')}</div>
         {mapFeaturesToText(featuresArray).map((featureText, index) => (
           <div className="flex items-baseline font-medium gap-4" key={index}>
             <p className="bg-[#e1f4ec] mt-5 rounded-full h-6 w-6 flex items-center justify-center">

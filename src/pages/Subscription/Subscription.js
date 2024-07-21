@@ -97,16 +97,15 @@ const Subscription = () => {
           index
         ) => {
           console.log(subscription_plan);
-          const { category_id, name } = subscription_plan;
+          const { category_id, name, categories } = subscription_plan;
           return (
             <div key={index}>
               <p className="font-semibold text-[#11133D] my-5">
-                Subscription For {categoriesList[category_id]}
+                {/* Subscription For {categories.map(category => category.name).join(', ')} */}
               </p>
               <CurrentSubscription
-                packageName={name}
-                categoryId={category_id}
-                category={categoriesList[category_id]}
+                packageName={name} 
+                categories={categories}
                 isStandard={false}
                 featuresArray={subscription_plan}
                 expiry_date={end_date}
