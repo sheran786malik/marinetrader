@@ -22,6 +22,8 @@ import CountriesDropdown from "../Header/CountriesDropdown.js";
 import Modal from "../Modal";
 import SignOutModal from "../SignOutModal";
 import GoogleTranslate from "../Header/GoogleTranslate";
+
+
 const VerticalMenu = ({ menuState, setMenuState, section }) => {
   const { country } = useContext(AuthContext);
   const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
@@ -37,8 +39,6 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
     JSON.parse(localStorage.getItem("selectedCountry"))?.countryCode || "GB"
   );
 
-
-
   const paths = [
     "/",
     "/:id/list",
@@ -47,11 +47,6 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
     "/itemDetails",
     "/:id",
   ];
-
-  
-
-
-
 
   // useEffect(() => {
   //   if (countryCode) {
@@ -62,12 +57,6 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
   //     setSearchParams({ country: countryCode.toLowerCase() });
   //   }
   // }, [countryCode]);
-
-
-
-
-  
-
 
   const [coordinates, setCoordinates] = useState(null);
   useEffect(() => {
@@ -340,14 +329,18 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
               />
             </li>
           </ul>
-        </nav>
-        <div className="mt-14 text-white relative flex justify-center">
+          <div className="p text-white fixed bottom-0">
           {/* <div className='items-center top-1/2 -translate-y-1/2'> */}
           {/* <GoogleTranslate/> */}
           <GoogleTranslate />
           {/* </div> */}
         </div>
+        </nav>
+
+        
+       
       </div>
+    
 
       {menuState ? (
         <div

@@ -4,6 +4,13 @@ import { AuthContext } from '../../Context/AuthContext';
 import { boatBg } from '../../assets';
 import CategoryDropdown from '../CategoryDropdown/CategoryDropdown';
 
+import SmallCraft from '../../assets/small-craft.jpeg';
+import Yacht from '../../assets/yacht.jpg';
+import Commercial from '../../assets/commercial-boat.jpeg';
+import Rib from '../../assets/rib.jpeg';
+import Boathome from '../../assets/houseboat.jpg';
+import Fishingboat from '../../assets/fishing-boat.jpg'
+
 const HeroSection = () => {
   const navigate = useNavigate();
   const location = useLocation(); // Use useLocation hook here
@@ -49,15 +56,16 @@ const HeroSection = () => {
     jetski:
       'https://images.unsplash.com/photo-1648484983838-b47185140bee?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     commercial:
-      'https://images.unsplash.com/photo-1518291920814-7c4e747d17db?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    'boat-home': '',
+      Commercial,
+    'boat-home': Boathome,
     'small-craft':
-      'https://images.unsplash.com/photo-1658878529562-00ec6a436ee5?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      SmallCraft,
     fishing:
-      'https://images.unsplash.com/photo-1583249598754-b7a2f59651fb?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+      Fishingboat,
     'non-motor':
       'https://images.unsplash.com/photo-1444487233259-dae9d907a740?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    rib: 'https://images.unsplash.com/photo-1613993854053-151c103d3fb6?q=80&w=2038&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    rib: Rib,
+    yacht:Yacht
   };
 
   let backgroundImg = boatBg;
@@ -71,10 +79,10 @@ const HeroSection = () => {
   });
 
   return (
-    <div className='relative hero-section-div bg-cover w-full lg:bg-top'>
+    <div className='relative bg-opacity-100 hero-section-div bg-cover w-full lg:bg-top'>
       <img
         src={backgroundImg}
-        className='h-[450px] object-cover w-full lg:block hidden'
+        className='h-[600px] object-cover w-full lg:block hidden'
       />
       <div className='lg:absolute top-1/4 2xl:px-24 sm:px-10 px-6 lg:py-0 sm:py-10 py-5'>
         <p className='text-white mb-3 flex items-center gap-3 sm:text-base text-sm'>
