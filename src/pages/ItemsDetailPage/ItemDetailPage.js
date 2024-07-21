@@ -32,32 +32,26 @@ import SwiperSlider from './SwiperSlider';
 
 export const ItemDetailPage = () => {
   const navigate = useNavigate();
+
   const [selectedTab, setSelectedTab] = useState('itemOverview');
   const [advert, setAdvert] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refresh, setRefresh] = useState(false);
   const [similarListings, setSimilarListings] = useState([]);
   const { country } = useContext(AuthContext);
-  console.log('countryadvert', country);
+
 
   const pathArray = window.location.pathname.split('/');
   const id = pathArray[pathArray.length - 1];
-  console.log('Path array:', pathArray); // Check the structure of pathArray
-
-  console.log('FirstadvertNewData', advert);
   useEffect(() => {
-    console.log('Current id:', id); // Console log the current id
-
     getOneAdvert(setAdvert, id, 'advert-details', setLoading);
     setLoading(true);
   }, [refresh]);
 
   const { category, condition, price_type, make, model, year } = Object(advert);
-  console.log('ListingAdvert', Object.advert);
   if (!advert) {
     navigate(`/${country?.toLowerCase()}/list`);
   }
-  console.log('toLowerCasecountryadvert', country);
 
   const fetchSimilarListings = async () => {
     try {
@@ -81,7 +75,6 @@ export const ItemDetailPage = () => {
   }, [category]);
 
   const sliceListings = similarListings?.slice(0, 4);
-  console.log('SimilarListings', similarListings);
 
   const tabs = [
     {
@@ -112,7 +105,6 @@ export const ItemDetailPage = () => {
   const handleTabClick = tab => {
     setSelectedTab(tab);
   };
-  console.log('advertNewData', advert);
   // console.log('listing', similarListings);
   // const [ishandleReport, setIsConfirmed] = useState(false);
   // const handleReport = () => {
@@ -124,7 +116,6 @@ export const ItemDetailPage = () => {
   const location = useLocation();
 
   const queryParams = new URLSearchParams(location.search);
-  console.log('queryParams', queryParams);
   const type = queryParams.get('type');
 
   useEffect(() => {
@@ -741,8 +732,19 @@ export const ItemDetailPage = () => {
     }
   };
   const goBack = () => {
-    navigate(-1);
+    navigate(-3);
   };
+
+  useEffect(() => {
+    // Add event listener for the popstate event
+    window.addEventListener('popstate', goBack);
+
+    // Clean up the event listener on component unmount
+    return () => {
+      window.removeEventListener('popstate', goBack);
+    };
+  }, []);
+
   return (
     <LoadingWrapper
       loading={loading}
@@ -864,9 +866,8 @@ export const ItemDetailPage = () => {
           )}
           <div className='flex xl:flex-row flex-col gap-2 md:gap-6 mt-2 items-start '>
             <div
-              className={`${
-                price_type == 'enterInfo' ? 'xl:w-8/12' : 'w-full'
-              }  w-full overflow-x-hidden`}
+              className={`${price_type == 'enterInfo' ? 'xl:w-8/12' : 'w-full'
+                }  w-full overflow-x-hidden`}
             >
               <div className='extraSm:hidden lg:block sm:overflow-x-hidden overflow-x-scroll tabs-div'>
                 <Tabs

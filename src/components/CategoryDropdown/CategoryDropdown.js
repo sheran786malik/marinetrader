@@ -29,8 +29,7 @@ const CategoryDropdown = ({ onSubmit, category, make }) => {
   const [modals, setModals] = useState([]);
   const [refresh, setRefresh] = useState('');
 
-  const { selectedCategory, conditions, makes, types, categories, dispatch } =
-    useContext(AuthContext);
+  const { selectedCategory, conditions, makes, types, categories, dispatch } = useContext(AuthContext);
 
   const fetchModalsByMake = async () => {
     try {
@@ -84,6 +83,7 @@ const CategoryDropdown = ({ onSubmit, category, make }) => {
                       type: 'SELECTED_CATEGORY',
                       payload: {
                         name: categoriesList[e.target.value],
+                        slug: e.target.value,
                         id: e.target.value,
                       },
                     });
@@ -94,9 +94,9 @@ const CategoryDropdown = ({ onSubmit, category, make }) => {
                   className='border-[#CECED7] mb-4 text-[#8891B2] border-2 rounded-md p-3 w-full sm:appearance-auto appearance-auto'
                 >
                   <option value='0'>any</option>
-                  {categories.map(({ name, id }) => {
+                  {categories.map(({ name, slug, id }) => {
                     return (
-                      <option key={id} value={id}>
+                      <option key={id} value={slug}>
                         {name}
                       </option>
                     );

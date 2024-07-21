@@ -63,20 +63,17 @@ const PaymentFormSubscription = () => {
   const categoryToCheck = categoriesList.indexOf(selectedCategory?.name);
 
   useEffect(() => {
-    if (!selectedCategory) {
-      navigate("/subscriptions");
-    }
     fetchOptions("subscriptions", setSubscriptions);
-    fetchOptions(
-      `subscription/advert/remains/${categoryToCheck}`,
-      setCategorySubscription,
-      setLoading
-    );
+    // fetchOptions(
+    //   `subscription/advert/remains/`,
+    //   setCategorySubscription,
+    //   setLoading
+    // );
   }, []);
 
   useEffect(() => {
     fetchOptions(
-      `subscription-plans?category=${selectedCategory?.id || categoryToCheck}`,
+      `subscription-plans`,
       setSubscriptionsPlans,
       setLoading
     );
@@ -245,8 +242,8 @@ const PaymentFormSubscription = () => {
                     existingSubscriptionData={hasActiveSubscriptionData}
                   />
                   {!isPrivateSeller &&
-                  // hasActiveSubscriptionData == undefined &&
-                  name == "Broker plus" ? (
+                    // hasActiveSubscriptionData == undefined &&
+                    name == "Broker plus" ? (
                     <AvailableUpgrades
                       className="bg-[#1CBF73] flex flex-col gap-5 mt-8 p-5 rounded-lg w-full"
                       showSpotlight={false}
