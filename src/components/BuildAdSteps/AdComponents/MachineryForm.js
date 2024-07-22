@@ -8,7 +8,7 @@ import axios from "axios";
 import { SERVER_BASE_URL } from "../../..";
 import { useFormikContext } from "formik";
 
-const MachinaryForm = ({ formFor, isEditMode, makes }) => {
+const MachineryForm = ({ formFor, isEditMode, makes }) => {
   const { values, setFieldValue } = useFormikContext();
 
   const { selectedCategory } = useContext(AuthContext);
@@ -370,4 +370,4 @@ const MachinaryForm = ({ formFor, isEditMode, makes }) => {
   );
 };
 
-export default MachinaryForm;
+export default MachineryForm;
