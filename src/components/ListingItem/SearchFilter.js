@@ -134,31 +134,28 @@ const SearchFilter = ({
                 >
                   <div className='w-full'>
                     <div className='flex flex-col lg:flex-row gap-3 justify-between items-center w-full'>
-                      <div className='block md:hidden lg:smallLg:w-3/12 w-full'>
-                        <SelectDropdown
-                          value={selectedCategory?.id}
-                          options={categories}
-                          label='Category'
-                          name='category'
-                          onChange={e => {
-                            const categoryId = e.target.value;
-                            setFieldValue('category', categoryId);
-                            setRefresh(categoryId);
+                      <SelectDropdown
+                        value={selectedCategory?.id}
+                        options={categories}
+                        label='Category'
+                        name='category'
+                        onChange={e => {
+                          const categoryId = e.target.value;
+                          setFieldValue('category', categoryId);
+                          setRefresh(categoryId);
 
-                            const selected = categories.find(
-                              category => category.id === categoryId
-                            );
-                            dispatch({
-                              type: 'SELECTED_CATEGORY',
-                              payload: {
-                                name: categoriesList[categoryId],
-                                id: categoryId,
-                              },
-                            });
-                          }}
-                        />
-                      </div>
-
+                          const selected = categories.find(
+                            category => category.id === categoryId
+                          );
+                          dispatch({
+                            type: 'SELECTED_CATEGORY',
+                            payload: {
+                              name: categoriesList[categoryId],
+                              id: categoryId,
+                            },
+                          });
+                        }}
+                      />
                       <SelectDropdown
                         value={values?.make}
                         label='Make'
@@ -200,23 +197,20 @@ const SearchFilter = ({
                           setFieldValue('condition', e.target.value);
                         }}
                       />
+                      <SelectDropdown
+                        value={values.year}
+                        options={yearsArray}
+                        label='Year'
+                        name='year'
+                        onChange={e => {
+                          setFieldValue('year', e.target.value);
+                        }}
+                      />
                     </div>
 
                     <div className='mt-3'>
                       <div className='flex flex-col lg:flex-row justify-between items-center w-full'>
-                        <div className='w-full lg:smallLg:w-3/12'>
-                          <div className='w-full lg:w-[390%]'>
-                            <SelectDropdown
-                              value={values.year}
-                              options={yearsArray}
-                              label='Year'
-                              name='year'
-                              onChange={e => {
-                                setFieldValue('year', e.target.value);
-                              }}
-                            />
-                          </div>
-                        </div>
+                        
 
                         <div className='w-full mt-4 lg:smallLg:w-6/12'>
                           <ReactSlider

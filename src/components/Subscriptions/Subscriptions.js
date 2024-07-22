@@ -5,6 +5,18 @@ import { Tooltip } from "react-tooltip";
 import selected from "../../assets/selected.png";
 import star from "../../assets/star.png";
 import { AuthContext } from "../../Context/AuthContext";
+import {
+  boatHomeIcon,
+  commercialIcon,
+  fishingIcon,
+  jetskiIcon,
+  motorYachtIcon,
+  nonMotorIcon,
+  ribIcon,
+  sailboatIcon,
+  smallcraftIcon,
+} from '../../assets';
+import { ReactSVG } from "react-svg";
 
 const Subscriptions = ({
   featuresArray,
@@ -71,19 +83,46 @@ const Subscriptions = ({
     return Object.values(featureText).filter((text) => text !== null);
   };
 
+  const categoryIcons = {
+    jetski: jetskiIcon,
+    'boat-home': boatHomeIcon,
+    commercial: commercialIcon,
+    yacht: motorYachtIcon,
+    'sail-boat': sailboatIcon,
+    'small-craft': smallcraftIcon,
+    fishing: fishingIcon,
+    rib: ribIcon,
+    'non-motor': nonMotorIcon,
+  };
+
   const { currencyRates, user } = useContext(AuthContext);
   const { currency } = Object(user);
+
+  const getCategoryIcon = category => {
+    const beforeInjection = svg => {
+      const paths = svg.querySelectorAll('path');
+
+      paths.forEach(path => {
+        path.setAttribute('fill', '#0D1A8B');
+      });
+    };
+    return (
+      <ReactSVG
+        src={categoryIcons[category]}
+        beforeInjection={beforeInjection}
+      />
+    );
+  };
 
   return (
     <div
       key={id}
-      className={`${
-        isSelectedOrSubscribed
-          ? "bg-white"
-          : isServicePlusDisabled || isStandardTraderDisabled
+      className={`${isSelectedOrSubscribed
+        ? "bg-white"
+        : isServicePlusDisabled || isStandardTraderDisabled
           ? "opacity-80"
           : "bg-white"
-      } shadow-[7px] w-full border-t-4 relative py-6 sm:px-5 px-3 ${borderColor}`}
+        } shadow-[7px] w-full border-t-4 relative py-6 sm:px-5 px-3 ${borderColor}`}
     >
       <p className="text-[#11133D] font-bold text-3xl">
         {`${currency?.symbol}${Number(
@@ -134,22 +173,20 @@ const Subscriptions = ({
         </span>
       )}
 
-      <div className="grid grid-cols-3 sm:gap-4 gap-2 border-t-2 pt-6 w-full">
+      <div className="hidden grid-cols-3 sm:gap-4 gap-2 border-t-2 pt-6 w-full">
         <div className="bg-[#1A84FF] w-full text-white rounded-lg sm:py-4 py-3 text-center">
           <p className="sm:text-base text-sm">Standard</p>
-          <p className="mt-2 font-semibold sm:text-base text-sm">{`${
-            currency?.symbol
-          }${Number(1.49 * currencyRates[currency?.currency_code]).toFixed(
-            2
-          )}`}</p>
+          <p className="mt-2 font-semibold sm:text-base text-sm">{`${currency?.symbol
+            }${Number(1.49 * currencyRates[currency?.currency_code]).toFixed(
+              2
+            )}`}</p>
         </div>
         <div className="bg-[#FFB800] w-full text-white rounded-lg sm:py-4 py-3 text-center">
           <p className="sm:text-base text-sm">Premium</p>
-          <p className="mt-2 font-semibold sm:text-base text-sm">{`${
-            currency?.symbol
-          }${Number(5.99 * currencyRates[currency?.currency_code]).toFixed(
-            2
-          )}`}</p>
+          <p className="mt-2 font-semibold sm:text-base text-sm">{`${currency?.symbol
+            }${Number(5.99 * currencyRates[currency?.currency_code]).toFixed(
+              2
+            )}`}</p>
         </div>
         <div className="bg-[#36B37E] w-full text-white rounded-lg sm:py-4 py-3 text-center">
           <p className="sm:text-base text-sm">Featured</p>
@@ -162,7 +199,23 @@ const Subscriptions = ({
       </div>
 
       <div className="mt-8 min-h-80">
-        <div><span className="text-[#8891B2]">Categories: </span>{categories?.map(category => category.name).join(', ')}</div>
+        <div className="flex flex-col gap-2 ">
+          <span className="text-[#8891B2]">Categories: </span>
+          <div className="flex gap-2 flex-wrap">
+            {categories?.map(category => {
+              return (
+                <div className="flex flex-col gap-2 w-14">
+                  <div className="h-14 w-14 items-center justify-center flex gap-2 bg-[#e0deee] rounded-full">
+                    {getCategoryIcon(category.slug)}
+                  </div>
+                  <span className="text-xs text-center" >{category?.name}</span>
+                </div>
+              )
+            })}
+          </div>
+          {/* // category.name).join(', ') */}
+
+        </div>
         {mapFeaturesToText(featuresArray).map((featureText, index) => (
           <div className="flex items-baseline font-medium gap-4" key={index}>
             <p className="bg-[#e1f4ec] mt-5 rounded-full h-6 w-6 flex items-center justify-center">
@@ -179,37 +232,39 @@ const Subscriptions = ({
       </div>
 
       {/* Disable Service plus if subscribed to Broker plus */}
-      {isServicePlusDisabled ? (
-        <button
-          disabled
-          className="block mt-6 text-center w-11/12 mx-auto border-[3px] border-gray-400 rounded-lg p-2 text-gray-400 font-semibold cursor-not-allowed"
-        >
-          Service Plus Subscription Disabled
-        </button>
-      ) : packageName === selectedSubscription?.subscription_plan?.name ? (
-        // Render subscription info for the selected subscription
-        <>
-          <img
-            src={selected}
-            className="sm:w-40 w-20 -top-4 -right-1 absolute z-10"
-          />
+      {
+        isServicePlusDisabled ? (
+          <button
+            disabled
+            className="block mt-6 text-center w-11/12 mx-auto border-[3px] border-gray-400 rounded-lg p-2 text-gray-400 font-semibold cursor-not-allowed"
+          >
+            Service Plus Subscription Disabled
+          </button>
+        ) : packageName === selectedSubscription?.subscription_plan?.name ? (
+          // Render subscription info for the selected subscription
+          <>
+            <img
+              src={selected}
+              className="sm:w-40 w-20 -top-4 -right-1 absolute z-10"
+            />
+            <Link
+              to={`/payment/subscription/${id}`}
+              className="block mt-6 text-center w-11/12 mx-auto border-[3px] border-[#0D1A8B] rounded-lg p-2 text-[#0D1A8B] font-semibold hover:bg-[#0D1A8B] hover:text-white"
+            >
+              Renew
+            </Link>
+          </>
+        ) : (
+          // Render subscription options
           <Link
             to={`/payment/subscription/${id}`}
             className="block mt-6 text-center w-11/12 mx-auto border-[3px] border-[#0D1A8B] rounded-lg p-2 text-[#0D1A8B] font-semibold hover:bg-[#0D1A8B] hover:text-white"
           >
-            Renew
+            Select
           </Link>
-        </>
-      ) : (
-        // Render subscription options
-        <Link
-          to={`/payment/subscription/${id}`}
-          className="block mt-6 text-center w-11/12 mx-auto border-[3px] border-[#0D1A8B] rounded-lg p-2 text-[#0D1A8B] font-semibold hover:bg-[#0D1A8B] hover:text-white"
-        >
-          Select
-        </Link>
-      )}
-    </div>
+        )
+      }
+    </div >
   );
 };
 

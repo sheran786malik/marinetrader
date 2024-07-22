@@ -92,7 +92,7 @@ const ItemFeaturesStep3 = ({ isEditMode }) => {
             : values?.engines[values?.selected_engine]?.make
         }&category_id=${isEditMode ? category?.id : selectedCategory?.id}`
       );
-      setModals(data.data);
+      // sextModals(data.data);
     } catch (error) {
       console.log(error);
     }
@@ -329,7 +329,7 @@ const ItemFeaturesStep3 = ({ isEditMode }) => {
                                       addCustomOption={true}
                                       label="Make"
                                       name={`engines.${index}.make`}
-                                      options={makes}
+                                      options={[]}
                                       value={
                                         isEditMode
                                           ? engines[selected_engine]?.make
