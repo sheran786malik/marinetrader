@@ -40,8 +40,9 @@ const SearchFilter = ({
 
   const fetchModalsByMake = async () => {
     try {
+      let category = categories?.find(itm => itm?.slug == selectedCategory?.id || itm?.id == selectedCategory?.id)?.id
       const { data } = await axios.get(
-        `${SERVER_BASE_URL}/models?make_id=${refresh}&category_id=${selectedCategory?.id}`
+        `${SERVER_BASE_URL}/models?make_id=${refresh}&category_id=${category}`
       );
       setModals(data.data);
     } catch (error) {
@@ -73,11 +74,12 @@ const SearchFilter = ({
   const handleSubmit = async values => {
     setSpinner(true);
 
+    let category = categories?.find(itm => itm?.slug == selectedCategory?.id || itm?.id == selectedCategory?.id)?.id
     try {
       const { data } = await axios.get(`${SERVER_BASE_URL}`, {
         params: {
           ...values,
-          category: selectedCategory?.id,
+          category: category
         },
       });
 

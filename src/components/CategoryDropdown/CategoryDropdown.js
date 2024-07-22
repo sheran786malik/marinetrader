@@ -83,7 +83,7 @@ const CategoryDropdown = ({ onSubmit, category, make }) => {
                       type: 'SELECTED_CATEGORY',
                       payload: {
                         name: categoriesList[e.target.value],
-                        slug: e.target.value,
+                        slug: categories?.find(itm => itm?.id == e.target.value)?.slug,
                         id: e.target.value,
                       },
                     });
@@ -96,7 +96,7 @@ const CategoryDropdown = ({ onSubmit, category, make }) => {
                   <option value='0'>any</option>
                   {categories.map(({ name, slug, id }) => {
                     return (
-                      <option key={id} value={slug}>
+                      <option key={id} value={id}>
                         {name}
                       </option>
                     );

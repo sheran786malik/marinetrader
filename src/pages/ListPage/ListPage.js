@@ -234,9 +234,6 @@ const ListPage = () => {
     //   return savedListings ? JSON.parse(savedListings) : [];
   });
 
-  console.log('HeloDoubleDatas', location.search);
-  console.log('HeloDoubleDatas', searchedListings);
-
   const [loading, setLoading] = useState(true);
   const [fetched, setFetched] = useState(false)
 
@@ -268,6 +265,7 @@ const ListPage = () => {
       ).toFixed(2);
 
       let url = `${SERVER_BASE_URL}?`;
+      url += `category=${categories?.find(itm => itm?.slug == queryState?.category)?.id}&`
       ['make', 'model', 'type', 'condition', 'year'].forEach(
         param => {
           const value = queryParams.get(param);
@@ -276,17 +274,16 @@ const ListPage = () => {
       );
       if (price_from_conv) url += `price_from=${price_from_conv}&`;
       if (price_to_conv) url += `price_to=${price_to_conv}&`;
-      url += `category=${categories?.find(itm => itm?.slug == queryState?.category)?.id}&`
       url += `country=${countryCode.toLowerCase()}`;
 
       if (url.endsWith('&')) {
         url = url.slice(0, -1);
       }
 
-      const { data } = await axios.get(url);
-      setSearchedListings(data.data);
-      localStorage.setItem('searchedListings', JSON.stringify(data.data));
-      localStorage.setItem('queryState', JSON.stringify(queryState));
+      // const { data } = await axios.get(url);
+      // setSearchedListings(data.data);
+      // localStorage.setItem('searchedListings', JSON.stringify(data.data));
+      // localStorage.setItem('queryState', JSON.stringify(queryState));
 
       setLoading(false);
     } catch (error) {
@@ -301,7 +298,7 @@ const ListPage = () => {
 
     if (hasQueryParams) {
       const updatedQueryState = {
-        category: queryParams.get('category') || queryState.category,
+        category: categories?.find(itm => itm?.slug == queryParams.get('category'))?.id || categories?.find(itm => itm?.slug == queryState?.category)?.id,
         price_from: queryParams.get('price_from') || queryState.price_from,
         price_to: queryParams.get('price_to') || queryState.price_to,
         make: queryParams.get('make') || queryState.make,

@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { useNavigate, useSearchParams,useLocation } from 'react-router-dom';
+import { useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { AuthContext } from '../../Context/AuthContext';
 import { boatBg } from '../../assets';
 import CategoryDropdown from '../CategoryDropdown/CategoryDropdown';
@@ -15,7 +15,8 @@ const HeroSection = () => {
   const navigate = useNavigate();
   const location = useLocation(); // Use useLocation hook here
 
-  const { selectedCategory, make } = useContext(AuthContext);
+  const { selectedCategory, categories, make } = useContext(AuthContext);
+  console.log("🚀 ~ HeroSection ~ categories:", categories)
   const [countryCode, setCountryCode] = useState(
     JSON.parse(localStorage.getItem('selectedCountry'))?.countryCode || 'GB'
   );
@@ -30,8 +31,7 @@ const HeroSection = () => {
     const queryParams = new URLSearchParams();
 
     // Append query parameters conditionally
-    if (selectedCategory?.id)
-      queryParams.append('category', selectedCategory?.id);
+    if (selectedCategory?.id) queryParams.append('category', selectedCategory?.slug);
     if (values.make) queryParams.append('make', values.make);
     if (values.model) queryParams.append('model', values.model);
     if (values.type) queryParams.append('type', values.type);
@@ -65,7 +65,7 @@ const HeroSection = () => {
     'non-motor':
       'https://images.unsplash.com/photo-1444487233259-dae9d907a740?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     rib: Rib,
-    yacht:Yacht
+    yacht: Yacht
   };
 
   let backgroundImg = boatBg;
