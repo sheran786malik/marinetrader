@@ -175,7 +175,7 @@ const CompanyInfo = ({ editable, isPrivateSeller }) => {
               getStatesByCountry(e.target.value);
               setFieldValue(
                 'user.calling_code',
-                getPhoneCodeByCountryName(getCountry(e.target.value).id)
+                getPhoneCodeByCountryName(getCountry(e.target.value)?.id)
               );
             }}
             value={getCountry(values.user.country)?.id}
