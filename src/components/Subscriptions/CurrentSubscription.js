@@ -8,10 +8,9 @@ import { star } from "../../assets";
 const CurrentSubscription = ({
   packageName,
   featuresArray,
-  category,
+  categories,
   expiry_date,
-  setHasSubscription,
-  categoryId,
+  setHasSubscription, 
   id,
   subscription_plan_id,
 }) => {
@@ -74,10 +73,10 @@ const CurrentSubscription = ({
             to={`/payment/subscription/${subscription_plan_id}`}
             onClick={() => {
               // setHasSubscription(false);
-              dispatch({
-                type: "SELECTED_CATEGORY",
-                payload: { id: categoryId, name: categoriesList[categoryId] },
-              });
+              // dispatch({
+              //   type: "SELECTED_CATEGORY",
+              //   payload: { id: categoryId, name: categoriesList[categoryId] },
+              // });
               // document.querySelector(`.${selectedCategory?.name}`).click();
             }}
             className={`border-[3px] sm:w-auto ${
@@ -92,10 +91,10 @@ const CurrentSubscription = ({
           <button
             onClick={() => {
               setHasSubscription(false);
-              dispatch({
-                type: "SELECTED_CATEGORY",
-                payload: { id: null, name: categoriesList[categoryId] },
-              });
+              // dispatch({
+              //   type: "SELECTED_CATEGORY",
+              //   payload: { id: null, name: categoriesList[categoryId] },
+              // });
               // document.querySelector(`.category-${categoryId}`).click();
             }}
             className={`border-[3px] sm:w-auto ${
@@ -116,8 +115,8 @@ const CurrentSubscription = ({
         </p>
       </div>
       <p className="font-medium text-[#11133D] mb-5 sm:text-base text-sm ">
-        <span className="text-[#8891B2]">Category: </span>
-        {category}
+        <span className="text-[#8891B2]">Categories: </span>
+        {categories?.map(category => category.name).join(', ')}
       </p>
       <div className="mb-8 mt-5 grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 text-[#183B56] gap-y-3">
         {mapFeaturesToText(featuresArray)?.map((featureText, index) => (

@@ -9,6 +9,7 @@ import { useWindowSize } from '../../Hooks/windowResize';
 import { yearsArray } from '../../utils/DummyData';
 import SelectDropdown from '../SelectDropdown';
 import './PriceSliderSearchFilter.css';
+import { useLocation } from 'react-router-dom';
 
 const SearchFilter = ({
   setSearchedListings,
@@ -29,6 +30,10 @@ const SearchFilter = ({
   const [spinner, setSpinner] = useState(false);
   const [modals, setModals] = useState([]);
   const [refresh, setRefresh] = useState('');
+
+  const location = useLocation();
+  const queryParams = new URLSearchParams(location.search);
+
 
   const { selectedCategory, conditions, makes, types, dispatch, categories } =
     useContext(AuthContext);
@@ -91,6 +96,11 @@ const SearchFilter = ({
     }
   };
 
+  useEffect(() => {
+    handleSubmit(initialValues)
+  }, [])
+
+
   const toggleContent = () => {
     setShowFilterMenu(prevState => !prevState);
   };
@@ -100,9 +110,8 @@ const SearchFilter = ({
       <div>
         {width <= 900 && (
           <div
-            className={`flex justify-between items-center w-full  ${
-              showFilterMenu ? 'mb-3 border-b-2 border-b-[#EBECEC]' : ''
-            } px-2  pb-2`}
+            className={`flex justify-between items-center w-full  ${showFilterMenu ? 'mb-3 border-b-2 border-b-[#EBECEC]' : ''
+              } px-2  pb-2`}
           >
             <p className='text-[#11133D] text-base'>Filter</p>
             <img
@@ -215,6 +224,11 @@ const SearchFilter = ({
                               setFieldValue('price_to', value[1]);
                             }}
                             onChange={value => {
+                              let queryParams = new URLSearchParams(window.location.search);
+                              queryParams.set('price_from', value[0]);
+                              queryParams.set('price_to', value[1]);
+                              const newUrl = `${window.location.pathname}?${queryParams.toString()}`;
+                              window.history.replaceState(null, '', newUrl);
                               setFieldValue('price_from', value[0]);
                               setFieldValue('price_to', value[1]);
                             }}

@@ -15,6 +15,7 @@ const Subscriptions = ({
   textColor,
   id,
   selectedSubscription,
+  categories
 }) => {
   // Check if the user is subscribed to Broker plus or Dealer plus within the same category
   const isSubscribedToBrokerPlus =
@@ -82,7 +83,7 @@ const Subscriptions = ({
           : isServicePlusDisabled || isStandardTraderDisabled
           ? "opacity-80"
           : "bg-white"
-      } shadow-[7px] lg:w-6/12 w-full border-t-4 relative py-6 sm:px-5 px-3 ${borderColor}`}
+      } shadow-[7px] w-full border-t-4 relative py-6 sm:px-5 px-3 ${borderColor}`}
     >
       <p className="text-[#11133D] font-bold text-3xl">
         {`${currency?.symbol}${Number(
@@ -133,8 +134,8 @@ const Subscriptions = ({
         </span>
       )}
 
-      <div className="flex sm:gap-4 gap-2 border-t-2 pt-6 w-full">
-        <div className="bg-[#1A84FF] w-full text-white rounded-lg sm:p-4 p-3 text-center">
+      <div className="grid grid-cols-3 sm:gap-4 gap-2 border-t-2 pt-6 w-full">
+        <div className="bg-[#1A84FF] w-full text-white rounded-lg sm:py-4 py-3 text-center">
           <p className="sm:text-base text-sm">Standard</p>
           <p className="mt-2 font-semibold sm:text-base text-sm">{`${
             currency?.symbol
@@ -142,7 +143,7 @@ const Subscriptions = ({
             2
           )}`}</p>
         </div>
-        <div className="bg-[#FFB800] w-full text-white rounded-lg sm:p-4 p-3 text-center">
+        <div className="bg-[#FFB800] w-full text-white rounded-lg sm:py-4 py-3 text-center">
           <p className="sm:text-base text-sm">Premium</p>
           <p className="mt-2 font-semibold sm:text-base text-sm">{`${
             currency?.symbol
@@ -150,7 +151,7 @@ const Subscriptions = ({
             2
           )}`}</p>
         </div>
-        <div className="bg-[#36B37E] w-full text-white rounded-lg sm:p-4 p-3 text-center">
+        <div className="bg-[#36B37E] w-full text-white rounded-lg sm:py-4 py-3 text-center">
           <p className="sm:text-base text-sm">Featured</p>
           <p className="mt-2 font-semibold sm:text-base text-sm">
             {`${currency?.symbol}${Number(
@@ -161,6 +162,7 @@ const Subscriptions = ({
       </div>
 
       <div className="mt-8 min-h-80">
+        <div><span className="text-[#8891B2]">Categories: </span>{categories?.map(category => category.name).join(', ')}</div>
         {mapFeaturesToText(featuresArray).map((featureText, index) => (
           <div className="flex items-baseline font-medium gap-4" key={index}>
             <p className="bg-[#e1f4ec] mt-5 rounded-full h-6 w-6 flex items-center justify-center">

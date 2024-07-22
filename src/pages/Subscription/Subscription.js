@@ -80,68 +80,11 @@ const Subscription = () => {
     <Layout>
       <div className="flex items-center justify-between">
         <Heading content="Subscriptions" />
-        {showAllActiveSubscriptions ? (
-          ""
-        ) : (
-          <Link
-            onClick={() => {
-              setShowAllActiveSubscription(true);
-              dispatch({
-                type: "SELECTED_CATEGORY",
-                payload: null,
-              });
-            }}
-            className=" text-[#0D1A8B] flex items-center gap-2 font-medium underline"
-          >
-            <FaArrowLeft size={15} />
-            <span className="sm:block hidden">Back To Subscriptions</span>
-          </Link>
-        )}
       </div>
-      {showAllActiveSubscriptions ? (
-        <p className="font-semibold text-sm text-[#11133D] my-3">
-          Select a category to see their plans
-        </p>
-      ) : (
-        ""
-      )}
-
       <LoadingWrapper
         loading={loading}
         className="top-0 xl:-translate-x-0 -translate-x-1/2"
       >
-        {/* <div className="category-menu">
-          <CategoryList
-            initialCategory={-1}
-            className="flex smallLg:flex-nowrap smallLg:justify-between flex-wrap lg:w-full min-h-[88px] mt-5 justify-start smallLg:gap-0  gap-4 px-4 bg-white border-2 rounded-lg border-[#D9DFF5]
-               smallLg:w-auto"
-            activeCategory={`${
-              showAllActiveSubscriptions
-                ? "py-3"
-                : "border-b-4 border-[#0D1A8B] py-3"
-            } `}
-            unActiveCategory="py-3"
-            onCategoryChange={() => {
-              setShowAllActiveSubscription(false);
-            }}
-            onCategoryClick={() => {}}
-            categories={categories}
-          />
-        </div> */}
-        <div className="category-menu overflow-x-auto ">
-          <CategoryList
-       className='flex flex-wrap justify-center pt-5 md:justify-between md:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white sm:px-4 pl-1 mt-3 sm:mb-6 border-2 rounded-lg border-[#D9DFF5] items-center'
-       // activeCategory="border-b-4 border-[#0D1A8B] py-4"
-       // unActiveCategory="py-4"
-       activeCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px]  mt-2 bg-[#0D1A8B] border rounded-full flex justify-center items-center'
-       unActiveCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
-            onCategoryChange={() => {
-              setShowAllActiveSubscription(false);
-            }}
-            onCategoryClick={() => {}}
-            categories={categories}
-          />
-        </div>
         {subscriptions.length == 0 && showAllActiveSubscriptions ? (
           <p className=" font-medium mt-6">
             You don't have any subscriptions at the moment
@@ -149,82 +92,35 @@ const Subscription = () => {
         ) : (
           ""
         )}
-        <>
-          {showAllActiveSubscriptions ? (
-            <div>
-              {subscriptions.map(
-                (
-                  { subscription_plan, end_date, id, subscription_plan_id },
-                  index
-                ) => {
-                  const { category_id, name } = subscription_plan;
-                  return (
-                    <div key={index}>
-                      <p className="font-semibold text-[#11133D] my-5">
-                        Subscription For {categoriesList[category_id]}
-                      </p>
-                      <CurrentSubscription
-                        packageName={name}
-                        categoryId={category_id}
-                        category={categoriesList[category_id]}
-                        isStandard={false}
-                        featuresArray={subscription_plan}
-                        expiry_date={end_date}
-                        id={id}
-                        subscription_plan_id={subscription_plan_id}
-                        setHasSubscription={setShowAllActiveSubscription}
-                      />
-                    </div>
-                  );
-                }
-              )}
+        {subscriptions.map((
+          { subscription_plan, end_date, id, subscription_plan_id },
+          index
+        ) => {
+          console.log(subscription_plan);
+          const { category_id, name, categories } = subscription_plan;
+          return (
+            <div key={index}>
+              <p className="font-semibold text-[#11133D] my-5">
+                {/* Subscription For {categories.map(category => category.name).join(', ')} */}
+              </p>
+              <CurrentSubscription
+                packageName={name} 
+                categories={categories}
+                isStandard={false}
+                featuresArray={subscription_plan}
+                expiry_date={end_date}
+                id={id}
+                subscription_plan_id={subscription_plan_id}
+                setHasSubscription={setShowAllActiveSubscription}
+              />
             </div>
-          ) : (
-            // <SubscriptionStep2 selectedCategory={selectedCategory?.name} />
-            <>
-              {subscriptions
-                .filter(
-                  ({ subscription_plan }) =>
-                    subscription_plan.category_id == selectedCategory?.id
-                )
-                .map(
-                  (
-                    { subscription_plan, end_date, id, subscription_plan_id },
-                    index
-                  ) => {
-                    console.log(subscription_plan);
-                    const { category_id, name } = subscription_plan;
-                    return (
-                      <div key={index}>
-                        <p className="font-semibold text-[#11133D] my-5">
-                          Subscription For {categoriesList[category_id]}
-                        </p>
-                        <CurrentSubscription
-                          packageName={name}
-                          categoryId={category_id}
-                          category={categoriesList[category_id]}
-                          isStandard={false}
-                          featuresArray={subscription_plan}
-                          expiry_date={end_date}
-                          id={id}
-                          subscription_plan_id={subscription_plan_id}
-                          setHasSubscription={setShowAllActiveSubscription}
-                        />
-                      </div>
-                    );
-                  }
-                )}
-              {subscriptions.filter(
-                ({ subscription_plan }) =>
-                  subscription_plan.category_id == selectedCategory?.id
-              ).length === 0 && (
-                <SubscriptionStep2 selectedCategory={selectedCategory?.name} />
-              )}
-            </>
-          )}
-        </>
+          );
+        })
+        }
+        <SubscriptionStep2 />
+
       </LoadingWrapper>
-    </Layout>
+    </Layout >
   );
 };
 

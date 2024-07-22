@@ -224,8 +224,8 @@ const ListPage = () => {
   const { currency } = user || {};
   const countryCode =
     JSON.parse(localStorage.getItem('selectedCountry'))?.countryCode || 'GB';
-  const location = useLocation();
   const navigate = useNavigate();
+  const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
 
   const [searchedListings, setSearchedListings] = useState(() => {
@@ -238,6 +238,8 @@ const ListPage = () => {
   console.log('HeloDoubleDatas', searchedListings);
 
   const [loading, setLoading] = useState(true);
+  const [fetched, setFetched] = useState(false)
+
   const [sortType, setSortType] = useState('Sort By');
   const [queryState, setQueryState] = useState(() => {
     // const savedQueryState = localStorage.getItem('queryState');
@@ -254,21 +256,19 @@ const ListPage = () => {
     };
   });
 
-  console.log('HeloDoubleDatas', queryState);
-
   const fetchListings = async () => {
     try {
       const price_from_conv = Number(
         Number(queryState.price_from) /
-          currencyRates[currency?.currency_code] || queryState.price_from
+        currencyRates[currency?.currency_code] || queryState.price_from
       ).toFixed(2);
       const price_to_conv = Number(
         Number(queryState.price_to) / currencyRates[currency?.currency_code] ||
-          queryState.price_to
+        queryState.price_to
       ).toFixed(2);
 
       let url = `${SERVER_BASE_URL}?`;
-      ['category', 'make', 'model', 'type', 'condition', 'year'].forEach(
+      ['make', 'model', 'type', 'condition', 'year'].forEach(
         param => {
           const value = queryParams.get(param);
           if (value) url += `${param}=${value}&`;
@@ -276,7 +276,7 @@ const ListPage = () => {
       );
       if (price_from_conv) url += `price_from=${price_from_conv}&`;
       if (price_to_conv) url += `price_to=${price_to_conv}&`;
-
+      url += `category=${categories?.find(itm => itm?.slug == queryState?.category)?.id}&`
       url += `country=${countryCode.toLowerCase()}`;
 
       if (url.endsWith('&')) {
@@ -288,9 +288,6 @@ const ListPage = () => {
       localStorage.setItem('searchedListings', JSON.stringify(data.data));
       localStorage.setItem('queryState', JSON.stringify(queryState));
 
-      console.log('HeloDoubleDatas', data.data);
-      console.log('HeloDoubleDatas', queryState);
-
       setLoading(false);
     } catch (error) {
       console.error(error);
@@ -300,8 +297,6 @@ const ListPage = () => {
 
   useEffect(() => {
     const savedQueryState = localStorage.getItem('queryState');
-    console.log('HeloDoubleDatas', savedQueryState);
-
     const hasQueryParams = Array.from(queryParams)?.length > 0;
 
     if (hasQueryParams) {
@@ -314,14 +309,10 @@ const ListPage = () => {
         type: queryParams.get('type') || queryState.type,
       };
       setQueryState(updatedQueryState);
-
-      console.log('HeloDoubleDatas', updatedQueryState);
-
       fetchListings();
     } else if (savedQueryState) {
       setQueryState(JSON.parse(savedQueryState));
       const savedListings = localStorage.getItem('searchedListings');
-      console.log('HeloDoubleDatas', savedListings);
 
       if (savedListings) {
         setSearchedListings(JSON.parse(savedListings));
@@ -348,7 +339,7 @@ const ListPage = () => {
               search: queryParams.toString(),
             });
           }}
-          onCategoryClick={() => {}}
+          onCategoryClick={() => { }}
           categories={categories}
         />
       </div>
