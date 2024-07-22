@@ -31,7 +31,7 @@ import jetski3d from './jetski-3d.png';
 import jetSkiText from './jetski-text.png';
 import jetskiIcon from './jetski.svg';
 import logo from './logo.png';
-import motorYachtIcon from './motor-yatch.svg';
+import motorYachtIcon from './yacht.svg';
 import msgIcon from './msg-icon.png';
 import nonMotorIcon from './non-motor.svg';
 import offerIcon from './offers.png';

@@ -131,6 +131,8 @@ import {
   smallcraftIcon,
 } from '../../assets';
 
+
+
 const CategoryList = ({
   categories: propCategories,
   onCategoryClick,
