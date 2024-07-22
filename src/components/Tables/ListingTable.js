@@ -331,12 +331,12 @@ const ListingTable = ({
                           ) : advert_status == "paid" &&
                             advert_package_id != "4" &&
                             advert_package_id != "7" ? (
-                            <Link
+                            {/* <Link
                               to={`/payment/advert-upgrade/${id}`}
                               className={`text-[#FFB800] border-2 border-[#FFB800] hover:bg-[#FFB800] hover:text-white px-3 py-3 min-w-24 text-sm rounded-md block text-center`}
                             >
                               Upgrade
-                            </Link>
+                            </Link> */}
                           ) : (
                             <button
                               className={`text-[#2AD18A] border-2 border-[#2AD18A] hover:bg-[#2AD18A] hover:text-white px-3 py-3 min-w-24 text-sm rounded-md block text-center`}
