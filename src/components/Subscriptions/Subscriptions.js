@@ -213,7 +213,8 @@ const Subscriptions = ({
                 ? toast.error('Selected plan already purchased!')
                 : navigate(`/payment/subscription/${id}`)
             }}
-            className="block mt-6 text-center w-11/12 mx-auto border-[3px] border-[#0D1A8B] rounded-lg p-2 text-[#0D1A8B] font-semibold hover:bg-[#0D1A8B] hover:text-white"
+            disabled={isPurchased}
+                className="block disabled:border-gray-200 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:text-gray-200 mt-6 text-center w-11/12 mx-auto border-[3px] border-[#0D1A8B] rounded-lg p-2 text-[#0D1A8B] font-semibold hover:bg-[#0D1A8B] hover:text-white"
           >
             Select
           </button>
