@@ -47,7 +47,7 @@ const PaymentSummary = ({
     ? subscription.filter((sub) => sub?.id == id)
     : [];
 
-  const { name, amount, category_id } = Object(filteredSubscriptions[0] || {});
+  const { name, amount, category_id, categories } = Object(filteredSubscriptions[0] || {});
 
   const { subscription_plan } = Object(existingSubscriptionData);
   const { amount: existingSubAmount, name: existingSubName } =
@@ -69,9 +69,9 @@ const PaymentSummary = ({
 
   const filteredPackages = packages
     ? packages.filter(
-        (ad) =>
-          ad?.specificity_order == Number(advert_package_id) + upgradedPackage
-      )
+      (ad) =>
+        ad?.specificity_order == Number(advert_package_id) + upgradedPackage
+    )
     : [];
 
   let { name: packageName, amount: packageAmount } = Object(
@@ -80,8 +80,8 @@ const PaymentSummary = ({
 
   const currentPackage = packages
     ? packages.filter(
-        (ad) => ad?.specificity_order == Number(advert_package_id)
-      )
+      (ad) => ad?.specificity_order == Number(advert_package_id)
+    )
     : [];
 
   let { name: currentPackageName, amount: currentPackageAmount } = Object(
@@ -256,8 +256,7 @@ const PaymentSummary = ({
       }
 
       const { data } = await axios.get(
-        `${SERVER_BASE_URL}/coupon-discount?coupon_code=${coupenCode}&apply_on=${
-          isSubscriptionPage ? "subscription" : "advert"
+        `${SERVER_BASE_URL}/coupon-discount?coupon_code=${coupenCode}&apply_on=${isSubscriptionPage ? "subscription" : "advert"
         }`
       );
       if (data.data.length === 0) {
@@ -284,11 +283,10 @@ const PaymentSummary = ({
         {items?.map(({ name, spotlight_price, country, id }) => (
           <div key={id} className="flex items-center justify-between mt-2">
             <p className="text-[#696E9D]">{name}:</p>
-            <p className="text-[#11133D] font-semibold">{`${
-              currency?.symbol
-            }${Number(
-              spotlight_price * currencyRates[currency?.currency_code]
-            ).toFixed(2)}`}</p>
+            <p className="text-[#11133D] font-semibold">{`${currency?.symbol
+              }${Number(
+                spotlight_price * currencyRates[currency?.currency_code]
+              ).toFixed(2)}`}</p>
           </div>
         ))}
       </div>
@@ -305,7 +303,7 @@ const PaymentSummary = ({
             <div className=" flex items-center justify-between">
               <p className="text-[#696E9D]">Category:</p>
               <p className="text-[#11133D] font-semibold">
-                {categoriesList[category_id]}
+                {categories?.map(function (category) { return category.name }).join(',')}
               </p>
             </div>
             {isSubscriptionUpgrade ? (
@@ -391,9 +389,9 @@ const PaymentSummary = ({
         {isSubscriptionPage !== "subscription" ? (
           <>
             {hasPremiumBundle == 0 &&
-            hasFeaturedBundle == 0 &&
-            hasSubscription == 0 &&
-            !isAdvertUpgrade ? (
+              hasFeaturedBundle == 0 &&
+              hasSubscription == 0 &&
+              !isAdvertUpgrade ? (
               <>
                 <div className=" flex items-center justify-between mt-2">
                   <p className="text-[#696E9D]">{packageName} Advert:</p>
@@ -427,7 +425,7 @@ const PaymentSummary = ({
                     -{" "}
                     {`${currency?.symbol}${Number(
                       currentPackageAmount *
-                        currencyRates[currency?.currency_code]
+                      currencyRates[currency?.currency_code]
                     ).toFixed(2)}`}
                   </p>
                 </div>
@@ -439,7 +437,7 @@ const PaymentSummary = ({
                     Upgrading To: {packageName} Advert
                   </p>
                   {hasPremiumBundle == 0 &&
-                  advertPackages[advert_package_id] == "Premium" ? (
+                    advertPackages[advert_package_id] == "Premium" ? (
                     <p className="text-[#11133D] font-semibold">
                       {`${currency?.symbol}${Number(
                         packageAmount * currencyRates[currency?.currency_code]
@@ -468,7 +466,7 @@ const PaymentSummary = ({
                       -{" "}
                       {`${currency?.symbol}${Number(
                         currentPackageAmount *
-                          currencyRates[currency?.currency_code]
+                        currencyRates[currency?.currency_code]
                       ).toFixed(2)}`}
                     </p>
                   ) : (
@@ -482,24 +480,22 @@ const PaymentSummary = ({
               <>
                 <div className=" flex items-center justify-between mt-2">
                   <p
-                    className={`text-[#696E9D] ${
-                      isBundleSelected ? "line-through" : ""
-                    }`}
+                    className={`text-[#696E9D] ${isBundleSelected ? "line-through" : ""
+                      }`}
                   >
                     {packageName} Advert:
                   </p>
                   <p
-                    className={`text-[#11133d] font-semibold ${
-                      isBundleSelected ? "line-through" : ""
-                    }`}
+                    className={`text-[#11133d] font-semibold ${isBundleSelected ? "line-through" : ""
+                      }`}
                   >
                     {advertPackages[advert_package_id] == "Premium" &&
-                    (hasPremiumBundle != 0 || hasSubscription != 0)
+                      (hasPremiumBundle != 0 || hasSubscription != 0)
                       ? "Bundle/Subscription"
                       : advertPackages[advert_package_id] == "Featured" &&
                         hasFeaturedBundle != 0
-                      ? "Bundle/Subscription"
-                      : `${currency?.symbol}${Number(
+                        ? "Bundle/Subscription"
+                        : `${currency?.symbol}${Number(
                           packageAmount * currencyRates[currency?.currency_code]
                         ).toFixed(2)}`}
                   </p>
@@ -575,28 +571,25 @@ const PaymentSummary = ({
         <div className="border-[#E8E8E8] border-y-2 py-3 mt-7">
           <div className=" flex items-center justify-between mt-2">
             <p className="text-[#696E9D]">Subtotal:</p>
-            <p className="text-[#11133D] font-semibold">{`${
-              currency?.symbol
-            }${Number(
-              subtotal * currencyRates[currency?.currency_code]
-            ).toFixed(2)}`}</p>
+            <p className="text-[#11133D] font-semibold">{`${currency?.symbol
+              }${Number(
+                subtotal * currencyRates[currency?.currency_code]
+              ).toFixed(2)}`}</p>
           </div>
           <div className=" flex items-center justify-between mt-2">
             <p className="text-[#696E9D]">Tax:</p>
-            <p className="text-[#11133D] font-semibold">{`${
-              currency?.symbol
-            }${Number(tax * currencyRates[currency?.currency_code]).toFixed(
-              2
-            )}`}</p>
+            <p className="text-[#11133D] font-semibold">{`${currency?.symbol
+              }${Number(tax * currencyRates[currency?.currency_code]).toFixed(
+                2
+              )}`}</p>
           </div>
         </div>
         <div className=" flex items-center justify-between mt-4">
           <p className="text-[#11133D] font-semibold">Total:</p>
-          <p className="text-[#11133D] font-semibold">{`${
-            currency?.symbol
-          }${Number(
-            totalAmount * currencyRates[currency?.currency_code]
-          ).toFixed(2)}`}</p>
+          <p className="text-[#11133D] font-semibold">{`${currency?.symbol
+            }${Number(
+              totalAmount * currencyRates[currency?.currency_code]
+            ).toFixed(2)}`}</p>
         </div>
       </div>
     </div>
