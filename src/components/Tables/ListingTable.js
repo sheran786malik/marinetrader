@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
 import { FiSearch, FiEye, FiMoreVertical } from "react-icons/fi";
-import SortDropdown from "../SortDropdown";
 import { Link } from "react-router-dom";
 import CustomDropdownMenu from "../CustomDropdownMenu";
 import ListingMenu from "../Selling/ListingMenu";
@@ -408,9 +407,32 @@ const ListingTable = ({
                         />
                       </Link>
                       <div className="sm:w-8/12 w-full">
-                        <p className="text-[#11133D] font-semibold text-xl mb-2">
+                        <p className="text-[#11133D] flex justify-between items-center font-semibold text-xl mb-2">
                           {/* {category?.name} */}
                           {title}
+                          <div className="flex relative">
+                            <CustomDropdownMenu
+                              buttonToOpenMenu={
+                                <FiMoreVertical
+                                  onClick={() => setDeleteAdvertId(id)}
+                                  size={24}
+                                  cursor="pointer"
+                                  color="#0D1A8B"
+                                />
+                              }
+                              children={
+                                <ListingMenu
+                                  openDeleteModal={handleDeleteModalOpen}
+                                  id={id}
+                                  isPaid={advert_status == "paid"}
+                                  make={make}
+                                  model={model}
+                                  year={year}
+                                  category={category}
+                                />
+                              }
+                            />
+                          </div>
                         </p>
                         <div className="flex items-center justify-between">
                           <p className="text-[#8891B2] font-medium">
@@ -511,27 +533,6 @@ const ListingTable = ({
                               Featured
                             </button>
                           )}
-                          <CustomDropdownMenu
-                            buttonToOpenMenu={
-                              <FiMoreVertical
-                                onClick={() => setDeleteAdvertId(id)}
-                                size={24}
-                                cursor="pointer"
-                                color="#0D1A8B"
-                              />
-                            }
-                            children={
-                              <ListingMenu
-                                openDeleteModal={handleDeleteModalOpen}
-                                id={id}
-                                isPaid={advert_status == "paid"}
-                                make={make}
-                                model={model}
-                                year={year}
-                                category={category}
-                              />
-                            }
-                          />
                         </div>
                       </div>
                     </div>
@@ -830,7 +831,7 @@ const ListingTable = ({
             </>
           )}
         </table>
-      </div>
+      </div >
       <Modal
         isOpen={isOfferOpen}
         onClose={() => closeModal(setIsOfferOpen)}
