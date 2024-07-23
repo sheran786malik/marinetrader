@@ -159,13 +159,12 @@ const ListingItem = ({ itemData }) => {
           /\s+/g,
           "-"
         )}-${year}/${id}`}
-        className={`${
-          advert_package?.name?.toLowerCase() === "featured"
+        className={`${advert_package?.name?.toLowerCase() === "featured"
             ? "bg-[#f1fbfb] border-4 border-[#05cfd0]"
             : advert_package?.name?.toLowerCase() === "premium"
-            ? "bg-[#fff] border-2  box-shadow: [shadow-offset-x] [shadow-offset-y] [blur-radius] [spread-radius] [color]"
-            : "bg-[#fff] border-2  box-shadow: [shadow-offset-x] [shadow-offset-y] [blur-radius] [spread-radius] [color]"
-        } rounded-lg block mt-5 md:mt-10`}
+              ? "bg-[#fff] border-2  box-shadow: [shadow-offset-x] [shadow-offset-y] [blur-radius] [spread-radius] [color]"
+              : "bg-[#fff] border-2  box-shadow: [shadow-offset-x] [shadow-offset-y] [blur-radius] [spread-radius] [color]"
+          } rounded-lg block mt-5 md:mt-10`}
       >
         <div className="flex flex-col lg:flex-row rounded-lg w-[100%]">
           <div className="bg-center bg-no-repeat rounded-lg md:w-full lg:w-[437px] p-0 lg:p-2  overflow-hidden">
@@ -183,12 +182,11 @@ const ListingItem = ({ itemData }) => {
                     </div>
                     <div className="absolute top-3 left-2 lg:left-0 lg:top-1">
                       <div
-                        className={`w-[138px] h-[24px] text-nowrap py-1 px-1 ms-1 ${
-                          subscription_plan_name === "Broker plus" ||
-                          subscription_plan_name === "Dealer plus"
+                        className={`w-[138px] h-[24px] text-nowrap py-1 px-1 ms-1 ${subscription_plan_name === "Broker plus" ||
+                            subscription_plan_name === "Dealer plus"
                             ? "block"
                             : "hidden"
-                        }`}
+                          }`}
                       >
                         <p className="bg-[#FFFFFF] flex text-[12px] rounded-[4px] py-1 font-small">
                           <img
@@ -199,8 +197,8 @@ const ListingItem = ({ itemData }) => {
                           {subscription_plan_name === "Broker plus"
                             ? " Approved Broker"
                             : subscription_plan_name === "Dealer plus"
-                            ? "Approved Dealer"
-                            : ""}
+                              ? "Approved Dealer"
+                              : ""}
                         </p>
                       </div>
                     </div>
@@ -229,44 +227,35 @@ const ListingItem = ({ itemData }) => {
                             content="Part Exchange"
                           />
 
-                          <div className="flex items-center sm:gap-5 gap-4">
-                            {/* finance_available */}
-                            {finance_available == "yes" ? (
+                          {false && <div className="flex items-center sm:gap-5 gap-4">
+                            {finance_available == "yes" && (
                               <FaHandHoldingUsd
                                 data-tooltip-id={"my-tooltip-5"}
                                 size={24}
                               />
-                            ) : (
-                              ""
                             )}
 
-                            {warranty == "yes" ? (
+                            {warranty == "yes" && (
                               <CiDeliveryTruck
                                 data-tooltip-id={"my-tooltip-6"}
                                 size={30}
                                 fill="#696E9D"
                               />
-                            ) : (
-                              ""
                             )}
-                            {water_test_facility == "yes" ? (
+                            {water_test_facility == "yes" && (
                               <BiDroplet
                                 data-tooltip-id={"my-tooltip-7"}
                                 size={20}
                               />
-                            ) : (
-                              ""
                             )}
-                            {part_exchange_available == "yes" ? (
+                            {part_exchange_available == "yes" && (
                               <FaTools
                                 data-tooltip-id={"my-tooltip-8"}
                                 size={20}
                               />
-                            ) : (
-                              <p>Hi</p>
                             )}
-                            
-                          </div>
+
+                          </div>}
                         </div>
                       </div>
                     </div>
@@ -336,35 +325,32 @@ const ListingItem = ({ itemData }) => {
                 ) : (
                   <button
                     className={`lg:py-2 ps:2 md:ps-0 lg:px-8 lg:rounded-bl-[35px] lg:rounded-tl-[0px]
-                    ${
-                      advert_package?.name?.toLowerCase() === "featured"
+                    ${advert_package?.name?.toLowerCase() === "featured"
                         ? "lg:bg-[#05cfd0]"
                         : advert_package?.name?.toLowerCase() === "premium"
-                        ? "lg:bg-[#00000]"
-                        : "bg-transparent"
-                    }`}
+                          ? "lg:bg-[#00000]"
+                          : "bg-transparent"
+                      }`}
                   >
                     <p
-                      className={`text-[20px] font-normal flex flex-col justify-start items-sart ${
-                        advert_package?.name?.toLowerCase() === "featured"
+                      className={`text-[20px] font-normal flex flex-col justify-start items-sart ${advert_package?.name?.toLowerCase() === "featured"
                           ? "text-[#000] lg:text-[#FFFFFF]"
                           : advert_package?.name?.toLowerCase() === "premium"
-                          ? "text-[#000] lg:text-[#FFFFFF]"
-                          : "text-[#000] lg:text-[#0D1A8B]"
-                      }`}
+                            ? "text-[#000] lg:text-[#FFFFFF]"
+                            : "text-[#000] lg:text-[#0D1A8B]"
+                        }`}
                     >
                       {`${currency?.symbol || "£"}${Number(
                         Number(price) *
-                          currencyRates[currency?.currency_code] || price
+                        currencyRates[currency?.currency_code] || price
                       ).toFixed(2)}`}
                       <span
-                        className={`text-[10px] -mt-2 ml-8 mb-4 font-normal justify-end ${
-                          advert_package?.name?.toLowerCase() === "featured"
+                        className={`text-[10px] -mt-2 ml-8 mb-4 font-normal justify-end ${advert_package?.name?.toLowerCase() === "featured"
                             ? "text-[#696E9D] lg:text-[#FFFFFF]"
                             : advert_package?.name?.toLowerCase() === "premium"
-                            ? "text-[#696E9D] lg:text-[#FFFFFF] "
-                            : "text-[#696E9D] lg:text-[#0D1A8B]"
-                        }`}
+                              ? "text-[#696E9D] lg:text-[#FFFFFF] "
+                              : "text-[#696E9D] lg:text-[#0D1A8B]"
+                          }`}
                       >
                         {tax?.value ? `Tax: ${tax.value}%` : "Non Taxable"}
                       </span>
@@ -512,26 +498,24 @@ const ListingItem = ({ itemData }) => {
             </div>
 
             <hr
-              className={`bg-[#F1E5CA] border-[1px] w-[100%] mt-auto mx-auto lg:pe-4 ${
-                advert_package?.name?.toLowerCase() == "standard"
+              className={`bg-[#F1E5CA] border-[1px] w-[100%] mt-auto mx-auto lg:pe-4 ${advert_package?.name?.toLowerCase() == "standard"
                   ? "hidden"
                   : "block"
-              }`}
+                }`}
             />
 
             <div className="flex-col md:flex-row py-2 md:px-0 flex justify-between items-start md:w-full">
               <>
                 {advert_package?.name?.toLowerCase() != "featured" &&
-                advert_package?.name?.toLowerCase() != "premium" ? (
+                  advert_package?.name?.toLowerCase() != "premium" ? (
                   ""
                 ) : (
                   <>
                     <div
-                      className={`flex flex-col md:flex-row lg:flex-row justify-between items-center w-full  ${
-                        advert_package?.name?.toLowerCase() == "featured"
+                      className={`flex flex-col md:flex-row lg:flex-row justify-between items-center w-full  ${advert_package?.name?.toLowerCase() == "featured"
                           ? "justify-between"
                           : "justify-end"
-                      }`}
+                        }`}
                     >
                       <div className="flex justify-start items-center w-full lg:mb-0">
                         {seller_type !== "private seller" ? (
@@ -583,7 +567,7 @@ const ListingItem = ({ itemData }) => {
                               <FaHandHoldingUsd
                                 data-tooltip-id={"my-tooltip-10"}
                                 size={20}
-                                
+
                               />
                             )}
 
@@ -591,21 +575,21 @@ const ListingItem = ({ itemData }) => {
                               <CiDeliveryTruck
                                 data-tooltip-id={"my-tooltip-11"}
                                 size={20}
-                               
+
                               />
                             )}
                             {water_test_facility === "yes" && (
                               <BiDroplet
                                 data-tooltip-id={"my-tooltip-12"}
                                 size={20}
-                              
+
                               />
                             )}
                             {part_exchange_available === "yes" && (
                               <FaTools
                                 data-tooltip-id={"my-tooltip-13"}
                                 size={20}
-                             
+
                               />
                             )}
                           </div>
@@ -617,11 +601,10 @@ const ListingItem = ({ itemData }) => {
               </>
 
               <div
-                className={`flex flex-row mt-4 lg:mt-3 md:justify-between sm:-left-[1.5rem] md:lg: justify-center md:ms-0 items-center ${
-                  advert_package?.name?.toLowerCase() == "standard"
+                className={`flex flex-row mt-4 lg:mt-3 md:justify-between sm:-left-[1.5rem] md:lg: justify-center md:ms-0 items-center ${advert_package?.name?.toLowerCase() == "standard"
                     ? "hidden"
                     : "block"
-                }`}
+                  }`}
               >
                 <div
                   className="bg-[#0D1A8B] py-2 md:py-3 px-5 md:px-7 lg:px-6 rounded-lg flex justify-center items-center mb-2 lg:mb-0 sm:w-[36%] md:w-[100%]"

@@ -10,7 +10,7 @@ const CurrentSubscription = ({
   featuresArray,
   categories,
   expiry_date,
-  setHasSubscription, 
+  setHasSubscription,
   id,
   subscription_plan_id,
 }) => {
@@ -79,32 +79,32 @@ const CurrentSubscription = ({
               // });
               // document.querySelector(`.${selectedCategory?.name}`).click();
             }}
-            className={`border-[3px] sm:w-auto ${
-              packageName == "Broker plus" || packageName == "Dealer plus"
+            className={`border-[3px] sm:w-auto ${packageName == "Broker plus" || packageName == "Dealer plus"
                 ? "hover:bg-[#36B37E]"
                 : "hover:bg-[#FFB800]"
-            } ] hover:text-white w-full sm:text-base text-sm  text-center block rounded-md  py-3 px-10 font-semibold ${dynamicClasses}`}
+              } ] hover:text-white w-full sm:text-base text-sm  text-center block rounded-md  py-3 px-10 font-semibold ${dynamicClasses}`}
           >
             Renew
           </Link>
         ) : (
-          <button
-            onClick={() => {
-              setHasSubscription(false);
-              // dispatch({
-              //   type: "SELECTED_CATEGORY",
-              //   payload: { id: null, name: categoriesList[categoryId] },
-              // });
-              // document.querySelector(`.category-${categoryId}`).click();
-            }}
-            className={`border-[3px] sm:w-auto ${
-              packageName == "Broker plus" || packageName == "Dealer plus"
-                ? "hover:bg-[#36B37E]"
-                : "hover:bg-[#FFB800]"
-            } ] hover:text-white w-full sm:text-base text-sm  text-center block rounded-md  py-3 px-10 font-semibold ${dynamicClasses}`}
-          >
-            Upgrade
-          </button>
+          <div>
+            {/* {<button
+              onClick={() => {
+                setHasSubscription(false);
+                // dispatch({
+                //   type: "SELECTED_CATEGORY",
+                //   payload: { id: null, name: categoriesList[categoryId] },
+                // });
+                // document.querySelector(`.category-${categoryId}`).click();
+              }}
+              className={`border-[3px] sm:w-auto ${packageName == "Broker plus" || packageName == "Dealer plus"
+                  ? "hover:bg-[#36B37E]"
+                  : "hover:bg-[#FFB800]"
+                } ] hover:text-white w-full sm:text-base text-sm  text-center block rounded-md  py-3 px-10 font-semibold ${dynamicClasses}`}
+            >
+              Upgrade
+            </button>} */}
+          </div>
         )}
       </div>
 
@@ -122,11 +122,10 @@ const CurrentSubscription = ({
         {mapFeaturesToText(featuresArray)?.map((featureText, index) => (
           <div className="flex items-baseline font-medium gap-4" key={index}>
             <p
-              className={`${
-                packageName == "Broker plus" || packageName == "Dealer plus"
+              className={`${packageName == "Broker plus" || packageName == "Dealer plus"
                   ? "bg-[#e1f4ec]"
                   : "bg-[#ffb80021]"
-              } mt-5 rounded-full h-6 w-6 flex items-center justify-center `}
+                } mt-5 rounded-full h-6 w-6 flex items-center justify-center `}
             >
               <FaCheck
                 color={
