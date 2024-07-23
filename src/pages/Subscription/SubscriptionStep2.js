@@ -9,9 +9,8 @@ import {
 import LoadingWrapper from "../../utils/LoadingWrapper";
 import { AuthContext } from "../../Context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { categoriesList } from "../..";
 
-const SubscriptionStep2 = () => {
+const SubscriptionStep2 = ({ purchasedSubscription }) => {
   const [selectedTab, setSelectedTab] = useState("Broker plus");
   const [subscriptions, setSubscriptions] = useState([]);
   const [subscriptionsPlan, setSubscriptionsPlans] = useState([]);
@@ -75,11 +74,12 @@ const SubscriptionStep2 = () => {
           fontSize={false}
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-2 md:mt-10 pb-20">
-          {subscriptionsPlan?.map(({ name, amount, id,categories, ...props }, index) => {
+          {subscriptionsPlan?.map(({ name, amount, id, categories, ...props }, index) => {
             return (
               <Subscriptions
                 key={id}
                 id={id}
+                isPurchased={purchasedSubscription?.find(itm => itm?.subscription_plan_id == id)?.id}
                 categories={categories}
                 featuresArray={props}
                 packagePrice={amount}

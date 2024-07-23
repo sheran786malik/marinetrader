@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import { FaCheck, FaInfo } from "react-icons/fa";
 import { IoIosArrowDown } from "react-icons/io";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Tooltip } from "react-tooltip";
 import selected from "../../assets/selected.png";
 import star from "../../assets/star.png";
@@ -19,11 +19,13 @@ import {
 } from '../../assets';
 import { ReactSVG } from "react-svg";
 import { Disclosure } from '@headlessui/react';
+import { toast } from "react-toastify";
 
 const Subscriptions = ({
   featuresArray,
   packageName,
   packagePrice,
+  isPurchased,
   borderColor,
   subHeading,
   textColor,
@@ -31,6 +33,7 @@ const Subscriptions = ({
   selectedSubscription,
   categories
 }) => {
+  const navigate = useNavigate()
   const isSubscribedToBrokerPlus =
     selectedSubscription?.subscription_plan?.name === "Broker plus";
 
@@ -204,12 +207,16 @@ const Subscriptions = ({
             </Link>
           </>
         ) : (
-          <Link
-            to={`/payment/subscription/${id}`}
+          <button
+            onClick={() => {
+              isPurchased
+                ? toast.error('Selected plan already purchased!')
+                : navigate(`/payment/subscription/${id}`)
+            }}
             className="block mt-6 text-center w-11/12 mx-auto border-[3px] border-[#0D1A8B] rounded-lg p-2 text-[#0D1A8B] font-semibold hover:bg-[#0D1A8B] hover:text-white"
           >
             Select
-          </Link>
+          </button>
         )
       }
     </>
