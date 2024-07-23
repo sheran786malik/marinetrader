@@ -74,7 +74,7 @@ const SubscriptionStep2 = () => {
           className="mt-8 capitalize hidden sm:flex"
           fontSize={false}
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10 pb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-2 md:mt-10 pb-20">
           {subscriptionsPlan?.map(({ name, amount, id,categories, ...props }, index) => {
             return (
               <Subscriptions
@@ -99,14 +99,14 @@ const SubscriptionStep2 = () => {
           })}
         </div>
 
-        <div>
+        <div className="hidden">
           <Tabs
-            className="lg:hidden bg-white justify-around block border-2 mt-8  rounded-md"
+            className="bg-white justify-around border-2 mt-8  rounded-md"
             tabs={tabs}
             selectedTab={selectedTab}
             handleTabClick={handleTabClick}
           />
-          <div className="lg:hidden block pt-10 pb-20">
+          <div className="block pt-10 pb-20">
             {subscriptionsPlan?.map(({ name, amount, id, ...props }, index) => {
               return (
                 selectedTab === name && (

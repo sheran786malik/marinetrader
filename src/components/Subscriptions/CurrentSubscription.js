@@ -2,9 +2,18 @@ import React, { useContext } from "react";
 import { FaCheck } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../../Context/AuthContext";
-import { categoriesList } from "../..";
-import { star } from "../../assets";
-
+import {
+  boatHomeIcon,
+  commercialIcon,
+  fishingIcon,
+  jetskiIcon,
+  motorYachtIcon,
+  nonMotorIcon,
+  ribIcon,
+  sailboatIcon,
+  smallcraftIcon,
+} from '../../assets';
+import { ReactSVG } from "react-svg";
 const CurrentSubscription = ({
   packageName,
   featuresArray,
@@ -14,13 +23,42 @@ const CurrentSubscription = ({
   id,
   subscription_plan_id,
 }) => {
+  console.log("🚀 ~ categories:", categories)
   const dynamicClasses =
     packageName == "Broker plus" || packageName == "Dealer plus"
       ? "border-[#36B37E] text-[#36B37E] "
       : "border-[#FFB800] text-[#FFB800]";
 
   const { dispatch, selectedCategory } = useContext(AuthContext);
-  console.log(selectedCategory?.name);
+
+  
+  const categoryIcons = {
+    jetski: jetskiIcon,
+    'boat-home': boatHomeIcon,
+    commercial: commercialIcon,
+    yacht: motorYachtIcon,
+    'sail-boat': sailboatIcon,
+    'small-craft': smallcraftIcon,
+    fishing: fishingIcon,
+    rib: ribIcon,
+    'non-motor': nonMotorIcon,
+  };
+
+  const getCategoryIcon = category => {
+    const beforeInjection = svg => {
+      const paths = svg.querySelectorAll('path');
+
+      paths.forEach(path => {
+        path.setAttribute('fill', '#0D1A8B');
+      });
+    };
+    return (
+      <ReactSVG
+        src={categoryIcons[category]}
+        beforeInjection={beforeInjection}
+      />
+    );
+  };
 
   // Map features to text descriptions
   const mapFeaturesToText = (features) => {
@@ -80,8 +118,8 @@ const CurrentSubscription = ({
               // document.querySelector(`.${selectedCategory?.name}`).click();
             }}
             className={`border-[3px] sm:w-auto ${packageName == "Broker plus" || packageName == "Dealer plus"
-                ? "hover:bg-[#36B37E]"
-                : "hover:bg-[#FFB800]"
+              ? "hover:bg-[#36B37E]"
+              : "hover:bg-[#FFB800]"
               } ] hover:text-white w-full sm:text-base text-sm  text-center block rounded-md  py-3 px-10 font-semibold ${dynamicClasses}`}
           >
             Renew
@@ -114,17 +152,29 @@ const CurrentSubscription = ({
           {expiry_date}
         </p>
       </div>
-      <p className="font-medium text-[#11133D] mb-5 sm:text-base text-sm ">
+      <div className="flex flex-col gap-2 ">
         <span className="text-[#8891B2]">Categories: </span>
-        {categories?.map(category => category.name).join(', ')}
-      </p>
+        <div className="flex gap-2 flex-wrap">
+          {categories?.map(category => {
+            return (
+              <div className="flex flex-col gap-2 w-14">
+                <div className="h-14 w-14 items-center justify-center flex gap-2 bg-[#e0deee] rounded-full">
+                  {getCategoryIcon(category.slug)}
+                </div>
+                <span className="text-xs text-center" >{category?.name}</span>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+
       <div className="mb-8 mt-5 grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 text-[#183B56] gap-y-3">
         {mapFeaturesToText(featuresArray)?.map((featureText, index) => (
           <div className="flex items-baseline font-medium gap-4" key={index}>
             <p
               className={`${packageName == "Broker plus" || packageName == "Dealer plus"
-                  ? "bg-[#e1f4ec]"
-                  : "bg-[#ffb80021]"
+                ? "bg-[#e1f4ec]"
+                : "bg-[#ffb80021]"
                 } mt-5 rounded-full h-6 w-6 flex items-center justify-center `}
             >
               <FaCheck
