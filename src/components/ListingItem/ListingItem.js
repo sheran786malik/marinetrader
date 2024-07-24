@@ -233,7 +233,7 @@ const ListingItem = ({ itemData }) => {
                             {/* finance_available */}
                             {finance_available == "yes" ? (
                               <FaHandHoldingUsd
-                                data-tooltip-id={"my-tooltip-5"}
+                                data-tooltip-id={"my-tooltip-10"}
                                 size={24}
                               />
                             ) : (
@@ -242,7 +242,7 @@ const ListingItem = ({ itemData }) => {
 
                             {warranty == "yes" ? (
                               <CiDeliveryTruck
-                                data-tooltip-id={"my-tooltip-6"}
+                                data-tooltip-id={"my-tooltip-11"}
                                 size={30}
                                 fill="#696E9D"
                               />
@@ -251,7 +251,7 @@ const ListingItem = ({ itemData }) => {
                             )}
                             {water_test_facility == "yes" ? (
                               <BiDroplet
-                                data-tooltip-id={"my-tooltip-7"}
+                                data-tooltip-id={"my-tooltip-12"}
                                 size={20}
                               />
                             ) : (
@@ -259,11 +259,11 @@ const ListingItem = ({ itemData }) => {
                             )}
                             {part_exchange_available == "yes" ? (
                               <FaTools
-                                data-tooltip-id={"my-tooltip-8"}
+                                data-tooltip-id={"my-tooltip-13"}
                                 size={20}
                               />
                             ) : (
-                              <p>Hi</p>
+                              ""
                             )}
                             
                           </div>
@@ -286,7 +286,7 @@ const ListingItem = ({ itemData }) => {
           <div className="flex flex-col  justify-start items-center lg:items-start w-[100%] px-2  md:px-2 lg:ps-4 lg:p-0">
             <div className="flex justify-between lg:items-center w-full mt-0 md:mt-4 lg:mt-0">
               <div className="flex flex-row w-full justify-between">
-                <p className="text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]">
+                <p className="text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[20px] lg:text-[30px]">
                   {title}
                 </p>
                 {/* <p className='text-[#11133D] lg:ms-0 ps:2 md:ps-0 text-[15px] lg:text-[20px]'>
@@ -345,12 +345,12 @@ const ListingItem = ({ itemData }) => {
                     }`}
                   >
                     <p
-                      className={`text-[20px] font-normal flex flex-col justify-start items-sart ${
+                      className={`text-[20px] font-bold flex flex-col justify-start items-start ${
                         advert_package?.name?.toLowerCase() === "featured"
                           ? "text-[#000] lg:text-[#FFFFFF]"
                           : advert_package?.name?.toLowerCase() === "premium"
                           ? "text-[#000] lg:text-[#FFFFFF]"
-                          : "text-[#000] lg:text-[#0D1A8B]"
+                          : "text-[#000] lg:text-[#000]"
                       }`}
                     >
                       {`${currency?.symbol || "£"}${Number(
@@ -358,11 +358,11 @@ const ListingItem = ({ itemData }) => {
                           currencyRates[currency?.currency_code] || price
                       ).toFixed(2)}`}
                       <span
-                        className={`text-[10px] -mt-2 ml-8 mb-4 font-normal justify-end ${
+                        className={`text-[10px] extraSm:text-[10px] -mt-2 extraSm:ml-9 lg:ml-8 mb-4 font-normal justify-end ${
                           advert_package?.name?.toLowerCase() === "featured"
                             ? "text-[#696E9D] lg:text-[#FFFFFF]"
                             : advert_package?.name?.toLowerCase() === "premium"
-                            ? "text-[#696E9D] lg:text-[#FFFFFF] "
+                            ? "text-[#3c3d49] lg:text-[#FFFFFF] "
                             : "text-[#696E9D] lg:text-[#0D1A8B]"
                         }`}
                       >
