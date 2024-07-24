@@ -253,8 +253,8 @@ const ListingItem = ({ itemData }) => {
                                 data-tooltip-id={"my-tooltip-13"}
                                 size={20}
                               />
-                            ) : (
-                              ""
+                            )  (
+                            
                             )}
 
                           </div>}
