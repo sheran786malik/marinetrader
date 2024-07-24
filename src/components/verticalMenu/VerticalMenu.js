@@ -329,9 +329,9 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
             </li>
           </ul>
 
-          <div class="min-h-screen">
+          <div className="min-h-screen">
             {" "}
-            <div class="fixed bottom-0 p text-white h-auto z-50">
+            <div className="fixed bottom-0 p text-white h-auto z-50">
               <GoogleTranslate />
             </div>
           </div>

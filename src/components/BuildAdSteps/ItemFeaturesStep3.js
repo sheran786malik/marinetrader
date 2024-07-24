@@ -14,7 +14,7 @@ import CustomDropdownMenu from "../CustomDropdownMenu";
 import ModificationMenu from "./AdComponents/ModificationMenu.js";
 import ContentToggle from "../ItemDetailsPage/ToggleContent.js";
 import Tabs from "../Tabs.js";
-import MachinaryForm from "./AdComponents/MachinaryForm.js";
+import MachineryForm from "./AdComponents/MachineryForm.js";
 import { SERVER_BASE_URL, bigBoats } from "../../index.js";
 import { handleInputChange } from "../../utils/handleInputChange.js";
 import axios from "axios";
@@ -26,7 +26,7 @@ const ItemFeaturesStep3 = ({ isEditMode }) => {
   const [showEngine, setShowEngine] = useState(true);
   const [showPower, setShowPower] = useState(true);
   const [showTanks, setShowTanks] = useState(true);
-  const [showMachinary, setShowMachinary] = useState(true);
+  const [showMachinery, setShowMachinery] = useState(true);
   const [selectedTab, setSelectedTab] = useState("bow");
   const [modals, setModals] = useState([]);
   const [modelValue, setModelValue] = useState("");
@@ -92,7 +92,7 @@ const ItemFeaturesStep3 = ({ isEditMode }) => {
             : values?.engines[values?.selected_engine]?.make
         }&category_id=${isEditMode ? category?.id : selectedCategory?.id}`
       );
-      setModals(data.data);
+      // sextModals(data.data);
     } catch (error) {
       console.log(error);
     }
@@ -329,7 +329,7 @@ const ItemFeaturesStep3 = ({ isEditMode }) => {
                                       addCustomOption={true}
                                       label="Make"
                                       name={`engines.${index}.make`}
-                                      options={makes}
+                                      options={[]}
                                       value={
                                         isEditMode
                                           ? engines[selected_engine]?.make
@@ -752,12 +752,12 @@ const ItemFeaturesStep3 = ({ isEditMode }) => {
               </FieldArray>
             </div>
             <ContentToggle
-              setShowContent={setShowMachinary}
-              title="Machinary"
+              setShowContent={setShowMachinery}
+              title="Machinery"
               textStyles="font-semibold text-[#11133D]"
               className="flex justify-between border-2 mt-4 cursor-pointer items-center mb-6 bg-[#f6f6f6] p-3"
             />
-            <div className={showMachinary ? "block" : "hidden"}>
+            <div className={showMachinery ? "block" : "hidden"}>
               <div className="sm:overflow-x-hidden overflow-x-scroll userProfileTab">
                 <Tabs
                   tabs={tabs}
@@ -769,21 +769,21 @@ const ItemFeaturesStep3 = ({ isEditMode }) => {
 
               <div className="py-6">
                 {selectedTab === "bow" && (
-                  <MachinaryForm
+                  <MachineryForm
                     isEditMode={isEditMode}
                     formFor="bow"
                     makes={makes}
                   />
                 )}
                 {selectedTab === "stern" && (
-                  <MachinaryForm
+                  <MachineryForm
                     isEditMode={isEditMode}
                     formFor="stern"
                     makes={makes}
                   />
                 )}
                 {selectedTab === "generator" && (
-                  <MachinaryForm
+                  <MachineryForm
                     isEditMode={isEditMode}
                     formFor="generator"
                     makes={makes}

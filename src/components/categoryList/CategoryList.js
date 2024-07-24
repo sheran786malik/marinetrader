@@ -229,7 +229,7 @@ const CategoryList = ({
   }, [selectedCategory]);
 
   return (
-    <div className={`category-list ${className}`}>
+    <div className={`category-list w-full ${className}`}>
       {categories?.map(category => (
         <div
           key={category.slug}
@@ -247,7 +247,7 @@ const CategoryList = ({
             </span>
           </div>
           <span
-            className={`text-[#0D1A8B] text-base ${selectedCategories.includes(category.slug)
+            className={`text-[#0D1A8B] text-xs xs:text-base ${selectedCategories.includes(category.slug)
               ? 'font-medium'
               : 'font-normal'
               } my-2`}

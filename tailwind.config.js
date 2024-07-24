@@ -4,6 +4,7 @@ module.exports = {
   theme: {
     screens: {
       extraSm: "300px",
+      xs: "440px",
       sm: "640px",
       md: "768px",
       smallLg: "900px",
