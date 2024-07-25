@@ -22,6 +22,8 @@ import CountriesDropdown from "../Header/CountriesDropdown.js";
 import Modal from "../Modal";
 import SignOutModal from "../SignOutModal";
 import GoogleTranslate from "../Header/GoogleTranslate";
+import SelectDropdown from "../Forms/FormElements/SelectDropdown";
+import { Form, Formik } from "formik";
 
 const VerticalMenu = ({ menuState, setMenuState, section }) => {
   const { country } = useContext(AuthContext);
@@ -37,6 +39,30 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
   const [countryCode, setCountryCode] = useState(
     JSON.parse(localStorage.getItem("selectedCountry"))?.countryCode || "GB"
   );
+
+  const [selectedCountry, setSelectedCountry] = useState(
+    JSON.parse(localStorage.getItem('selectedCountry')) || {}
+  );
+
+  useEffect(() => {
+    // Update localStorage when selectedCountry changes
+    localStorage.setItem('selectedCountry', JSON.stringify(selectedCountry));
+    console.log(selectedCountry);
+  }, [selectedCountry]);
+
+  const handleCountrySelection = (name, country_code) => {
+    setCountryCode(country_code);
+    console.log(selectedCountry);
+    setSelectedCountry({ countryName: name, countryCode: country_code });
+    console.log(selectedCountry);
+    dispatch({
+      type: 'SELECTED_COUNTRY',
+      payload: { countryName: name, countryCode: country_code },
+    });
+  };
+
+  const flagImage =
+    'https://purecatamphetamine.github.io/country-flag-icons/3x2/';
 
   const paths = [
     "/",
@@ -196,18 +222,16 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
     <>
       <div
         id="sidebar-menu"
-        className={`w-72 ${
-          IsHomePage() ? "" : "dashboard-page"
-        } p-4 pb-20 bg-white fixed top-0 bottom-0 overflow-y-scroll z-[20] text-sm  transition-transform ${
-          menuState ? "-translate-x-0" : " -translate-x-96"
-        } `}
+        className={`w-72 ${IsHomePage() ? "" : "dashboard-page"
+          } p-4 pb-20 bg-white fixed top-0 bottom-0 overflow-y-scroll h-screen z-[20] text-sm  transition-transform ${menuState ? "-translate-x-0" : " -translate-x-96"
+          } `}
       >
         <div className="flex justify-center mb-20">
           <Link to="/">
             <img src={logo} className="w-28 my-2 mx-4 " />
           </Link>
         </div>
-        <nav>
+        <nav className="relative flex w-full flex-col justify-between">
           <ul>
             <li className="mb-4">
               <NavLink
@@ -303,37 +327,17 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
                 }
               />
             </li> */}
-            <li className="mb-4  rounded-lg mt-10 p-4 flex items-center">
-              <CustomDropdownMenu
-                buttonToOpenMenu={
-                  <div className="flex items-center mb-10 ">
-                    <img
-                      className="w-10 h-10 object-cover mr-3"
-                      src={`https://purecatamphetamine.github.io/country-flag-icons/3x2/${
-                        countryCode || "GB"
-                      }.svg`}
-                      alt={`Flag for ${countryCode}`}
-                    />
-                    <span className="text-lg text-[#8891B2] rounded-xl">
-                      {countryCode}
-                    </span>
-                  </div>
-                }
-                children={
-                  <CountriesDropdown
-                    setCountryCode={setCountryCode}
-                    dispatch={dispatch}
-                  />
-                }
+            <div className="my-4">
+              <CountriesDropdown
+                value={countryCode}
+                setCountryCode={setCountryCode}
+                dispatch={dispatch}
               />
-            </li>
+            </div>
           </ul>
 
-          <div className="min-h-screen">
-            {" "}
-            <div className="fixed bottom-0 p text-white h-auto z-50">
-              <GoogleTranslate />
-            </div>
+          <div className="relative text-white h-10 z-50">
+            <GoogleTranslate />
           </div>
         </nav>
       </div>

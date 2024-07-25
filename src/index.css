@@ -227,4 +227,7 @@ code {
 }
 
 
-
+.gt_selected {
+  margin-bottom: 2rem !important;
+  width: 100% !important;
+}
