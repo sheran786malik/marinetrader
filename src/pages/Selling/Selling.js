@@ -99,11 +99,11 @@ export default function Selling() {
           </p>
           <div className='category-menu flex flex-wrap'>
             <CategoryList
-              className='flex flex-wrap justify-center pt-5 md:justify-between md:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white sm:px-4 pl-1 mt-3 sm:mb-6 border-2 rounded-lg border-[#D9DFF5] items-center'
+              className='grid grid-cols-3 xs:flex flex-wrap justify-center pt-5 md:justify-between md:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white sm:px-4 pl-1 mt-3 sm:mb-6 border-2 rounded-lg border-[#D9DFF5] items-center'
               // activeCategory="border-b-4 border-[#0D1A8B] py-4"
               // unActiveCategory="py-4"
-              activeCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px]  mt-2 bg-[#0D1A8B] border rounded-full flex justify-center items-center'
-              unActiveCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
+              activeCategory='w-14 h-14 xs:w-[70px] xs:h-[70px] md:w-[85px] md:h-[85px] mt-2 bg-[#0D1A8B] border rounded-full flex justify-center items-center'
+              unActiveCategory='w-14 h-14 xs:w-[70px] xs:h-[70px] md:w-[85px] md:h-[85px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
               onCategoryChange={category => {
                 console.log("sliug",category);
                 setHasListing(false);

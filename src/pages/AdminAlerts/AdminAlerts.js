@@ -42,7 +42,7 @@ export default function AdminAlerts() {
   return (
     <Layout>
       <p className="rounded-lg shadow-[7px] bg-white font-semibold py-5 px-7">
-        Admin Alerts{" "}
+        Alerts{" "}
       </p>{" "}
       <div className="mt-6 shadow-[7px] bg-white rounded-lg p-7 max-h-[60vh] overflow-y-auto">
         <LoadingWrapper

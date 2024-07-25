@@ -96,7 +96,6 @@ const Subscription = () => {
           { subscription_plan, end_date, id, subscription_plan_id },
           index
         ) => {
-          console.log(subscription_plan);
           const { category_id, name, categories } = subscription_plan;
           return (
             <div key={index}>
@@ -104,7 +103,7 @@ const Subscription = () => {
                 {/* Subscription For {categories.map(category => category.name).join(', ')} */}
               </p>
               <CurrentSubscription
-                packageName={name} 
+                packageName={name}
                 categories={categories}
                 isStandard={false}
                 featuresArray={subscription_plan}
@@ -117,7 +116,7 @@ const Subscription = () => {
           );
         })
         }
-        <SubscriptionStep2 />
+        <SubscriptionStep2 purchasedSubscription={subscriptions} />
 
       </LoadingWrapper>
     </Layout >
