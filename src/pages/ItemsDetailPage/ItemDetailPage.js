@@ -1,4 +1,3 @@
-import axios from 'axios';
 import { Field, Form, Formik } from 'formik';
 import React, { useContext, useEffect, useState } from 'react';
 import { CiLocationOn } from 'react-icons/ci';
@@ -29,6 +28,8 @@ import MobileDropdownMenu from './MobileDropdownMenu';
 import OfferSectionHeader from './OfferSectionHeader';
 import Specifications from './Specifications';
 import SwiperSlider from './SwiperSlider';
+import api from '../../api/handler';
+
 
 export const ItemDetailPage = () => {
   const navigate = useNavigate();
@@ -55,8 +56,8 @@ export const ItemDetailPage = () => {
 
   const fetchSimilarListings = async () => {
     try {
-      const { data } = await axios.get(
-        `${SERVER_BASE_URL}?category=${category?.id}`,
+      const { data } = await api.get(
+        `category=${category?.id}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -133,7 +134,7 @@ export const ItemDetailPage = () => {
           url = url.slice(0, -1);
         }
 
-        const { data } = await axios.get(url);
+        const { data } = await api.get(url); 
         setSearchedListings(data.data);
         console.log('SearchFilter22', data);
         setLoading(false);
@@ -716,7 +717,7 @@ export const ItemDetailPage = () => {
   const onSubmit = async (values, { resetForm }) => {
     setSpinner(true);
     try {
-      const { data } = await axios.post(`${SERVER_BASE_URL}/report`, values, {
+      const { data } = await api.post(`report`, values, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },
@@ -1269,8 +1270,8 @@ export const ItemDetailPage = () => {
                                 >
                                   <option value=''>Select a category</option>
                                   {Object.entries(
-                                    optionsData.report_category
-                                  ).map(([key, label]) => (
+                                    optionsData?.report_category
+                                  )?.map(([key, label]) => (
                                     <option key={key} value={key}>
                                       {label}
                                     </option>
@@ -1295,9 +1296,9 @@ export const ItemDetailPage = () => {
                                 >
                                   <option value=''>Select a reason</option>
                                   {values.report_category &&
-                                    optionsData.reason[
+                                    optionsData?.reason[
                                       values.report_category
-                                    ].map(option => (
+                                    ]?.map(option => (
                                       <option
                                         key={option.value}
                                         value={option.value}
@@ -1329,7 +1330,7 @@ export const ItemDetailPage = () => {
                                   {values.reason &&
                                     optionsData.detailed_reason[
                                       values.reason
-                                    ].map(option => (
+                                    ]?.map(option => (
                                       <option
                                         key={option.value}
                                         value={option.value}

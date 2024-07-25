@@ -303,7 +303,7 @@ const PaymentSummary = ({
             <div className=" flex items-center justify-between">
               <p className="text-[#696E9D]">Category:</p>
               <p className="text-[#11133D] font-semibold">
-                {categories?.map(function (category) { return category.name }).join(',')}
+                {categories?.map(function (category) { return category.name }).join(', ')}
               </p>
             </div>
             {isSubscriptionUpgrade ? (

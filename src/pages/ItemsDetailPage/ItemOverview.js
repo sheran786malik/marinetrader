@@ -59,11 +59,11 @@ const ItemOverview = ({ advert }) => {
     created_at
     ///get info from here
   } = Object(advert);
-  console.log("Advert" +JSON.stringify(advert))
+  console.log("Advert" + JSON.stringify(advert))
   // console.log("advert details are " +JSON.stringify(advert))
 
 
- //Do a ternary operator here that returns certain info for bigger boats and certain for smaller boats
+  //Do a ternary operator here that returns certain info for bigger boats and certain for smaller boats
 
   return (
     <div>
@@ -87,88 +87,88 @@ const ItemOverview = ({ advert }) => {
               {category?.slug}
             </p>
           </div>
-          {make?.name? <div className="flex justify-between items-center">
+          {make?.name ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
               Make
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {make?.name}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {model?.name? <div className="flex justify-between items-center">
+          {model?.name ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Model
+              Model
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {model?.name}
             </p>
-          </div>:""}
+          </div> : ""}
 
 
-          {type?.name? <div className="flex justify-between items-center">
+          {type?.name ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Type
+              Type
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {type?.name}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {service_history?.name? <div className="flex justify-between items-center">
+          {service_history?.name ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Service History
+              Service History
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {service_history}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {fuel_tanks?.name? <div className="flex justify-between items-center">
+          {fuel_tanks?.name ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Fuel Tanks
+              Fuel Tanks
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {fuel_tanks}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {fuel_tanks?.capacity? <div className="flex justify-between items-center">
+          {fuel_tanks?.capacity ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Fuel Tanks Capacity
+              Fuel Tanks Capacity
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {fuel_tanks_capacity}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {condition?.name? <div className="flex justify-between items-center">
+          {condition?.name ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Condition
+              Condition
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {condition?.name}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {year? <div className="flex justify-between items-center">
+          {year ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Year
+              Year
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {year}
             </p>
-          </div>:""}
+          </div> : ""}
 
 
-          {color? <div className="flex justify-between items-center">
+          {color ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Colour
+              Colour
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {color}
             </p>
-          </div>:""}
+          </div> : ""}
 
           {/* {passenger?.name? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
@@ -178,250 +178,250 @@ const ItemOverview = ({ advert }) => {
               {passenger}
             </p>
           </div>:""} */}
-          {length? <div className="flex justify-between items-center">
+          {length ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Length
+              Length
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {length}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {hours?.name? <div className="flex justify-between items-center">
+          {hours?.name ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Hours
+              Hours
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {hours?.name}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {trailers? <div className="flex justify-between items-center">
+          {trailers ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Trailers
+              Trailers
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {trailers}
             </p>
-          </div>:""}
+          </div> : ""}
 
 
-          {hull_material? <div className="flex justify-between items-center">
+          {hull_material ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Hull Material
+              Hull Material
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {hull_material}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {hull_shape? <div className="flex justify-between items-center">
+          {hull_shape ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Hull Shape
+              Hull Shape
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {hull_shape}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {depth? <div className="flex justify-between items-center">
+          {depth ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Depth
+              Depth
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {depth}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {engine_count? <div className="flex justify-between items-center">
+          {engine_count ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Engine Count
+              Engine Count
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {engine_count}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {country? <div className="flex justify-between items-center">
+          {country ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Country
+              Country
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {country}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {selected_engine? <div className="flex justify-between items-center">
+          {selected_engine && selected_engine != "-1" && < div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Selected Engine
+              Selected Engine
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {selected_engine}
             </p>
-          </div>:""}
+          </div>}
 
-          {keel_type? <div className="flex justify-between items-center">
+          {keel_type ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Keel Type
+              Keel Type
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {keel_type}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {displacement? <div className="flex justify-between items-center">
+          {displacement ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Displacement
+              Displacement
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {displacement}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {capacity? <div className="flex justify-between items-center">
+          {capacity ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Capacity
+              Capacity
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {capacity}
             </p>
-          </div>:""}
+          </div> : ""}
 
 
-          {vessel_name? <div className="flex justify-between items-center">
+          {vessel_name ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Vessel Name
+              Vessel Name
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {vessel_name}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {vessel_type? <div className="flex justify-between items-center">
+          {vessel_type ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Vessel Type
+              Vessel Type
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {vessel_type}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {hin_number? <div className="flex justify-between items-center">
+          {hin_number ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Hin Number
+              Hin Number
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {hin_number}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {registration? <div className="flex justify-between items-center">
+          {registration ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Registration
+              Registration
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {registration}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {registry_number? <div className="flex justify-between items-center">
+          {registry_number ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Registry Number
+              Registry Number
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {registry_number}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {port? <div className="flex justify-between items-center">
+          {port ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Port
+              Port
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {port}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {dead_rise? <div className="flex justify-between items-center">
+          {dead_rise ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Dead Rise
+              Dead Rise
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {dead_rise}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {dry_weight? <div className="flex justify-between items-center">
+          {dry_weight ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Dry Weight
+              Dry Weight
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {dry_weight}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {maximum_speed? <div className="flex justify-between items-center">
+          {maximum_speed ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Maximum Speed
+              Maximum Speed
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {maximum_speed}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {economy? <div className="flex justify-between items-center">
+          {economy ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Economy
+              Economy
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {economy}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {water_tanks? <div className="flex justify-between items-center">
+          {water_tanks ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Water Tanks
+              Water Tanks
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {water_tanks}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {water_tanks_capacity? <div className="flex justify-between items-center">
+          {water_tanks_capacity ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Water Tanks Capacity
+              Water Tanks Capacity
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {water_tanks_capacity}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {holding_tanks? <div className="flex justify-between items-center">
+          {holding_tanks ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Holding Tanks
+              Holding Tanks
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {holding_tanks}
             </p>
-          </div>:""}
+          </div> : ""}
 
-          {holding_tanks_capacity? <div className="flex justify-between items-center">
+          {holding_tanks_capacity ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
-               Holding Tanks Capacity
+              Holding Tanks Capacity
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {holding_tanks_capacity}
             </p>
-          </div>:""}
-       
+          </div> : ""}
+
           {/* <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">Engine</p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {engine?.name}
             </p>
           </div> */}
-        
-        
+
+
         </div>
         {tags?.length != 0 ? (
           <p className="text-[#11133D] font-semibold text-2xl mt-14">Tags</p>
@@ -467,7 +467,7 @@ const ItemOverview = ({ advert }) => {
           </div> */}
         </div>
       </div>
-    </div>
+    </div >
   );
 };
 
