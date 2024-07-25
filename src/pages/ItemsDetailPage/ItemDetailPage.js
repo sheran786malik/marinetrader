@@ -146,24 +146,24 @@ export const ItemDetailPage = () => {
     searchedListing();
   }, []);
 
-  const [report_category, setReportCategory] = useState('');
-  const [reason, setReportReason] = useState('');
-  const [detailed_reason, setDetailedReason] = useState('');
+  // const [report_category, setReportCategory] = useState('');
+  // const [reason, setReportReason] = useState('');
+  // const [detailed_reason, setDetailedReason] = useState('');
 
-  const handleCategoryChange = e => {
-    setReportCategory(e.target.value);
-    setReportReason('');
-    setDetailedReason('');
-  };
+  // const handleCategoryChange = e => {
+  //   setReportCategory(e.target.value);
+  //   setReportReason('');
+  //   setDetailedReason('');
+  // };
 
-  const handleReasonChange = e => {
-    setReportReason(e.target.value);
-    setDetailedReason('');
-  };
+  // const handleReasonChange = e => {
+  //   setReportReason(e.target.value);
+  //   setDetailedReason('');
+  // };
 
-  const handleDetailedReasonChange = e => {
-    setDetailedReason(e.target.value);
-  };
+  // const handleDetailedReasonChange = e => {
+  //   setDetailedReason(e.target.value);
+  // };
 
   // ModalCard Data
 
