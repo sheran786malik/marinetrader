@@ -115,7 +115,7 @@ const MachineryForm = ({ formFor, isEditMode, makes }) => {
             valueAsString={true}
             label="Make"
             name={`${formFor}.make`}
-            options={makes}
+            options={[]}
             value={
               isEditMode ? advert?.[formFor]?.make : values?.[formFor]?.make
             }
@@ -182,7 +182,7 @@ const MachineryForm = ({ formFor, isEditMode, makes }) => {
             valueAsString={true}
             label="Model"
             name={`${formFor}.model`}
-            options={modals}
+            options={[]}
             value={
               isEditMode ? advert?.[formFor]?.model : values?.[formFor]?.model
             }

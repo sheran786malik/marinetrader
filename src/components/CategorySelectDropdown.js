@@ -40,8 +40,12 @@ export const CategorySelectDropdown = ({
       {addCustomOption ? (
         <option
           value="custom"
-          label={`Select a custom ${name}`}
-        >{`Select a custom ${name}`}</option>
+          label={`Add custom`}
+        >{`Add custom`}</option>
+        // <option
+        //   value="custom"
+        //   label={`Select a custom ${name}`}
+        // >{`Select a custom ${name}`}</option>
       ) : (
         ""
       )}
