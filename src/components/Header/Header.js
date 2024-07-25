@@ -34,6 +34,7 @@ const Header = ({ menuState, setMenuState }) => {
   const { user, dispatch } = useContext(AuthContext);
   const [searchParams, setSearchParams] = useSearchParams();
   const [data, setData] = useState(null);
+  const [pendingOffers, setPendingOffers] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const [error, setError] = useState(null);
@@ -108,7 +109,8 @@ const Header = ({ menuState, setMenuState }) => {
 
         const result = await response.json();
         setData(result.data);
-        console.log('Offers API data:', result);
+        setPendingOffers(result.data?.filter((offer) => offer.status === 'pending'));
+        console.log('Offers API data 000:', result);
       } catch (error) {
         setError(error.message);
         console.error('Fetch error:', error);
@@ -422,9 +424,9 @@ const Header = ({ menuState, setMenuState }) => {
                     </p>
                   </Link>
 
-                  {data?.length > 0 && (
+                  {pendingOffers?.length > 0 && (
                     <p className='w-[24px] h-[18px] border rounded-full mt-0 ml-1 text-[10px] text-[#FFFFFF] bg-[#FF4A6B] flex justify-center items-center leading-none'>
-                      {data.length}
+                      {pendingOffers.length}
                     </p>
                   )}
                 </div>

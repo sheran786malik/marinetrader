@@ -33,6 +33,7 @@ const HeaderUserFeatures = () => {
   const { user, dispatch } = useContext(AuthContext);
   const [searchParams, setSearchParams] = useSearchParams();
   const [data, setData] = useState(null);
+  const [pendingOffers, setPendingOffers] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const [error, setError] = useState(null);
@@ -55,7 +56,7 @@ const HeaderUserFeatures = () => {
 
 
 
-  
+
   // useEffect(() => {
   //   if (countryCode) {
   //     localStorage.setItem(
@@ -107,6 +108,7 @@ const HeaderUserFeatures = () => {
 
         const result = await response.json();
         setData(result.data);
+        setPendingOffers(result.data?.filter((offer) => offer.status === 'pending'));
         console.log("Offers API data:", result);
       } catch (error) {
         setError(error.message);
@@ -252,18 +254,18 @@ const HeaderUserFeatures = () => {
         <p className="text-[#0D1A8B] font-medium leading-none">Offers</p>
       </Link>
 
-      {data?.length > 0 && (
+      {pendingOffers?.length > 0 && (
         <p className="w-[24px] h-[18px] border rounded-full mt-0 ml-1 text-[10px] text-[#FFFFFF] bg-[#FF4A6B] flex justify-center items-center leading-none">
-          {data.length}
+          {pendingOffers?.length}
         </p>
       )}
 
       {data && data.length > 0
         ? data.map((offer, index) => (
-            <div key={index}>
-              <p>{offer.title}</p>
-            </div>
-          ))
+          <div key={index}>
+            <p>{offer.title}</p>
+          </div>
+        ))
         : ""}
 
       <Link to="/notifications">
