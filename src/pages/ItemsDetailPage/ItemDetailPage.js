@@ -134,7 +134,7 @@ export const ItemDetailPage = () => {
           url = url.slice(0, -1);
         }
 
-        const { data } = await api.get(url); 
+        const { data } = await api.get(url);
         setSearchedListings(data.data);
         console.log('SearchFilter22', data);
         setLoading(false);
@@ -253,7 +253,7 @@ export const ItemDetailPage = () => {
         {
           value: 'Duplicate listings',
           label: 'Duplicate listings',
-        },
+        }, 
         {
           value: 'Feedback solicitation',
           label: 'Feedback solicitation',
@@ -340,7 +340,7 @@ export const ItemDetailPage = () => {
       ],
     },
     detailed_reason: {
-      'Counterfeit-item': [
+      'Counterfeit item or authenticity disclaimer': [
         {
           value: 'Counterfeit, fake, or replica items',
           label: 'Counterfeit, fake, or replica items',
@@ -350,7 +350,7 @@ export const ItemDetailPage = () => {
           label: 'Disclaimers about the authenticity or legality of an Item',
         },
       ],
-      'Descrip-tions': [
+      'Descriptions that encourage infringement': [
         {
           value:
             'Description that encourages the unauthorized duplication of media',
@@ -358,7 +358,7 @@ export const ItemDetailPage = () => {
             'Description that encourages the unauthorized duplication of media',
         },
       ],
-      'eBay-item': [
+      'Marine item infringes on intellectual property rights': [
         {
           value: 'Contact the eBay VeRO Program',
           label: 'Contact the eBay VeRO Program',
@@ -383,7 +383,7 @@ export const ItemDetailPage = () => {
         },
         { value: 'payment surcharges', label: 'Payment surcharges' },
       ],
-      'Banned-inappropriate': [
+      'Avoiding Marine fees': [
         {
           value: 'Misleading or discouraging payments',
           label: 'Misleading or discouraging payments',
@@ -394,7 +394,7 @@ export const ItemDetailPage = () => {
         },
       ],
 
-      'Compilation-informational': [
+      'Compilation and informational items': [
         { value: 'Multi-level marketing', label: 'Multi-level marketing' },
         {
           value: 'Other compilation and informational media',
@@ -402,21 +402,21 @@ export const ItemDetailPage = () => {
         },
       ],
 
-      'Duplicate-listings': [
+      'Duplicate listings': [
         { value: 'Multi-level marketing', label: 'Multi-level marketing' },
         {
           value: 'Other compilation and informational media',
           label: 'Other compilation and informational media',
         },
       ],
-      'Feedback-solicitation': [
+      'Feedback solicitation': [
         {
           value: 'Offering to buy or sell Feedback',
           label: 'Offering to buy or sell Feedback',
         },
       ],
 
-      'Fraudulent-listing': [
+      'Fraudulent listing activities': [
         {
           value: 'Seller is using other accounts to inflate item price',
           label: 'Seller is using other accounts to inflate item price',
@@ -426,8 +426,8 @@ export const ItemDetailPage = () => {
           label: 'You suspect that a listing is fraudulent',
         },
       ],
-      'Inappropriate-item': [
-        { value: 'Not hosted on eBay', label: 'Not hosted on eBay' },
+      'Inappropriate item description': [
+        { value: 'Not hosted on Marine', label: 'Not hosted on Marine' },
         {
           value: 'Profanity, obscenity, and vulgar language',
           label: 'Profanity, obscenity, and vulgar language',
@@ -437,14 +437,14 @@ export const ItemDetailPage = () => {
           label: 'Publish contact information',
         },
       ],
-      'Inappropriate-seller': [
+      'Inappropriate seller terms': [
         { value: 'Binding bids', label: 'Binding bids' },
         {
           value: 'Presale',
           label: 'Presale',
         },
       ],
-      'Links-logos': [
+      'Links, logos, and videos': [
         {
           value: 'Adult or offensive video',
           label: 'Adult or offensive video',
@@ -466,7 +466,7 @@ export const ItemDetailPage = () => {
           label: 'Web address included in Store name',
         },
       ],
-      'item-listings': [
+      'No item listings and inappropriate comments': [
         { value: 'Gratuitous comment', label: 'Gratuitous comment' },
         {
           value: 'Invisible or intangible',
@@ -489,7 +489,7 @@ export const ItemDetailPage = () => {
           label: 'Want ads or offers to buy',
         },
       ],
-      'Offer-buy': [
+      'Offer to buy or sell outside Marine': [
         {
           value: 'Listing states a buyer can purchase the item outside of eBay',
           label: 'Listing states a buyer can purchase the item outside of eBay',
@@ -499,7 +499,7 @@ export const ItemDetailPage = () => {
           label: 'Video that directs the buyer off eBay',
         },
       ],
-      'Other-listing': [
+      'Other listing practices': [
         { value: 'Chance listings', label: 'Chance listings' },
         {
           value: 'Charity and fundraising',
@@ -522,7 +522,7 @@ export const ItemDetailPage = () => {
           label: 'Real estate',
         },
       ],
-      'Search-browse': [
+      'Search and browse manipulation': [
         {
           value: 'Incorrect Item Condition',
           label: 'Incorrect Item Condition',
@@ -539,15 +539,15 @@ export const ItemDetailPage = () => {
           label: 'Other search and browse manipulation',
         },
       ],
-      'Stolen-property': [
+      'Stolen property': [
         { value: 'Stolen property', label: 'Stolen property' },
       ],
-      'price-Gouging': [
+      'price Gouging': [
         { value: 'Hygiene items', label: 'Hygiene items' },
         { value: 'Medical supplies', label: 'Medical supplies' },
         { value: 'Sanitation items', label: 'Sanitation items' },
       ],
-      'Adult-material': [
+      'Adult material': [
         {
           value: 'Adult or offensive video',
           label: 'Adult or offensive video',
@@ -574,7 +574,7 @@ export const ItemDetailPage = () => {
           label: 'Used clothing or underwear',
         },
       ],
-      'Armed-Items': [
+      'Armed Items': [
         { value: 'Guns and firearms', label: 'Guns and firearms' },
         { value: 'Knives and blades', label: 'Knives and blades' },
         { value: 'Ammunition', label: 'Ammunition' },
@@ -582,19 +582,19 @@ export const ItemDetailPage = () => {
         { value: 'Military equipment', label: 'Military equipment' },
         { value: 'Other armed items', label: 'Other armed items' },
       ],
-      'Drugs-alcohol-tobacco': [
+      'Drugs, alcohol, and tobacco': [
         {
           value: 'Other drugs, alcohol, and tobacco concerns',
           label: 'Other drugs, alcohol, and tobacco concerns',
         },
       ],
-      'Electronics-surveillance': [
+      'Electronics and electronic surveillance equipment': [
         {
           value: 'Other electronics and electronic surveillance concerns',
           label: 'Other electronics and electronic surveillance concerns',
         },
       ],
-      'Firearms-weapons-knives': [
+      'Firearms, weapons, and knives': [
         { value: 'Hand weapons', label: 'Hand weapons' },
         { value: 'Knives', label: 'Knives' },
         {
@@ -602,7 +602,7 @@ export const ItemDetailPage = () => {
           label: 'Other firearms, weapons, and knives',
         },
       ],
-      'Government-police-related': [
+      'Government and police-related items': [
         {
           value: 'Other government and police related items',
           label: 'Other government and police related items',
@@ -613,14 +613,14 @@ export const ItemDetailPage = () => {
           label: 'Postal and transit uniforms',
         },
       ],
-      'Hazardous-materials': [
+      'Hazardous materials': [
         {
           value: 'Other hazardous materials',
           label: 'Other hazardous materials',
         },
         { value: 'Pesticides and poisons', label: 'Pesticides and poisons' },
       ],
-      'Illegal-items': [
+      'Illegal items and items encouraging illegal activity': [
         {
           value: 'Circumventing customs fees',
           label: 'Circumventing customs fees',
@@ -631,7 +631,7 @@ export const ItemDetailPage = () => {
         },
         { value: 'Stolen property', label: 'Stolen property' },
       ],
-      'Coupons-gift-cards': [
+      'Manufacturers\' coupons, gift cards, and credit cards': [
         { value: 'Bulk coupon sales', label: 'Bulk coupon sales' },
         {
           value: 'Coupons for free products',
@@ -657,7 +657,7 @@ export const ItemDetailPage = () => {
           label: 'Other coupons, gift cards, and credit card concerns',
         },
       ],
-      'Offensive-violent-material': [
+      'Offensive or violent material': [
         {
           value: 'Jet ski crashes and accidents',
           label: 'Jet ski crashes and accidents',
@@ -684,7 +684,7 @@ export const ItemDetailPage = () => {
           label: 'Extremist groups using jet skis',
         },
       ],
-      'Other-prohibited': [
+      'Other prohibited or restricted items': [
         {
           value: 'Jet ski parts and accessories',
           label: 'Jet ski parts and accessories',
@@ -1266,7 +1266,11 @@ export const ItemDetailPage = () => {
                                   id='report_category'
                                   name='report_category'
                                   className='w-full border border-gray-300 rounded-md p-2'
-                                  onChange={handleChange}
+                                  onChange={(e) => {
+                                    handleChange(e); 
+                                    handleChange({ target: { name: 'reason', value: '' } });
+                                    handleChange({ target: { name: 'detailed_reason', value: '' } });
+                                  }}
                                 >
                                   <option value=''>Select a category</option>
                                   {Object.entries(
@@ -1291,7 +1295,10 @@ export const ItemDetailPage = () => {
                                   id='reason'
                                   name='reason'
                                   className='w-full border border-gray-300 rounded-md p-2'
-                                  onChange={handleChange}
+                                  onChange={(e) => {
+                                    handleChange(e); 
+                                    handleChange({ target: { name: 'detailed_reason', value: '' } });
+                                  }}
                                   disabled={!values.report_category}
                                 >
                                   <option value=''>Select a reason</option>
