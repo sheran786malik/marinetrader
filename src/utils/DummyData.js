@@ -614,8 +614,6 @@ export const serviceHistory = [
   { id: 'none', name: 'None' },
   { id: 'part', name: 'Part' },
   { id: 'full', name: 'Full' },
-  { id: 'month', name: 'Month' },
-  { id: 'repaired', name: 'Repaired' },
 ];
 
 export const passengers = [
