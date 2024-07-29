@@ -79,7 +79,7 @@ const SubscriptionStep2 = ({ purchasedSubscription }) => {
               <Subscriptions
                 key={id}
                 id={id}
-                isPurchased={purchasedSubscription?.find(itm => itm?.subscription_plan_id == id)?.id}
+                isPurchased={purchasedSubscription?.find(itm => itm?.subscription_plan_id == id)}
                 categories={categories}
                 featuresArray={props}
                 packagePrice={amount}

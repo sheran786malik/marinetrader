@@ -143,8 +143,8 @@ export const dashboardHeader = [
 
 export const sellingHeader = [
   { id: 1, text: 'Item', textCenter: false },
+  { id: 3, text: "Package", textCenter: false },
   { id: 2, text: 'Expiration Date', textCenter: false },
-  // { id: 3, text: "Package", textCenter: false },
   { id: 4, text: 'Views', textCenter: false },
   { id: 5, text: 'Status', textCenter: true },
   { id: 6, text: 'Manage Ad', textCenter: true },
