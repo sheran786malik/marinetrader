@@ -55,7 +55,7 @@ const BuildAd = () => {
     deleted_video,
     user,
   } = useContext(AuthContext);
-  console.log("Category is",selectedCategory)
+  console.log("Category is", selectedCategory)
 
   const { seller_type } = Object(user);
 
@@ -301,20 +301,17 @@ const BuildAd = () => {
 
   useEffect(() => {
     fetchOptions(
-      `bundle/advert/remains?type=featured&category_id=${
-        EditMode ? category_id : selectedCategory?.id
+      `bundle/advert/remains?type=featured&category_id=${EditMode ? category_id : selectedCategory?.id
       }`,
       setHasFeaturedBundle
     );
     fetchOptions(
-      `bundle/advert/remains?type=premium&category_id=${
-        EditMode ? category_id : selectedCategory?.id
+      `bundle/advert/remains?type=premium&category_id=${EditMode ? category_id : selectedCategory?.id
       }`,
       setHasPremiumBundle
     );
     fetchOptions(
-      `subscription/advert/remains/${
-        EditMode ? category_id : selectedCategory?.id
+      `subscription/advert/remains/${EditMode ? category_id : selectedCategory?.id
       }`,
       setHasSubscription
     );
@@ -503,7 +500,7 @@ const BuildAd = () => {
             : editValues
         }
         validationSchema={EditMode ? emptySchema : validationSchema}
-        // onSubmit={handleSubmit}
+      // onSubmit={handleSubmit}
       >
         {({ isValid, values, setErrors, setTouched, setFieldValue }) => (
           <LoadingWrapper
@@ -555,9 +552,9 @@ const BuildAd = () => {
                         EditMode
                           ? nextStep()
                           : nextStepValidation(values, {
-                              setTouched,
-                              setErrors,
-                            })
+                            setTouched,
+                            setErrors,
+                          })
                       }
                       className={`bg-[#0D1A8B] hover:bg-[#0a1dbd] text-white p-3 rounded-md sm:w-28 w-full`}
                     >
@@ -571,11 +568,10 @@ const BuildAd = () => {
                         handleSubmit(values);
                       }}
                       // disabled={spinner}
-                      className={`bg-[#0D1A8B] hover:bg-[#0a1dbd] text-white p-3 rounded-md inline-block text-center sm:w-28 w-full  ${
-                        isValid
+                      className={`bg-[#0D1A8B] hover:bg-[#0a1dbd] text-white p-3 rounded-md inline-block text-center sm:w-28 w-full  ${isValid
                           ? "opacity-100"
                           : "opacity-70 pointer-events-none"
-                      }`}
+                        }`}
                     >
                       {spinner ? (
                         <Oval
@@ -586,7 +582,9 @@ const BuildAd = () => {
                           wrapperClass="justify-center"
                         />
                       ) : (
-                        "List Item"
+                        EditMode
+                          ? "Update Listing"
+                          : "List Item"
                       )}
                     </button>
                   )}

@@ -124,8 +124,8 @@ const ContactUs = () => {
                     <p className=' text-sm font-semibold mt-7'>
                       Select Category
                     </p>
-                   
-{/* 
+
+                    {/* 
                     <CategoryList
            className='flex flex-nowrap lg:flex overflow-x-scroll justify-between lg:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white 2xl:px-24 px-2 mt-3 smallLg:w-auto w-[900px]'
            activeCategory='md:w-[90px] md:h-[90px] w-[70px] h-[70px] bg-[#0D1A8B] border rounded-full flex justify-center items-center'
@@ -137,18 +137,18 @@ const ContactUs = () => {
           categories={categories}
         /> */}
 
-<div className='category-menu overflow-x-auto '>
+                    <div className='flex overflow-x-auto '>
                       <CategoryList
                         initialCategory={-1}
-                        className='flex flex-wrap justify-center pt-5 md:justify-between md:w-full min-h-[88px] smallLg:gap-0 gap-4 bg-white sm:px-4 pl-1 mt-3 sm:mb-6 border-2 rounded-lg border-[#D9DFF5] items-center'
+                        className='flex flex-wrap justify-start pt-5 md:w-full min-h-[88px] gap-4 bg-white sm:px-4 pl-1 mt-3 sm:mb-6 border-2 rounded-lg border-[#D9DFF5] items-center'
                         // activeCategory="border-b-4 border-[#0D1A8B] py-4"
                         // unActiveCategory="py-4"
                         activeCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px]  mt-2 bg-[#0D1A8B] border rounded-full flex justify-center items-center'
                         unActiveCategory='md:w-[85px] md:h-[85px] w-[70px] h-[70px] bg-[#E0DEEE] border rounded-full flex justify-center items-center'
-                             onCategoryChange={category => {
+                        onCategoryChange={category => {
                           setFieldValue('category', selectedCategory?.id);
                         }}
-                        onCategoryClick={() => {}}
+                        onCategoryClick={() => { }}
                         categories={categories}
                       />
                     </div>
@@ -220,9 +220,8 @@ const ContactUs = () => {
                     <button
                       type='submit'
                       disabled={!isValid}
-                      className={`bg-[#0D1A8B] block w-full mt-8 hover:bg-[#0a1dbd] text-white p-3 min-h-12 rounded-md  ${
-                        isValid ? 'opacity-100' : 'opacity-70'
-                      }`}
+                      className={`bg-[#0D1A8B] block w-full mt-8 hover:bg-[#0a1dbd] text-white p-3 min-h-12 rounded-md  ${isValid ? 'opacity-100' : 'opacity-70'
+                        }`}
                     >
                       {spinner ? (
                         <Oval

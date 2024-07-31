@@ -80,7 +80,7 @@ const ItemOverview = ({ advert }) => {
         <p className="text-[#11133D] font-semibold sm:text-2xl text-xl">
           Features
         </p>
-        <div className="mt-3 grid md:grid-cols-2 gap-x-6 gap-y-6">
+        <div className="mt-3 grid md:grid-cols-2 gap-x-0 md:gap-x-14 gap-y-6">
           <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">Category</p>
             <p className="text-[#11133D] font-semibold capitalize sm:text-base text-sm">

@@ -71,7 +71,7 @@ import { FaCheck } from 'react-icons/fa';
               <p className="text-[#11133D] font-semibold sm:text-2xl text-xl">
                 Features
               </p>
-              <div className="mt-3 grid md:grid-cols-2 gap-x-6 gap-y-6">
+              <div className="mt-3 grid md:grid-cols-2 md:gap-x-10 gap-y-6">
                 <div className="flex justify-between items-center">
                   <p className="text-[#8891B2] sm:text-base text-sm">
                     Category
