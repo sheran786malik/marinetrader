@@ -206,27 +206,7 @@ const ListingItem = ({ itemData }) => {
                     <div className="absolute bottom-2 right-2 lg:right-0 lg:bottom-0 mb-2 mr-2">
                       <div className="flex sm:flex-row flex-col md:gap-1 sm:gap-0 w-full">
                         <div className="items-center flex justify-between">
-                          <Tooltip
-                            id="my-tooltip-10"
-                            place="bottom"
-                            content="Finance available"
-                          />
-                          <Tooltip
-                            id="my-tooltip-11"
-                            place="bottom"
-                            content="Warranty"
-                          />
-                          <Tooltip
-                            id="my-tooltip-12"
-                            place="bottom"
-                            content="Water Test Facility Available"
-                          />
-                          <Tooltip
-                            id="my-tooltip-13"
-                            place="bottom"
-                            content="Part Exchange"
-                          />
-
+                          
                           {false && <div className="flex items-center sm:gap-5 gap-4">
                             {finance_available == "yes" && (
                               <FaHandHoldingUsd
@@ -567,6 +547,27 @@ const ListingItem = ({ itemData }) => {
                         </div>
                         <div>
                           <div className="flex items-center justify-center p-5 sm:gap-5 gap-2">
+                          <Tooltip
+                            id="my-tooltip-10"
+                            place="bottom"
+                            content="Finance available"
+                          />
+                          <Tooltip
+                            id="my-tooltip-11"
+                            place="bottom"
+                            content="Warranty"
+                          />
+                          <Tooltip
+                            id="my-tooltip-12"
+                            place="bottom"
+                            content="Water Test Facility Available"
+                          />
+                          <Tooltip
+                            id="my-tooltip-13"
+                            place="bottom"
+                            content="Part Exchange"
+                          />
+
                             {finance_available === "yes" && (
                               <FaHandHoldingUsd
                                 data-tooltip-id={"my-tooltip-10"}

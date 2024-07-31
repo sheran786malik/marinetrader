@@ -134,7 +134,7 @@ export const OffersData = [
 ];
 
 export const dashboardHeader = [
-  { id: 1, text: 'Item', textCenter: false },
+  { id: 1, text: 'Watercraft', textCenter: false },
   { id: 2, text: 'Price', textCenter: false },
   { id: 3, text: 'Listed Date', textCenter: false },
   { id: 4, text: 'Status', textCenter: true },
@@ -142,21 +142,21 @@ export const dashboardHeader = [
 ];
 
 export const sellingHeader = [
-  { id: 1, text: 'Item', textCenter: false },
-  { id: 3, text: "Package", textCenter: false },
+  { id: 1, text: 'Watercraft', textCenter: false },
+  { id: 3, text: "Spotlight", textCenter: false },
   { id: 2, text: 'Expiration Date', textCenter: false },
   { id: 4, text: 'Views', textCenter: false },
   { id: 5, text: 'Status', textCenter: true },
-  { id: 6, text: 'Manage Ad', textCenter: true },
+  // { id: 6, text: 'Manage Ad', textCenter: true },
 ];
 
 export const offersHeader = [
-  { id: 1, text: 'Item', textCenter: false },
-  { id: 2, text: 'Buyer Name', textCenter: false },
+  { id: 1, text: 'Watercraft', textCenter: false },
+  { id: 2, text: 'Buyers Name', textCenter: false },
   { id: 3, text: 'Email', textCenter: false },
-  { id: 4, text: 'Telephone', textCenter: false },
+  { id: 4, text: 'Phone', textCenter: false },
   { id: 5, text: 'Offer', textCenter: false },
-  { id: 6, text: 'Accept/Reject', textCenter: true },
+  { id: 6, text: 'Manage', textCenter: true },
 ];
 
 export const notificationsData = [
@@ -614,8 +614,6 @@ export const serviceHistory = [
   { id: 'none', name: 'None' },
   { id: 'part', name: 'Part' },
   { id: 'full', name: 'Full' },
-  { id: 'month', name: 'Month' },
-  { id: 'repaired', name: 'Repaired' },
 ];
 
 export const passengers = [
