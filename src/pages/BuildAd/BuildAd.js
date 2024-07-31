@@ -568,7 +568,7 @@ const BuildAd = () => {
                         handleSubmit(values);
                       }}
                       // disabled={spinner}
-                      className={`bg-[#0D1A8B] hover:bg-[#0a1dbd] text-white p-3 rounded-md inline-block text-center sm:w-28 w-full  ${isValid
+                      className={`bg-[#0D1A8B] hover:bg-[#0a1dbd] text-white p-3 rounded-md inline-block text-center sm:w-fit w-full  ${isValid
                           ? "opacity-100"
                           : "opacity-70 pointer-events-none"
                         }`}
