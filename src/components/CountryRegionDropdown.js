@@ -1,13 +1,17 @@
 import axios from "axios";
 import { ErrorMessage, Field, useFormikContext } from "formik";
 
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { GetCity, GetCountries, GetState } from "react-country-state-city";
 import "react-country-state-city/dist/react-country-state-city.css";
 import { FaChevronDown } from "react-icons/fa";
 import PlaceApi from "./Forms/PlaceApi";
+import { AuthContext } from "../Context/AuthContext";
 
 const CountryRegionDropdown = () => {
+  const selected_country = JSON.parse(localStorage.getItem('selectedCountry'))?.country_code
+  const { spotlightCountries } = useContext(AuthContext);
+
   const [countries, setCountries] = useState([]);
   const [states, setStates] = useState([]);
   const [statesByCountries, setStatesByCountries] = useState([]);
@@ -24,7 +28,6 @@ const CountryRegionDropdown = () => {
       const { data } = await axios.get(url);
       setData(data);
     } catch (error) {
-      console.log(error);
     }
   };
 
@@ -36,7 +39,7 @@ const CountryRegionDropdown = () => {
       "https://venkatmcajj.github.io/react-country-state-city/data/statesminified.json",
       setStates
     );
-   
+
 
     // getOptions(
     //   "https://venkatmcajj.github.io/react-country-state-city/data/citiesminified.json",
@@ -50,7 +53,7 @@ const CountryRegionDropdown = () => {
   }
 
   function getCountry(countryName) {
-    const country = countries.find((country) => country.id == countryName);
+    const country = countries.find((country) => country?.id == countryName || country?.iso2 == countryName);
     return country;
   }
 
@@ -75,9 +78,20 @@ const CountryRegionDropdown = () => {
   // }
 
   function getPhoneCodeByCountryName(countryName) {
-    const country = countries.find((country) => country.id == countryName);
+    const country = countries?.find((country) => country?.id == countryName || country?.iso2 == countryName);
     return country ? country?.phone_code : null;
   }
+
+  const filteredCountries = countries?.filter(country =>
+    spotlightCountries?.some(spotlight => spotlight.country_code === country.iso2)
+  );
+
+  useEffect(() => {
+    const country = countries?.find((country) => country?.iso2 == selected_country);
+    setFieldValue("country", country?.id)
+  }, [countries, selected_country])
+
+
 
   return (
     <>
@@ -104,7 +118,7 @@ const CountryRegionDropdown = () => {
               }}
             >
               <option>Select a Country</option>
-              {countries.map(({ name, id }) => {
+              {filteredCountries?.map(({ name, id }) => {
                 return (
                   <option key={id} value={id}>
                     {name}

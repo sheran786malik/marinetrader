@@ -328,7 +328,7 @@ const ListingItem = ({ itemData }) => {
                         currencyRates[currency?.currency_code] || price
                       ).toFixed(2)}`}
                       <span
-                        className={`text-[10px] -mt-2 ml-8 mb-4 font-normal justify-end ${
+                        className={`text-[10px] flex !w-full mb-4 font-normal justify-end ${
                           advert_package?.name?.toLowerCase() === "featured"
                             ? "text-[#696E9D] lg:text-[#FFFFFF]"
                             : advert_package?.name?.toLowerCase() === "premium"
@@ -496,7 +496,7 @@ const ListingItem = ({ itemData }) => {
                 ) : (
                   <>
                     <div
-                      className={`flex flex-col md:flex-row lg:flex-row justify-between items-center w-full  ${advert_package?.name?.toLowerCase() == "featured"
+                      className={`flex flex-col md:flex-row lg:flex-row justify-between items-center flex-1  ${advert_package?.name?.toLowerCase() == "featured"
                           ? "justify-between"
                           : "justify-end"
                         }`}
@@ -612,7 +612,7 @@ const ListingItem = ({ itemData }) => {
                   }`}
               >
                 <div
-                  className="bg-[#0D1A8B] py-2 md:py-3 px-5 md:px-7 lg:px-6 rounded-lg flex justify-center items-center mb-2 lg:mb-0 sm:w-[36%] md:w-[100%]"
+                  className="bg-[#0D1A8B] min-w-fit py-2 md:py-3 px-5 md:px-7 lg:px-6 rounded-lg flex justify-center items-center mb-2 lg:mb-0 sm:w-[36%] md:w-[100%]"
                   onClick={(e) => {
                     e.preventDefault();
                     window.location.href = `mailto:${email}`;
@@ -623,7 +623,7 @@ const ListingItem = ({ itemData }) => {
                     alt="email icon"
                     className="w-4 h-4 md:w-5 md:h-5 mr-2"
                   />
-                  <p className="text-white text-sm me-2" id={`email_${id}`}>
+                  <p className="text-white  text-sm me-2" id={`email_${id}`}>
                     Email
                   </p>
                 </div>

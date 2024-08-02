@@ -251,7 +251,7 @@ const ItemOverview = ({ advert }) => {
             </p>
           </div> : ""}
 
-          {selected_engine && selected_engine != "-1" && < div className="flex justify-between items-center">
+          {selected_engine && selected_engine != "-1" && <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
               Selected Engine
             </p>

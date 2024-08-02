@@ -5,11 +5,15 @@ import { Field, useFormikContext } from "formik";
 import { timeZoneOptions } from "../../utils/DropdownOptions";
 import { plusSign } from "../../assets";
 import ServiceHours from "../../components/Forms/FormElements/ServiceHours";
+import Modal from "../../components/Modal";
+import FacilitiesModal from "../../components/Forms/FacilitiesModal";
+import { closeModal, openModal } from "../../utils/ModalOpeningClosingFunctions";
 
 const BusinessDetails = ({ editable, user }) => {
   const { values, setFieldValue, setValues } = useFormikContext();
 
   const [newFacility, setNewFacility] = useState("");
+  const [isFacilitiesOpen, setIsFacilitiesOpen] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -124,9 +128,8 @@ const BusinessDetails = ({ editable, user }) => {
           value={values.user.timezone}
           disabled={!editable}
           as="select"
-          className={`border-b-2 text-sm font-semibold outline-none sm:appearance-auto appearance-none ${
-            !editable ? "border-[#f1f1f1]" : "border-[#000]"
-          }  py-2 px-0 text-[#11133D] w-full`}
+          className={`border-b-2 text-sm font-semibold outline-none sm:appearance-auto appearance-none ${!editable ? "border-[#f1f1f1]" : "border-[#000]"
+            }  py-2 px-0 text-[#11133D] w-full`}
           name={"timezone"}
         >
           <option>Select a {"Timezone"}</option>
@@ -166,11 +169,10 @@ const BusinessDetails = ({ editable, user }) => {
                   <button
                     type="button"
                     name="daysAvailable"
-                    className={`${
-                      isDaySelected
-                        ? "bg-[#0D1A8B] text-white"
-                        : "bg-white text-[#8891B2] border-2 border-[#e0deee] rounded-md"
-                    } p-3 rounded-md w-28`}
+                    className={`${isDaySelected
+                      ? "bg-[#0D1A8B] text-white"
+                      : "bg-white text-[#8891B2] border-2 border-[#e0deee] rounded-md"
+                      } p-3 rounded-md w-28`}
                     onClick={() => handleDayClick(day)}
                   >
                     {day}
@@ -254,7 +256,21 @@ const BusinessDetails = ({ editable, user }) => {
       <label className="block mt-6 text-[#8891B2] text-sm font-medium">
         Facilities
       </label>
-
+      <div className="grid 2xl:grid-cols-4 gap-5  mt-6 lg:grid-cols-3 sm:grid-cols-2">
+        {/* {values.user?.facilities.map((facility) => (
+          <div key={facility}>
+            <label className="flex text-[#11133D]">
+              <Field
+                className="w-[20px] h-[20px] text-blue-600 bg-gray-100 border-gray-300 rounded mr-3"
+                type="checkbox"
+                name="facilities"
+                value={facility}
+              />
+              {facility}
+            </label>
+          </div>
+        ))} */}
+      </div>
       <div className="grid sm:grid-cols-3 mt-3 gap-4">
         {values.user?.facilities.map(({ name, id }) => {
           return (
@@ -267,6 +283,29 @@ const BusinessDetails = ({ editable, user }) => {
           );
         })}
       </div>
+      <div className="flex items-center gap-4 my-8">
+        <img className="w-5" src={plusSign} alt="plus-sign" />
+        <button
+          type="button"
+          onClick={() => openModal(setIsFacilitiesOpen)}
+          className="text-[#0D1A8B] underline font-semibold"
+        >
+          Add More Facility
+        </button>
+      </div>
+      <Modal
+        isOpen={isFacilitiesOpen}
+        onClose={() => closeModal(setIsFacilitiesOpen)}
+        opacity="bg-opacity-40"
+        width="md:w-1/2 xl:w-1/3 w-full"
+      >
+        <FacilitiesModal
+          onClick={handleAddFacility}
+          value={newFacility}
+          onChange={handleNewFacilityChange}
+          onClose={() => closeModal(setIsFacilitiesOpen)}
+        />
+      </Modal>
       {editable ? (
         <div>
           <div className="flex items-center gap-4 my-8">

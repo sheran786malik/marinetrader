@@ -3,7 +3,6 @@ import { AuthContext } from '../../Context/AuthContext';
 
 const CountriesDropdown = ({ setCountryCode, dispatch, value }) => {
   const { spotlightCountries } = useContext(AuthContext);
-  console.log("🚀 ~ CountriesDropdown ~ spotlightCountries:", spotlightCountries)
   const [isOpen, setIsOpen] = useState(false);
 
   const selectedCountry = useMemo(() => {

@@ -10,6 +10,8 @@ import { fetchOptions } from '../../utils/fetch/fetchData';
 import CountryRegionDropdown from '../CountryRegionDropdown';
 import Heading from '../Heading';
 import SelectDropdown from './FormElements/SelectDropdown';
+import { useContext } from 'react';
+import { AuthContext } from '../../Context/AuthContext';
 
 export default function TradeSellerCompanyInfoForm() {
   const [showPassword1, setShowPassword1] = useState(false);
@@ -131,6 +133,12 @@ export default function TradeSellerCompanyInfoForm() {
 
     setTimeoutIdUsername(newTimeoutId);
   };
+  const { spotlightCountries } = useContext(AuthContext);
+
+  const filteredCountries = countries?.filter(country =>
+    spotlightCountries?.some(spotlight => spotlight.country_code === country.iso2)
+  );
+
 
   // End
 
@@ -218,10 +226,10 @@ export default function TradeSellerCompanyInfoForm() {
                   name='calling_code'
                   className='rounded-md py-2 w-full appearance-none sm:appearance-auto bg-white'
                 >
-                  {countries.map(({ phone_code, iso2, id }) => {
+                  {filteredCountries?.map(({ phone_code, iso2, id }) => {
                     return (
                       <option key={id} value={phone_code}>
-                        + {phone_code} ({iso2})
+                        + {phone_code}
                       </option>
                     );
                   })}

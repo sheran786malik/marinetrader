@@ -9,6 +9,8 @@ import { fetchOptions } from '../../utils/fetch/fetchData';
 import CountryRegionDropdown from '../CountryRegionDropdown';
 import FileInput from './FormElements/FileInput';
 import SelectDropdown from './FormElements/SelectDropdown';
+import { AuthContext } from '../../Context/AuthContext';
+import { useContext } from 'react';
 
 const PrivateSellerSignUpForm = ({ setFieldValue, values }) => {
   const [countries, setCountries] = useState([]);
@@ -23,9 +25,10 @@ const PrivateSellerSignUpForm = ({ setFieldValue, values }) => {
   }, []);
 
   function getPhoneCodeByCountryName(countryName) {
-    const country = countries.find(country => country.id === countryName);
+    const country = countries.find(country => country.id === countryName || country?.iso2 == countryName);
     return country ? country?.phone_code : null;
   }
+  const selected_country = JSON.parse(localStorage.getItem('selectedCountry'))?.country_code
 
   // Start
   // State Managment For Email & User
@@ -38,7 +41,6 @@ const PrivateSellerSignUpForm = ({ setFieldValue, values }) => {
   const [responseEmailValue, setEmailResponseValue] = useState('');
   const [responseValueUsername, setResponseValueUsername] = useState('');
 
-  console.log('ResponseValues', responseEmailValue);
   // Email Validation
   const validateEmail = async email => {
     try {
@@ -124,6 +126,13 @@ const PrivateSellerSignUpForm = ({ setFieldValue, values }) => {
     setFieldValue(`showPassword${field}`, !values[`showPassword${field}`]);
   };
 
+  const { spotlightCountries } = useContext(AuthContext);
+
+  const filteredCountries = countries?.filter(country =>
+    spotlightCountries?.some(spotlight => spotlight.country_code === country.iso2)
+  );
+
+
   return (
     <>
       {/* Form rows */}
@@ -202,9 +211,9 @@ const PrivateSellerSignUpForm = ({ setFieldValue, values }) => {
                 name='calling_code'
                 className='rounded-md py-2 w-full appearance-none sm:appearance-auto bg-white'
               >
-                {countries.map(({ phone_code, iso2, id }) => (
+                {filteredCountries.map(({ phone_code, iso2, id }) => (
                   <option key={id} value={phone_code}>
-                    + {phone_code} ({iso2})
+                    + {phone_code}
                   </option>
                 ))}
               </Field>
@@ -296,16 +305,14 @@ const PrivateSellerSignUpForm = ({ setFieldValue, values }) => {
           <img
             src={eye}
             alt='Toggle password visibility'
-            className={`absolute right-3 top-4 w-5 cursor-pointer ${
-              values.showPassword1 ? 'hidden' : 'block'
-            }`}
+            className={`absolute right-3 top-4 w-5 cursor-pointer ${values.showPassword1 ? 'hidden' : 'block'
+              }`}
             onClick={() => togglePasswordVisibility(1, setFieldValue, values)}
           />
           <span
             onClick={() => togglePasswordVisibility(1, setFieldValue, values)}
-            className={`absolute right-3 top-[14px] w-5 cursor-pointer ${
-              values.showPassword1 ? 'block' : 'hidden'
-            }`}
+            className={`absolute right-3 top-[14px] w-5 cursor-pointer ${values.showPassword1 ? 'block' : 'hidden'
+              }`}
           >
             {' '}
             <FaEye size={20} color='#11133D' />
@@ -327,16 +334,14 @@ const PrivateSellerSignUpForm = ({ setFieldValue, values }) => {
           <img
             src={eye}
             alt='Toggle password visibility'
-            className={`absolute right-3 top-4 w-5 cursor-pointer ${
-              values.showPassword2 ? 'hidden' : 'block'
-            }`}
+            className={`absolute right-3 top-4 w-5 cursor-pointer ${values.showPassword2 ? 'hidden' : 'block'
+              }`}
             onClick={() => togglePasswordVisibility(2, setFieldValue, values)}
           />
           <span
             onClick={() => togglePasswordVisibility(2, setFieldValue, values)}
-            className={`absolute right-3 top-[14px] w-5 cursor-pointer ${
-              values.showPassword2 ? 'block' : 'hidden'
-            }`}
+            className={`absolute right-3 top-[14px] w-5 cursor-pointer ${values.showPassword2 ? 'block' : 'hidden'
+              }`}
           >
             {' '}
             <FaEye size={20} color='#11133D' />

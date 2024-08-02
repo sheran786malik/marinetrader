@@ -266,7 +266,7 @@ const ListPage = () => {
 
       let url = `${SERVER_BASE_URL}?`;
       url += `category=${categories?.find(itm => itm?.slug == queryState?.category)?.id}&`
-      ['make', 'model', 'type', 'condition', 'year'].forEach(
+      ['make', 'model', 'type', 'condition', 'year']?.forEach(
         param => {
           const value = queryParams.get(param);
           if (value) url += `${param}=${value}&`;

@@ -16,6 +16,7 @@ import FacilitiesModal from "./FacilitiesModal";
 
 export default function TradeSellerServiceHoursForm() {
   const { values, setValues } = useFormikContext();
+  console.log("🚀 ~ TradeSellerServiceHoursForm ~ values:", values)
   const [isFacilitiesOpen, setIsFacilitiesOpen] = useState(false);
 
   const handleDayClick = (day) => {
