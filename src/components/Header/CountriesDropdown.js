@@ -18,7 +18,7 @@ const CountriesDropdown = ({ setCountryCode, dispatch, value }) => {
     setCountryCode(country_code);
     dispatch({
       type: 'SELECTED_COUNTRY',
-      payload: { countryName: name, countryCode: country_code },
+      payload: { countryName: name, countryCode: country_code, country_code: country_code  },
     });
     setIsOpen(false);
   };

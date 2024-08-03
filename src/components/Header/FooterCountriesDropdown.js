@@ -16,11 +16,11 @@ const FooterCountriesDropdown = ({ setCountryCode, dispatch }) => {
   const handleCountrySelection = (name, country_code) => {
     setCountryCode(country_code);
     console.log(selectedCountry);
-    setSelectedCountry({ countryName: name, countryCode: country_code });
+    setSelectedCountry({ countryName: name, countryCode: country_code, country_code: country_code });
     console.log(selectedCountry);
     dispatch({
       type: 'SELECTED_COUNTRY',
-      payload: { countryName: name, countryCode: country_code },
+      payload: { countryName: name, countryCode: country_code, country_code: country_code },
     });
   };
 
