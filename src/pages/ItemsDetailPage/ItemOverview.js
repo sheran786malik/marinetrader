@@ -385,6 +385,14 @@ const ItemOverview = ({ advert }) => {
               {maximum_speed}
             </p>
           </div> : ""}
+          {cruising_speed ? <div className="flex justify-between items-center">
+            <p className="text-[#8891B2] sm:text-base text-sm">
+              Cruising Speed
+            </p>
+            <p className="text-[#11133D] font-semibold sm:text-base text-sm">
+              {cruising_speed}
+            </p>
+          </div> : ""}
 
           {economy ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
