@@ -44,7 +44,7 @@ const Login = () => {
       NavigateTo("/dashboard");
     } catch (error) {
       console.error("An unexpected error occurred:", error);
-      toast.error(error.response.data.message);
+      toast.error(error?.response?.data.message);
       setSpinner(false);
     }
   };

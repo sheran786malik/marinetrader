@@ -59,7 +59,7 @@ const PrivateSellerSignUpForm = ({ setFieldValue, values }) => {
       return response.data;
     } catch (error) {
       console.error('ErrorValidation', error);
-      const { errors } = error.response.data;
+      const { errors } = error?.response?.data;
       setEmailResponseValue(errors?.email[0]);
       setEmailValid(false);
       return null;
@@ -98,7 +98,7 @@ const PrivateSellerSignUpForm = ({ setFieldValue, values }) => {
     } catch (error) {
       console.error('Error validating username:', error);
       setResponseValueUsername('Error validating username');
-      const { errors } = error.response.data;
+      const { errors } = error?.response?.data;
       setResponseValueUsername(errors?.user_name[0]);
       setUsernameValid(false);
       return null;

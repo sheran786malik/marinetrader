@@ -161,7 +161,7 @@ const TradeSeller = () => {
       NavigateTo('/dashboard');
     } catch (error) {
       console.error('An unexpected error occurred:', error);
-      const { errors } = error.response.data;
+      const { errors } = error?.response?.data;
       displayErrorMessages(errors);
       setSpinner(false);
     }

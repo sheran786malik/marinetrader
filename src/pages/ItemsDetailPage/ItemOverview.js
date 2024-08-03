@@ -273,7 +273,7 @@ const ItemOverview = ({ advert }) => {
               Selected Engine
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
-              {selected_engine}
+              {selected_engine != 0 ? selected_engine : 'No Engine'}
             </p>
           </div>}
 
