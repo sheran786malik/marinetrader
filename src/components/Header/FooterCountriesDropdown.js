@@ -8,20 +8,19 @@ const FooterCountriesDropdown = ({ setCountryCode, dispatch }) => {
   );
 
   useEffect(() => {
-    // Update localStorage when selectedCountry changes
     localStorage.setItem('selectedCountry', JSON.stringify(selectedCountry));
-    console.log(selectedCountry);
   }, [selectedCountry]);
 
   const handleCountrySelection = (name, country_code) => {
     setCountryCode(country_code);
     console.log(selectedCountry);
-    setSelectedCountry({ countryName: name, countryCode: country_code, country_code: country_code });
+    setSelectedCountry({ countryName: name,country_name: name, countryCode: country_code, country_code: country_code });
     console.log(selectedCountry);
     dispatch({
       type: 'SELECTED_COUNTRY',
-      payload: { countryName: name, countryCode: country_code, country_code: country_code },
+      payload: { countryName: name,country_name: name, countryCode: country_code, country_code: country_code },
     });
+    window.location.reload();
   };
 
   const flagImage =

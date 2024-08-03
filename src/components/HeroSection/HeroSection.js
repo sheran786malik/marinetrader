@@ -18,7 +18,7 @@ const HeroSection = () => {
   const { selectedCategory, categories, make } = useContext(AuthContext);
   console.log("🚀 ~ HeroSection ~ categories:", categories)
   const [countryCode, setCountryCode] = useState(
-    JSON.parse(localStorage.getItem('selectedCountry'))?.countryCode || 'GB'
+    JSON.parse(localStorage.getItem('selectedCountry'))?.country_code || 'GB'
   );
   // const [searchParams, setSearchParams] = useSearchParams();
   const [bgImage, setBgImage] = useState(boatBg);
