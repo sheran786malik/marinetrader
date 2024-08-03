@@ -6,6 +6,8 @@ const ItemOverview = ({ advert }) => {
     type,
     model,
     length,
+    width,
+    height,
     trailers,
     year,
     condition,
@@ -186,7 +188,22 @@ const ItemOverview = ({ advert }) => {
               {length}
             </p>
           </div> : ""}
-
+          {width ? <div className="flex justify-between items-center">
+            <p className="text-[#8891B2] sm:text-base text-sm">
+              width
+            </p>
+            <p className="text-[#11133D] font-semibold sm:text-base text-sm">
+              {width}
+            </p>
+          </div> : ""}
+          {height ? <div className="flex justify-between items-center">
+            <p className="text-[#8891B2] sm:text-base text-sm">
+              Height
+            </p>
+            <p className="text-[#11133D] font-semibold sm:text-base text-sm">
+              {height}
+            </p>
+          </div> : ""}
           {hours?.name ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
               Hours
