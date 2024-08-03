@@ -18,9 +18,10 @@ const CountriesDropdown = ({ setCountryCode, dispatch, value }) => {
     setCountryCode(country_code);
     dispatch({
       type: 'SELECTED_COUNTRY',
-      payload: { countryName: name, countryCode: country_code, country_code: country_code  },
+      payload: { countryName: name, countryCode: country_code, country_code: country_code },
     });
     setIsOpen(false);
+      window.location.reload();
   };
 
   const flagImage = 'https://purecatamphetamine.github.io/country-flag-icons/3x2/';

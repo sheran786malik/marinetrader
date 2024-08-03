@@ -223,7 +223,7 @@ const ListPage = () => {
   const { categories, currencyRates, user } = useContext(AuthContext);
   const { currency } = user || {};
   const countryCode =
-    JSON.parse(localStorage.getItem('selectedCountry'))?.countryCode || 'GB';
+    JSON.parse(localStorage.getItem('selectedCountry'))?.country_code || 'GB';
   const navigate = useNavigate();
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);

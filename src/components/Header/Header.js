@@ -29,7 +29,7 @@ const Header = ({ menuState, setMenuState }) => {
   const [homePageMenu, setHomePageMenu] = useState(false);
 
   const [countryCode, setCountryCode] = useState(
-    JSON.parse(localStorage.getItem('selectedCountry'))?.countryCode || 'GB'
+    JSON.parse(localStorage.getItem('selectedCountry'))?.country_code || 'GB'
   );
   const { user, dispatch } = useContext(AuthContext);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -52,7 +52,7 @@ const Header = ({ menuState, setMenuState }) => {
       requestGeolocationPermission();
     } else {
       let choosenCountry = JSON.parse(localStorage.getItem('selectedCountry'));
-      setCountryCode(choosenCountry?.countryCode ?? 'GB');
+      setCountryCode(choosenCountry?.country_code ?? 'GB');
     }
   }, []);
 

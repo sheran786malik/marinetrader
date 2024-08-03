@@ -32,7 +32,7 @@ const CounterOffer = ({ onClose, id }) => {
       toast.success(data.message);
       setSpinner(false);
     } catch (error) {
-      toast.error(error.response.data.message);
+      toast.error(error?.response?.data.message);
       console.log(error);
       setSpinner(false);
     }

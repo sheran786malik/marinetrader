@@ -24,7 +24,7 @@ const DeleteListingModal = ({ onClick, id, onDelete }) => {
       onClick();
     } catch (error) {
       console.log(error);
-      const { errors } = error.response.data;
+      const { errors } = error?.response?.data;
       displayErrorMessages(errors);
       setSpinner(false);
     }

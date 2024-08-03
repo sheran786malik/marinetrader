@@ -74,7 +74,7 @@ const ListingTable = ({
       setRefresh((prev) => !prev);
     } catch (error) {
       console.log(error);
-      toast.success(error.response.data.message);
+      toast.success(error?.response?.data.message);
     } finally {
       setDisabledBtn(false);
     }
