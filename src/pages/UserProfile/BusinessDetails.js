@@ -8,16 +8,27 @@ import ServiceHours from "../../components/Forms/FormElements/ServiceHours";
 import Modal from "../../components/Modal";
 import FacilitiesModal from "../../components/Forms/FacilitiesModal";
 import { closeModal, openModal } from "../../utils/ModalOpeningClosingFunctions";
+import { initialFacilities } from "../../utils/DummyData";
+import { useEffect } from "react";
 
 const BusinessDetails = ({ editable, user }) => {
   const { values, setFieldValue, setValues } = useFormikContext();
+  console.log("🚀 ~ values:", values.user.facilities)
 
   const [newFacility, setNewFacility] = useState("");
   const [isFacilitiesOpen, setIsFacilitiesOpen] = useState(false);
+  const [facilities, setFacilities] = useState(Object.keys(initialFacilities.facilities));
+
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFieldValue(`user.${name}`, value);
+  };
+
+  const handleCheckBox = (e) => {
+    const { name, value } = e.target;
+    const updatedFacilities = values?.user?.facilities?.filter(itm => itm?.name !== value)
+    setFieldValue("user.facilities", updatedFacilities);
   };
 
   const handleNewFacilityChange = (e) => {
@@ -32,7 +43,13 @@ const BusinessDetails = ({ editable, user }) => {
       ];
       setFieldValue("user.facilities", updatedFacilities);
       setNewFacility(""); // Clear input field after adding the facility
+      setIsFacilitiesOpen(false)
     }
+    // if (newFacility.trim() !== "") {
+    //   const updatedFacilities = [
+    //     ...values.user.facilities,
+    //     { name: newFacility, id: values.user.facilities.length + 1 },
+    //   ];
   };
 
   const handleDayClick = (day) => {
@@ -113,6 +130,26 @@ const BusinessDetails = ({ editable, user }) => {
       setFieldValue("user.service_hours", updatedServiceHours);
     }
   };
+  useEffect(() => {
+    // Extract existing facility names into a Set for quick lookup
+    const updated_facilities = facilities
+    const existingFacilities = values.user?.facilities
+
+    // Extract existing facility names
+    const existingFacilityNames = existingFacilities.map(facility => facility.name);
+
+    // Combine old values with new values while ensuring no duplicates
+    const combinedFacilities = [
+      ...existingFacilityNames,
+      ...updated_facilities.filter(facility => !existingFacilityNames.includes(facility))
+    ];
+
+    // Remove duplicates
+    const uniqueFacilities = combinedFacilities.filter((facility, index, self) =>
+      index === self.indexOf(facility)
+    );
+    setFacilities(uniqueFacilities)
+  }, [values.user?.facilities])
 
   return (
     <>
@@ -257,22 +294,28 @@ const BusinessDetails = ({ editable, user }) => {
         Facilities
       </label>
       <div className="grid 2xl:grid-cols-4 gap-5  mt-6 lg:grid-cols-3 sm:grid-cols-2">
-        {/* {values.user?.facilities.map((facility) => (
+        {facilities?.map((facility) => (
           <div key={facility}>
             <label className="flex text-[#11133D]">
               <Field
-                className="w-[20px] h-[20px] text-blue-600 bg-gray-100 border-gray-300 rounded mr-3"
+                className={`w-[20px] h-[20px] disabled:!text-blue-600 disabled:!bg-blue-600 text-blue-600 bg-gray-100 border-gray-300 rounded mr-3`}
                 type="checkbox"
+                disabled={!editable}
                 name="facilities"
+                onChange={handleCheckBox}
                 value={facility}
+                checked={values.user?.facilities?.find(itm => itm?.name == facility)}
               />
               {facility}
             </label>
           </div>
-        ))} */}
+        ))}
       </div>
-      <div className="grid sm:grid-cols-3 mt-3 gap-4">
+      {/* <div className="grid sm:grid-cols-3 mt-3 gap-4">
         {values.user?.facilities.map(({ name, id }) => {
+                  console.log("🚀 ~ handleAddFacility ~ event:", event)
+                  console.log("🚀 ~ handleAddFacility ~ event:", event)
+                  console.log("🚀 ~ handleAddFacility ~ event:", event)
           return (
             <p
               key={id}
@@ -282,17 +325,19 @@ const BusinessDetails = ({ editable, user }) => {
             </p>
           );
         })}
-      </div>
-      <div className="flex items-center gap-4 my-8">
-        <img className="w-5" src={plusSign} alt="plus-sign" />
-        <button
-          type="button"
-          onClick={() => openModal(setIsFacilitiesOpen)}
-          className="text-[#0D1A8B] underline font-semibold"
-        >
-          Add More Facility
-        </button>
-      </div>
+      </div> */}
+      {editable &&
+        <div className="flex items-center gap-4 my-8">
+          <img className="w-5" src={plusSign} alt="plus-sign" />
+          <button
+            type="button"
+            onClick={() => openModal(setIsFacilitiesOpen)}
+            className="text-[#0D1A8B] underline font-semibold"
+          >
+            Add More Facility
+          </button>
+        </div>
+      }
       <Modal
         isOpen={isFacilitiesOpen}
         onClose={() => closeModal(setIsFacilitiesOpen)}
@@ -306,7 +351,7 @@ const BusinessDetails = ({ editable, user }) => {
           onClose={() => closeModal(setIsFacilitiesOpen)}
         />
       </Modal>
-      {editable ? (
+      {/* {editable ? (
         <div>
           <div className="flex items-center gap-4 my-8">
             <img className="w-5" src={plusSign} alt="plus-sign" />
@@ -334,7 +379,7 @@ const BusinessDetails = ({ editable, user }) => {
         </div>
       ) : (
         ""
-      )}
+      )} */}
     </>
   );
 };

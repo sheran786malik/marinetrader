@@ -6,6 +6,8 @@ const ItemOverview = ({ advert }) => {
     type,
     model,
     length,
+    width,
+    height,
     trailers,
     year,
     condition,
@@ -186,7 +188,22 @@ const ItemOverview = ({ advert }) => {
               {length}
             </p>
           </div> : ""}
-
+          {width ? <div className="flex justify-between items-center">
+            <p className="text-[#8891B2] sm:text-base text-sm">
+              width
+            </p>
+            <p className="text-[#11133D] font-semibold sm:text-base text-sm">
+              {width}
+            </p>
+          </div> : ""}
+          {height ? <div className="flex justify-between items-center">
+            <p className="text-[#8891B2] sm:text-base text-sm">
+              Height
+            </p>
+            <p className="text-[#11133D] font-semibold sm:text-base text-sm">
+              {height}
+            </p>
+          </div> : ""}
           {hours?.name ? <div className="flex justify-between items-center">
             <p className="text-[#8891B2] sm:text-base text-sm">
               Hours
@@ -256,7 +273,7 @@ const ItemOverview = ({ advert }) => {
               Selected Engine
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
-              {selected_engine}
+              {selected_engine != 0 ? selected_engine : 'No Engine'}
             </p>
           </div>}
 
@@ -366,6 +383,14 @@ const ItemOverview = ({ advert }) => {
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {maximum_speed}
+            </p>
+          </div> : ""}
+          {cruising_speed ? <div className="flex justify-between items-center">
+            <p className="text-[#8891B2] sm:text-base text-sm">
+              Cruising Speed
+            </p>
+            <p className="text-[#11133D] font-semibold sm:text-base text-sm">
+              {cruising_speed}
             </p>
           </div> : ""}
 

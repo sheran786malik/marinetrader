@@ -107,8 +107,7 @@ const UserInfo = () => {
 
     try {
       const { data } = await axios.post(
-        `${SERVER_BASE_URL}/${
-          isPrivateSeller ? 'private' : 'trade-seller'
+        `${SERVER_BASE_URL}/${isPrivateSeller ? 'private' : 'trade-seller'
         }/update`,
         updatedValues,
         {
@@ -126,7 +125,7 @@ const UserInfo = () => {
       setEditing(false);
     } catch (error) {
       console.error('An unexpected error occurred:', error);
-      const { errors } = error.response.data;
+      const { errors } = error?.response?.data;
       displayErrorMessages(errors);
       setSpinner(false);
     }
@@ -188,23 +187,25 @@ const UserInfo = () => {
                   </div>
                 </div>
               </div>
-              <button
-                type='submit'
-                disabled={spinner}
-                className='hover:bg-[#0a1dbd] mt-6 block ml-auto bg-[#0D1A8B] hover:text-white font-medium text-white px-6 py-3 rounded cursor-pointer min-w-44 min-h-12'
-              >
-                {spinner ? (
-                  <Oval
-                    secondaryColor='#fff'
-                    color='#fff'
-                    width={20}
-                    height={20}
-                    wrapperClass='justify-center'
-                  />
-                ) : (
-                  ' Save Changes'
-                )}
-              </button>
+              {editing &&
+                <button
+                  type='submit'
+                  disabled={spinner}
+                  className='hover:bg-[#0a1dbd] mt-6 block ml-auto bg-[#0D1A8B] hover:text-white font-medium text-white px-6 py-3 rounded cursor-pointer min-w-44 min-h-12'
+                >
+                  {spinner ? (
+                    <Oval
+                      secondaryColor='#fff'
+                      color='#fff'
+                      width={20}
+                      height={20}
+                      wrapperClass='justify-center'
+                    />
+                  ) : (
+                    ' Save Changes'
+                  )}
+                </button>
+              }
             </Form>
           )}
         </Formik>

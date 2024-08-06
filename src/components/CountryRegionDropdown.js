@@ -46,7 +46,11 @@ const CountryRegionDropdown = () => {
     //   setCities
     // );
   }, []);
-
+  useEffect(() => {
+    if (getCountry(selected_country) && states && states.length) {
+      getStatesByCountry(getCountry(selected_country)?.id);
+    }
+  }, [countries, states]);
   function getStatesByCountry(countryId) {
     const statesByCountries = states.find((state) => state.id == countryId);
     setStatesByCountries(statesByCountries.states);

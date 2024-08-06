@@ -7,6 +7,8 @@ const DropdownOverview = ({ advert }) => {
     type,
     model,
     length,
+    width,
+    heigth,
     trailers,
     year,
     condition,
@@ -209,6 +211,30 @@ const DropdownOverview = ({ advert }) => {
         ) : (
           ""
         )}
+        {width ? (
+          <div className="flex justify-between items-center">
+            <p className="text-[#8891B2] sm:text-base text-sm">
+              Width
+            </p>
+            <p className="text-[#11133D] font-semibold sm:text-base text-sm">
+              {width}
+            </p>
+          </div>
+        ) : (
+          ""
+        )}
+        {heigth ? (
+          <div className="flex justify-between items-center">
+            <p className="text-[#8891B2] sm:text-base text-sm">
+              Heigth
+            </p>
+            <p className="text-[#11133D] font-semibold sm:text-base text-sm">
+              {heigth}
+            </p>
+          </div>
+        ) : (
+          ""
+        )}
 
         {hours?.name ? (
           <div className="flex justify-between items-center">
@@ -303,7 +329,7 @@ const DropdownOverview = ({ advert }) => {
               Selected Engine
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
-              {selected_engine}
+              {selected_engine != 0 ? selected_engine : 'No Engine'}
             </p>
           </div>
         ) : (
@@ -458,6 +484,18 @@ const DropdownOverview = ({ advert }) => {
             </p>
             <p className="text-[#11133D] font-semibold sm:text-base text-sm">
               {maximum_speed}
+            </p>
+          </div>
+        ) : (
+          ""
+        )}
+        {cruising_speed ? (
+          <div className="flex justify-between items-center">
+            <p className="text-[#8891B2] sm:text-base text-sm">
+              Cruising Speed
+            </p>
+            <p className="text-[#11133D] font-semibold sm:text-base text-sm">
+              {cruising_speed}
             </p>
           </div>
         ) : (

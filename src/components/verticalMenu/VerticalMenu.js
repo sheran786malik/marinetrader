@@ -26,6 +26,7 @@ import SelectDropdown from "../Forms/FormElements/SelectDropdown";
 import { Form, Formik } from "formik";
 
 const VerticalMenu = ({ menuState, setMenuState, section }) => {
+
   const { country } = useContext(AuthContext);
   const [isSignOutModalOpen, setIsSignOutModalOpen] = useState(false);
   const { spotlightCountries } = useContext(AuthContext);
@@ -36,29 +37,29 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
     setMenuState(!menuState);
   };
 
+  const href = window.location.pathname
+
   const [countryCode, setCountryCode] = useState(
-    JSON.parse(localStorage.getItem("selectedCountry"))?.countryCode || "GB"
+    JSON.parse(localStorage.getItem("selectedCountry"))?.country_code || "GB"
   );
 
   const [selectedCountry, setSelectedCountry] = useState(
     JSON.parse(localStorage.getItem('selectedCountry')) || {}
   );
-
   useEffect(() => {
-    // Update localStorage when selectedCountry changes
     localStorage.setItem('selectedCountry', JSON.stringify(selectedCountry));
-    console.log(selectedCountry);
   }, [selectedCountry]);
 
   const handleCountrySelection = (name, country_code) => {
     setCountryCode(country_code);
     console.log(selectedCountry);
-    setSelectedCountry({ countryName: name, countryCode: country_code });
+    setSelectedCountry({ countryName: name, country_name: name, countryCode: country_code, country_code: country_code });
     console.log(selectedCountry);
     dispatch({
       type: 'SELECTED_COUNTRY',
-      payload: { countryName: name, countryCode: country_code },
+      payload: { countryName: name, country_name: name, countryCode: country_code, country_code: country_code },
     });
+    window.location.reload();
   };
 
   const flagImage =
@@ -236,7 +237,7 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
             <li className="mb-4">
               <NavLink
                 to="/dashboard"
-                className="flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200"
+                className={`${href == '/dashboard' ? 'bg-gray-200' : ""} flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-100`}
               >
                 <FaHome className="mr-3" size={18} />
                 Dashboard
@@ -245,7 +246,8 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
             <li className="mb-4">
               <NavLink
                 to="/selling"
-                className="flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200"
+                className={`${href == '/selling' ? 'bg-gray-200' : ""} flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-100`}
+
               >
                 <FaStore className="mr-3" size={18} />
                 Sell A Watercraft
@@ -282,19 +284,19 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
               <li className="mb-4">
                 <NavLink
                   to="/subscriptions"
-                  className="flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200"
-                >
+                  className={`${href == '/subscriptions' ? 'bg-gray-200' : ""} flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-100`}
+                  >
                   <FaClipboardList className="mr-3" size={18} />
                   Subscriptions
                 </NavLink>
               </li>
             ) : (
               ""
-            )}
+              )}
             <li className="mb-4">
               <NavLink
                 to="/contact"
-                className="flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-200"
+                className={`${href == '/contact' ? 'bg-gray-200' : ""} flex items-center py-4 px-4 text-[#8891B2] rounded-xl hover:bg-gray-100`}
               >
                 <FaEnvelope className="mr-3" size={18} />
                 Contact MT
@@ -370,5 +372,6 @@ const VerticalMenu = ({ menuState, setMenuState, section }) => {
     </>
   );
 };
+console.log("🚀 ~ VerticalMenu ~ window.location.href:", window.location.href)
 
 export default VerticalMenu;

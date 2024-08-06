@@ -13,10 +13,10 @@ const Footer = () => {
   const { spotlightCountries } = useContext(AuthContext);
 
   const [countryCode, setCountryCode] = useState(
-    JSON.parse(localStorage.getItem('selectedCountry'))?.countryCode || 'GB'
+    JSON.parse(localStorage.getItem('selectedCountry'))?.country_code || 'GB'
   );
   const [countryName, setCountryName] = useState(
-    JSON.parse(localStorage.getItem('selectedCountry'))?.countryName ||
+    JSON.parse(localStorage.getItem('selectedCountry'))?.country_name ||
       'United Kingdom'
   );
   const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false);
