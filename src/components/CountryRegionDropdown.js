@@ -47,7 +47,7 @@ const CountryRegionDropdown = () => {
     // );
   }, []);
   useEffect(() => {
-    if (getCountry(selected_country)) {
+    if (getCountry(selected_country) && states && states.length) {
       getStatesByCountry(getCountry(selected_country)?.id);
     }
   }, [countries, states]);
